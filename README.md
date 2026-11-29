@@ -173,7 +173,13 @@ The output is `doc/manual/sneg-manual.pdf`.
   these notebooks directly in Mathematica, including the archived
   [`quickstart.nb`](docs/Documentation/English/quickstart.nb).
 
-When publishing work that uses SNEG, please cite Rok Zitko, "SNEG -
+For a reproducible software citation, select the release you used from the
+versions listed in the [Zenodo archive](https://doi.org/10.5281/zenodo.6470647)
+and cite that release’s DOI. The archive link is the concept DOI for SNEG
+across releases. Machine-readable software citation metadata is in
+[`CITATION.cff`](CITATION.cff).
+
+When publishing work that uses SNEG, please also cite Rok Zitko, "SNEG -
 Mathematica package for symbolic calculations with
 second-quantization-operator expressions," *Computer Physics
 Communications* **182** (2011), 2259-2264,

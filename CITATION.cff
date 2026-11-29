@@ -1,0 +1,40 @@
+cff-version: "1.2.0"
+message: >-
+  If you use SNEG, cite the Zenodo record for the release you used.
+  The DOI below identifies SNEG across releases.
+title: "SNEG"
+type: software
+abstract: >-
+  A Wolfram Language package for symbolic calculations with noncommuting
+  operators of second quantization.
+authors:
+  - family-names: "Žitko"
+    given-names: "Rok"
+    affiliation: "Jožef Stefan Institute and Faculty of Mathematics and Physics, University of Ljubljana"
+    orcid: "https://orcid.org/0000-0002-0525-4056"
+  - family-names: "Ameye"
+    given-names: "Orjan"
+    affiliation: "University of Konstanz"
+  - family-names: "pkuqiuning"
+doi: "10.5281/zenodo.6470647"
+repository-code: "https://github.com/rokzitko/sneg"
+url: "https://nrgljubljana.ijs.si/sneg/"
+license: "GPL-2.0-or-later"
+keywords:
+  - second quantization
+  - many-body physics
+  - symbolic computation
+  - Wolfram Language
+references:
+  - type: article
+    authors:
+      - family-names: "Žitko"
+        given-names: "Rok"
+    title: "SNEG – Mathematica package for symbolic calculations with second-quantization-operator expressions"
+    journal: "Computer Physics Communications"
+    year: 2011
+    volume: 182
+    issue: 10
+    start: 2259
+    end: 2264
+    doi: "10.1016/j.cpc.2011.05.013"
