@@ -137,26 +137,22 @@ Get["/absolute/path/to/sneg/sneg.m"]
 
 ## Documentation
 
-The paclet installs English help pages for Mathematica 14.0 and later in the Wolfram Documentation Center: search
-for a SNEG function or open the guide page `paclet:SNEG/guide/SNEG`, which is
-also linked from the startup message in notebooks. The help pages are
-generated from the sources in [`doc/src`](doc/src); see
-[`doc/README.md`](doc/README.md) for the source format and for building the
-help pages from a checkout.
+**Mathematica help.** The SNEG 2.2 paclet includes searchable English
+function reference pages, tutorials, and evaluated examples in the Wolfram
+Documentation Center on Mathematica 14.0 or newer. Search for a SNEG
+function or click **Documentation** in the notebook startup message to
+open the SNEG guide (`paclet:SNEG/guide/SNEG`). See the
+[documentation build instructions](doc/README.md) to build the help pages
+from a checkout.
 
-The [stand-alone tutorial and reference manual](doc/manual/sneg-manual.tex)
-includes worked solid-state models, exercises, and solutions. Build the PDF
-with `wolframscript -file doc/manual/build-manual.wl` or open one of its
-[chapter notebooks](doc/notebooks/) in Mathematica.
+**Manual.** [*Second Quantization with SNEG* (PDF)](https://github.com/rokzitko/sneg/releases/download/v2.2.0/sneg-manual.pdf)
+includes worked solid-state models, a grouped function reference, and
+exercises with solutions. The [companion notebooks](doc/notebooks/) reproduce
+selected calculations in Mathematica. To build the PDF locally, run
+`wolframscript -file doc/manual/build-manual.wl` from the repository root.
+The output is `doc/manual/sneg-manual.pdf`.
 
-Older function-reference notebooks are available in
-[`docs/Documentation/English`](docs/Documentation/English/), including a
-legacy [`quickstart.nb`](docs/Documentation/English/quickstart.nb). They
-were created for Mathematica's former help browser and should be opened
-directly; the old "Rebuild Help Index" integration is not supported by
-modern Mathematica versions.
-
-Additional material includes:
+**Additional material**
 
 * Example notebooks and scripts in [`examples`](examples/).
 * [Momentum space and lattices](README_momentum.md),
@@ -165,9 +161,12 @@ Additional material includes:
   [Schrieffer-Wolff transformation](README_schriefferwolff.md),
   [equations of motion and Green's functions](README_greens.md), and
   [matrix-valued hopping](README_matrixhop.md).
-* The early minimalist [SNEG manual](docs/manual/manual.pdf).
 * The bundled preprint of the
   [Computer Physics Communications article](docs/CPC_paper/paper.pdf).
+* Legacy resources include the [early SNEG manual](docs/manual/manual.pdf)
+  and [function reference notebooks](docs/Documentation/English/). Open
+  these notebooks directly in Mathematica, including the archived
+  [`quickstart.nb`](docs/Documentation/English/quickstart.nb).
 
 When publishing work that uses SNEG, please cite Rok Zitko, "SNEG -
 Mathematica package for symbolic calculations with
