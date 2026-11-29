@@ -80,6 +80,37 @@ paclet (with `PacletDirectoryLoad` or a link in
 `build-paclet.m` generates the source notebooks and builds the release
 paclet, including the help pages.
 
+### Worked examples on the web
+
+Build the [static notebook mirror](https://nrgljubljana.ijs.si/sneg/examples/)
+with Python 3 and a Wolfram installation with a working notebook front end:
+
+```sh
+python3 doc/web/build.py
+```
+
+The builder reads `doc/notebooks/` and generates `build/sneg-web/examples/`.
+It exports equations as native MathML, verifies that each copyable Wolfram
+input parses to the original notebook boxes, and renders the saved outputs
+as PNGs. It copies the original notebooks alongside the pages. Edit the
+manual or case-study sources and regenerate the notebooks to change the
+calculations. Edit `doc/web/build.py` to change the web titles and summaries.
+
+Use `--notebooks DIR` to mirror a released snapshot. The initial publication
+used the `v2.2.0` notebooks:
+
+```sh
+mkdir -p build/sneg-web-2.2.0
+git archive v2.2.0 doc/notebooks | tar -x -C build/sneg-web-2.2.0
+python3 doc/web/build.py --notebooks build/sneg-web-2.2.0/doc/notebooks
+```
+
+The builder normally invokes `wolframscript`. Use `--kernel /path/to/WolframKernel`
+to select a particular local installation. Publish the generated directory
+under `/sneg/examples/` on nrgljubljana.ijs.si. The pages use the host’s shared
+stylesheet. Regenerate and check the site sitemap with the existing
+`generate_sitemap.py` after publishing.
+
 ### Wolfram Paclet Repository build
 
 Build with the Publisher ID authorized for your Wolfram account.

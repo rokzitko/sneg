@@ -1,0 +1,73 @@
+header nav {
+  margin-bottom: 1.25rem;
+}
+
+.example-list dt {
+  font-weight: 600;
+}
+
+.example-list dd {
+  margin: 0 0 1rem;
+}
+
+@media (max-width: 24rem) {
+  .equation {
+    /* Inline MathML lays out each expression as one unit. */
+    font-size: min(1em, 4.5vw);
+  }
+}
+
+.display-equation {
+  text-align: center;
+}
+
+.input-cell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+  margin: 1rem 0;
+}
+
+.input-cell pre {
+  width: 100%;
+  margin: 0;
+  tab-size: 2;
+}
+
+.copy-code {
+  padding: 0.25rem 0.55rem;
+  border: 1px solid #b4cbd7;
+  border-radius: 0.3rem;
+  color: #155e86;
+  background: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.copy-code:hover {
+  background: #f0f7f8;
+}
+
+.copy-status {
+  color: #526571;
+  font-size: 0.9rem;
+}
+
+.output-cell {
+  margin: 1rem 0;
+  padding: 0.6rem 1rem;
+  overflow-x: auto;
+  border: 1px solid #d9e3e8;
+  border-radius: 0.5rem;
+}
+
+.output-cell figcaption {
+  margin: 0 0 0.3rem;
+}
+
+.output-cell img {
+  display: block;
+  max-width: none;
+}
