@@ -1,4 +1,4 @@
-<|"Source" -> "dd.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "dd.md", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "snegfermionoperators[c];\nordering[c] = \
 SEA;\nsnegfreeindexes[k1, k2];\nwick[nc[c[AN, k1, UP], c[CR, k2, UP]]]", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 
@@ -24,11 +24,8 @@ SEA;\nsnegfreeindexes[k1, k2];\nwick[nc[c[AN, k1, UP], c[CR, k2, UP]]]",
              DisplayForm]}], -Sneg`dd[Sneg`nc[c[0, k2, 1], c[1, k1, 1]]]], 
          "+", TemplateBox[{RowBox[{"k1", ",", "k2"}]}, "KroneckerDeltaSeq"], 
          "-", RowBox[{TemplateBox[{RowBox[{"k1", ",", "k2"}]}, 
-            "KroneckerDeltaSeq"], " ", TagBox[RowBox[
-             {TagBox[StyleBox["\"\[Theta]\"", FontColor -> RGBColor[0, 1, 
-                  0]], StyleForm[#1, FontColor -> RGBColor[0, 1, 0]] & ], 
-              "(", RowBox[{"-", "k2"}], ")"}], DisplayForm]}]}], 
-       "Out[4]="}}|>, 
+            "KroneckerDeltaSeq"], " ", RowBox[{"UnitStep", "[", 
+             RowBox[{"-", "k2"}], "]"}]}]}], "Out[4]="}}|>, 
    <|"Code" -> "vev[dd[nc[c[CR, k1, UP], c[AN, k2, UP]]]]", "Reset" -> False, 
     "InLabel" -> "In[5]:=", "Cells" -> {{"Output", "0", "Out[5]="}}|>, 
    <|"Code" -> "snegfermionoperators[c];\nsnegrealconstants[t];\ndd[t \
@@ -73,16 +70,12 @@ dd[_] -> 0", "Reset" -> True, "InLabel" -> "In[1]:=",
     "Cells" -> {{"Output", RowBox[{TemplateBox[{RowBox[{"k1", ",", "k2"}]}, 
           "KroneckerDeltaSeq"], "-", RowBox[
           {TemplateBox[{RowBox[{"k1", ",", "k2"}]}, "KroneckerDeltaSeq"], 
-           " ", TagBox[RowBox[{TagBox[StyleBox["\"\[Theta]\"", FontColor -> 
-                 RGBColor[0, 1, 0]], StyleForm[#1, FontColor -> RGBColor[0, 
-                   1, 0]] & ], "(", RowBox[{"-", "k2"}], ")"}], 
-            DisplayForm]}]}], "Out[4]="}}|>, 
+           " ", RowBox[{"UnitStep", "[", RowBox[{"-", "k2"}], "]"}]}]}], 
+       "Out[4]="}}|>, 
    <|"Code" -> "vevwick[nc[c[AN, k1, UP], c[CR, k2, UP]]]", "Reset" -> False, 
     "InLabel" -> "In[5]:=", "Cells" -> 
      {{"Output", RowBox[{TemplateBox[{RowBox[{"k1", ",", "k2"}]}, 
           "KroneckerDeltaSeq"], "-", RowBox[
           {TemplateBox[{RowBox[{"k1", ",", "k2"}]}, "KroneckerDeltaSeq"], 
-           " ", TagBox[RowBox[{TagBox[StyleBox["\"\[Theta]\"", FontColor -> 
-                 RGBColor[0, 1, 0]], StyleForm[#1, FontColor -> RGBColor[0, 
-                   1, 0]] & ], "(", RowBox[{"-", "k2"}], ")"}], 
-            DisplayForm]}]}], "Out[5]="}}|>}|>
+           " ", RowBox[{"UnitStep", "[", RowBox[{"-", "k2"}], "]"}]}]}], 
+       "Out[5]="}}|>}|>

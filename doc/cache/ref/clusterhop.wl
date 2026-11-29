@@ -1,4 +1,4 @@
-<|"Source" -> "clusterhop.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "clusterhop.md", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "snegspinlessfermionoperators[f];\nsnegrealconstan\
 ts[t];\nclusterhop[-t, f, f, 1, {3}]", "Reset" -> True, 
     "InLabel" -> "In[1]:=", "Cells" -> 
@@ -290,12 +290,11 @@ m + Pi/2)/3], {m, 0, 2}]]", "Reset" -> True, "InLabel" -> "In[1]:=",
     "Cells" -> {{"Output", RowBox[{"{", RowBox[{"0", ",", "0", ",", "0"}], 
          "}"}], "Out[5]="}}|>, <|"Code" -> "snegfermionoperators[c];\nsnegrea\
 lconstants[t, U];\nops = Table[c[n], {n, 0, 3}];\nH = clusterhop[-t, c, c, 1, \
-{4}] + U Sum[hubbard[c[n]], {n, 0, 3}];\nmakebasis[ops];\nbz = \
-Select[qszbasis[ops], First[#] == {0, 0} \
-&];\nMin[Eigenvalues[N[matrixrepresentationop[H /. {t -> 1, U -> 4}, bz[[1, \
-2]]]]]]", "Reset" -> True, "InLabel" -> "In[1]:=", 
-    "Cells" -> {{"Output", RowBox[{"-", "2.1027484834620744`"}], 
-       "Out[7]="}}|>, 
+{4}] + U Sum[hubbard[c[n]], {n, 0, 3}];\nbz = Select[qszbasisvc[ops, 1/2], \
+First[#] == {0, 0} &];\nm = matrixrepresentationvcsparse[H /. {t -> 1, U -> \
+4}, bz[[1, 2]]];\nMin[Eigenvalues[N[Normal[m]]]]", "Reset" -> True, 
+    "InLabel" -> "In[1]:=", "Cells" -> 
+     {{"Output", RowBox[{"-", "2.102748483462082`"}], "Out[7]="}}|>, 
    <|"Code" -> 
      "snegspinlessfermionoperators[f];\nclusterhop[-1, f, f, 1, {2, 2}]", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 

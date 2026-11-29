@@ -13,7 +13,7 @@ The names below occur in older SNEG notebooks, model initializers or user-define
 - `su3g[i]`, for integer *i* from 1 to 8, gives the Gell-Mann matrices. For generators $t_a$ normalized by $\mathrm{Tr}(t_a t_b)=\delta_{ab}/2$, use `su3t[i]`, which divides the matrix by two.
 - `xstates[X]` is the ordered state list of a declared Hubbard-operator family; `xparities[X]` maps state labels to parities. `snegxparity` gives the parity of the transition, the sum of the two state parities modulo two. Make these assignments through `snegxoperators`.
 - `snegaddop` is the single-family fermion registration step. Use `snegfermionoperators` or `snegspinlessfermionoperators`. `snegnonopQ` marks commuting symbols or function heads. A Grassmann coefficient requires its own declaration, not this marker.
-- `snegpositiveconstants` also installs rules on `Power` for square roots. For local simplifications use a real-constant declaration and explicit positive assumptions instead.
+- `snegpositiveconstants[p]` declares a real scalar and supplies the assumption `p > 0` to `SnegFullSimplify`. In other Wolfram Language functions use an explicit assumption, for example `Refine[Sqrt[p^2], p > 0]`.
 
 ## Symbolic sums and simplification
 - `snegsumJoinWithRenaming` joins iterator lists when multiplying symbolic sums. `ssJWRnewname` creates and declares an index avoiding the names already in use; `FreeOfIndexQ` tests independence from all indices in a list. Use `nc` on the two sums to include capture avoidance.

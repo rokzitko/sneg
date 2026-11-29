@@ -1,4 +1,4 @@
-<|"Source" -> "snegAssuming.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "snegAssuming.md", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "snegfreeindexes[k];\n{k > 0, snegAssuming[k /: k \
 > 0 = True, k > 0], k > 0}", "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Output", RowBox[{"{", RowBox[{RowBox[{"k", ">", "0"}], ",", 
@@ -35,7 +35,5 @@ UP]]]]}", "Reset" -> False, "InLabel" -> "In[5]:=",
 k < 0, k >= 0, UnitStep[k]}]", "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Output", RowBox[{"{", RowBox[{"True", ",", 
            RowBox[{"k", "<", "0"}], ",", RowBox[{"k", "\[GreaterEqual]", 
-             "0"}], ",", TagBox[RowBox[{TagBox[StyleBox["\"\[Theta]\"", 
-                FontColor -> RGBColor[0, 1, 0]], StyleForm[#1, FontColor -> 
-                  RGBColor[0, 1, 0]] & ], "(", "k", ")"}], DisplayForm]}], 
-         "}"}], "Out[2]="}}|>}|>
+             "0"}], ",", RowBox[{"UnitStep", "[", "k", "]"}]}], "}"}], 
+       "Out[2]="}}|>}|>

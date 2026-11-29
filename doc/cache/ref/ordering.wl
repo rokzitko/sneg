@@ -1,4 +1,4 @@
-<|"Source" -> "ordering.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "ordering.md", "SnegVersion" -> "2.2.1", 
  "Results" -> 
   {<|"Code" -> 
      "snegfermionoperators[c];\n{ordering[c], nc[c[AN, 1, UP], c[CR, 1, \
@@ -143,38 +143,22 @@ vev[nc[d[CR, k, UP], d[AN, q, DO]]]}", "Reset" -> True,
     "InLabel" -> "In[1]:=", "Cells" -> 
      {{"Output", RowBox[{"{", RowBox[
           {RowBox[{TemplateBox[{RowBox[{"k", ",", "q"}]}, 
-              "KroneckerDeltaSeq"], " ", TagBox[RowBox[{TagBox[StyleBox[
-                  "\"\[Theta]\"", FontColor -> RGBColor[0, 1, 0]], 
-                 StyleForm[#1, FontColor -> RGBColor[0, 1, 0]] & ], "(", 
-                RowBox[{"-", "k"}], ")"}], DisplayForm]}], ",", "0"}], "}"}], 
-       "Out[4]="}}|>, <|"Code" -> "{vevwick[nc[d[CR, k, UP], d[CR, q, DO], \
-d[AN, q, DO], d[AN, k, UP]]], vevwick[nc[d[CR, k, UP], d[CR, q, UP], d[AN, q, \
-UP], d[AN, k, UP]]]}", "Reset" -> False, "InLabel" -> "In[5]:=", 
+              "KroneckerDeltaSeq"], " ", RowBox[{"UnitStep", "[", RowBox[
+                {"-", "k"}], "]"}]}], ",", "0"}], "}"}], "Out[4]="}}|>, 
+   <|"Code" -> "{vevwick[nc[d[CR, k, UP], d[CR, q, DO], d[AN, q, DO], d[AN, \
+k, UP]]], vevwick[nc[d[CR, k, UP], d[CR, q, UP], d[AN, q, UP], d[AN, k, \
+UP]]]}", "Reset" -> False, "InLabel" -> "In[5]:=", 
     "Cells" -> {{"Output", RowBox[
-        {"{", RowBox[{RowBox[{TagBox[RowBox[{TagBox[StyleBox["\"\[Theta]\"", 
-                  FontColor -> RGBColor[0, 1, 0]], StyleForm[#1, FontColor -> 
-                    RGBColor[0, 1, 0]] & ], "(", RowBox[{"-", "k"}], ")"}], 
-              DisplayForm], " ", TagBox[RowBox[{TagBox[StyleBox[
-                  "\"\[Theta]\"", FontColor -> RGBColor[0, 1, 0]], 
-                 StyleForm[#1, FontColor -> RGBColor[0, 1, 0]] & ], "(", 
-                RowBox[{"-", "q"}], ")"}], DisplayForm]}], ",", 
-           RowBox[{RowBox[{TagBox[RowBox[{TagBox[StyleBox["\"\[Theta]\"", 
-                    FontColor -> RGBColor[0, 1, 0]], StyleForm[#1, 
-                     FontColor -> RGBColor[0, 1, 0]] & ], "(", RowBox[
-                   {"-", "k"}], ")"}], DisplayForm], " ", TagBox[
-                RowBox[{TagBox[StyleBox["\"\[Theta]\"", FontColor -> 
-                     RGBColor[0, 1, 0]], StyleForm[#1, FontColor -> RGBColor[
-                       0, 1, 0]] & ], "(", RowBox[{"-", "q"}], ")"}], 
-                DisplayForm]}], "-", RowBox[{SuperscriptBox[TemplateBox[
-                 {RowBox[{"k", ",", "q"}]}, "KroneckerDeltaSeq"], "2"], " ", 
-               TagBox[RowBox[{TagBox[StyleBox["\"\[Theta]\"", FontColor -> 
-                     RGBColor[0, 1, 0]], StyleForm[#1, FontColor -> RGBColor[
-                       0, 1, 0]] & ], "(", RowBox[{"-", "k"}], ")"}], 
-                DisplayForm], " ", TagBox[RowBox[{TagBox[StyleBox[
-                    "\"\[Theta]\"", FontColor -> RGBColor[0, 1, 0]], 
-                   StyleForm[#1, FontColor -> RGBColor[0, 1, 0]] & ], "(", 
-                  RowBox[{"-", "q"}], ")"}], DisplayForm]}]}]}], "}"}], 
-       "Out[5]="}}|>, <|"Code" -> "snegfermionoperators[d];\nordering[d] = \
+        {"{", RowBox[{RowBox[{RowBox[{"UnitStep", "[", RowBox[{"-", "k"}], 
+               "]"}], " ", RowBox[{"UnitStep", "[", RowBox[{"-", "q"}], 
+               "]"}]}], ",", RowBox[{RowBox[{RowBox[{"UnitStep", "[", 
+                 RowBox[{"-", "k"}], "]"}], " ", RowBox[{"UnitStep", "[", 
+                 RowBox[{"-", "q"}], "]"}]}], "-", RowBox[{SuperscriptBox[
+                TemplateBox[{RowBox[{"k", ",", "q"}]}, "KroneckerDeltaSeq"], 
+                "2"], " ", RowBox[{"UnitStep", "[", RowBox[{"-", "k"}], 
+                 "]"}], " ", RowBox[{"UnitStep", "[", RowBox[{"-", "q"}], 
+                 "]"}]}]}]}], "}"}], "Out[5]="}}|>, 
+   <|"Code" -> "snegfermionoperators[d];\nordering[d] = \
 SEA;\nsnegfreeindexes[kh, kp];\nkh /: kh < 0 = True;\nkp /: kp > 0 = \
 True;\n{nc[d[CR, kh, UP], d[AN, kh, UP]], nc[d[AN, kp, UP], d[CR, kh, UP]]}", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 
@@ -336,21 +320,19 @@ a[CR]], vevwick[nc[a[AN], a[AN], a[CR], a[CR]]]}", "Reset" -> True,
 SEA;\nsnegfreeindexes[k];\nsnegrealfunctions[eps];\nvev[sum[eps[k] \
 number[d[k]], {k}]]", "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Output", RowBox[{"2", " ", RowBox[{"sum", "[", 
-           RowBox[{RowBox[{RowBox[{"eps", "[", "k", "]"}], " ", TagBox[
-                RowBox[{TagBox[StyleBox["\"\[Theta]\"", FontColor -> 
-                     RGBColor[0, 1, 0]], StyleForm[#1, FontColor -> RGBColor[
-                       0, 1, 0]] & ], "(", RowBox[{"-", "k"}], ")"}], 
-                DisplayForm]}], ",", RowBox[{"{", "k", "}"}]}], "]"}]}], 
-       "Out[5]="}}|>, <|"Code" -> "snegfermionoperators[d];\nordering[d] = \
-SEA;\nph = nc[d[CR, 2, UP], d[AN, -1, UP], VACUUM];\n{nc[conj[ph], ph], \
-nc[conj[ph], number[d[2]], ph], nc[conj[ph], number[d[-1]], ph]}", 
-    "Reset" -> True, "InLabel" -> "In[1]:=", 
-    "Cells" -> {{"Output", RowBox[{"{", RowBox[{"1", ",", "1", ",", "1"}], 
-         "}"}], "Out[4]="}}|>, <|"Code" -> "snegfermionoperators[h];\norderin\
-g[h] = HF;\noccupied = {1};\nh /: iscreation[h[t_, n_, s_]] := \
-If[MemberQ[occupied, n], t === AN, t === CR];\nh /: isannihilation[h[t_, n_, \
-s_]] := If[MemberQ[occupied, n], t === CR, t === AN];\nh /: snegOrderedQ[x1 : \
-h[___], x2 : h[___]] := Which[iscreation[x1] && isannihilation[x2], True, \
+           RowBox[{RowBox[{RowBox[{"eps", "[", "k", "]"}], " ", RowBox[
+                {"UnitStep", "[", RowBox[{"-", "k"}], "]"}]}], ",", 
+             RowBox[{"{", "k", "}"}]}], "]"}]}], "Out[5]="}}|>, 
+   <|"Code" -> "snegfermionoperators[d];\nordering[d] = SEA;\nph = nc[d[CR, \
+2, UP], d[AN, -1, UP], VACUUM];\n{nc[conj[ph], ph], nc[conj[ph], \
+number[d[2]], ph], nc[conj[ph], number[d[-1]], ph]}", "Reset" -> True, 
+    "InLabel" -> "In[1]:=", "Cells" -> 
+     {{"Output", RowBox[{"{", RowBox[{"1", ",", "1", ",", "1"}], "}"}], 
+       "Out[4]="}}|>, <|"Code" -> "snegfermionoperators[h];\nordering[h] = \
+HF;\noccupied = {1};\nh /: iscreation[h[t_, n_, s_]] := If[MemberQ[occupied, \
+n], t === AN, t === CR];\nh /: isannihilation[h[t_, n_, s_]] := \
+If[MemberQ[occupied, n], t === CR, t === AN];\nh /: snegOrderedQ[x1 : h[___], \
+x2 : h[___]] := Which[iscreation[x1] && isannihilation[x2], True, \
 isannihilation[x1] && iscreation[x2], False, True, OrderedQ[{x1, \
 x2}]];\n{nc[h[CR, 1, UP], h[AN, 1, UP]], nc[h[CR, 2, UP], h[AN, 1, UP]], \
 nc[h[AN, 1, UP], h[CR, 2, UP]]}", "Reset" -> True, "InLabel" -> "In[1]:=", 

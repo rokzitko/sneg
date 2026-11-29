@@ -80,6 +80,27 @@ paclet (with `PacletDirectoryLoad` or a link in
 `build-paclet.m` generates the source notebooks and builds the release
 paclet, including the help pages.
 
+### Wolfram Paclet Repository build
+
+Build with the Publisher ID authorized for your Wolfram account.
+
+```sh
+wolframscript -file build-paclet.m publisher RokZitko
+```
+
+This example stages the source in `build/wolfram/RokZitko/stage/SNEG` and
+places the archive in `build/wolfram/RokZitko`. It uses the paclet name
+`RokZitko/SNEG`, the load context ``RokZitko`SNEG` ``, and the guide URI
+`paclet:RokZitko/SNEG/guide/SNEG`. Copy the staged source into a submission
+directory before adding the Wolfram Paclet Resource Definition Notebook.
+Use the definition notebook to check, build, and submit the paclet under
+the authorized Publisher ID.
+
+Record SNEG's notebook and kernel effects in the definition notebook's
+disclosures. `PrettyInput` sets a `CenterDot` input rule, `PrettyOutput`
+sets `MakeBoxes` rules for SNEG expressions, and operator and scalar
+declarations attach properties to the symbols supplied by the caller.
+
 `test-docs.m` re-evaluates the examples of all pages in fresh kernels and
 compares every output, printed output, and message with the cache. Run it
 after changes of the package; if an output changed intentionally, update the

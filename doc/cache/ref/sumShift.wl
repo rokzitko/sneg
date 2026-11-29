@@ -1,4 +1,4 @@
-<|"Source" -> "sumShift.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "sumShift.md", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "snegfermionoperators[ck];\nsnegmomentumindexes[{k\
 , q}, Ns];\nsumShift[sum[number[ck[k + q]], {k}], k -> k - q]", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 
@@ -182,13 +182,8 @@ SEA;\nsnegmomentumindexes[{k, q}, Ns];\nrho[qq_] := sum[nc[a[CR, k + qq, UP], \
 a[AN, k, UP]], {k}];\nsumSimplifyKD[vev[komutator[rho[q], rho[-q]]]]", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Output", RowBox[
-        {RowBox[{"sum", "[", RowBox[{TagBox[RowBox[{TagBox[StyleBox[
-                  "\"\[Theta]\"", FontColor -> RGBColor[0, 1, 0]], 
-                 StyleForm[#1, FontColor -> RGBColor[0, 1, 0]] & ], "(", 
-                RowBox[{"-", "k1"}], ")"}], DisplayForm], ",", 
-             RowBox[{"{", "k1", "}"}]}], "]"}], "-", 
-         RowBox[{"sum", "[", RowBox[{TagBox[RowBox[{TagBox[StyleBox[
-                  "\"\[Theta]\"", FontColor -> RGBColor[0, 1, 0]], 
-                 StyleForm[#1, FontColor -> RGBColor[0, 1, 0]] & ], "(", 
-                RowBox[{RowBox[{"-", "k1"}], "+", "q"}], ")"}], DisplayForm], 
-             ",", RowBox[{"{", "k1", "}"}]}], "]"}]}], "Out[5]="}}|>}|>
+        {RowBox[{"sum", "[", RowBox[{RowBox[{"UnitStep", "[", RowBox[
+                {"-", "k1"}], "]"}], ",", RowBox[{"{", "k1", "}"}]}], "]"}], 
+         "-", RowBox[{"sum", "[", RowBox[{RowBox[{"UnitStep", "[", RowBox[
+                {RowBox[{"-", "k1"}], "+", "q"}], "]"}], ",", 
+             RowBox[{"{", "k1", "}"}]}], "]"}]}], "Out[5]="}}|>}|>

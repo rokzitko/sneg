@@ -1,4 +1,4 @@
-<|"Source" -> "normalorder.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "normalorder.md", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "snegfermionoperators[c];\nordering[c] = \
 SEA;\nsnegfreeindexes[k];\nnormalorder[nc[c[CR, k, UP], c[AN, k, UP]]]", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 
@@ -15,12 +15,9 @@ SEA;\nsnegfreeindexes[k];\nnormalorder[nc[c[CR, k, UP], c[AN, k, UP]]]",
                   StyleForm[#1, FontColor -> RGBColor[1, 0, 0]] & ]}], 
                "\"\""}, "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
              ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> {1, 1}], 
-            DisplayForm]}], "-", TagBox[RowBox[
-           {TagBox[StyleBox["\"\[Theta]\"", FontColor -> RGBColor[0, 1, 0]], 
-             StyleForm[#1, FontColor -> RGBColor[0, 1, 0]] & ], "(", 
-            RowBox[{"-", "k"}], ")"}], DisplayForm]}], "Out[4]="}}|>, 
-   <|"Code" -> "vev[%]", "Reset" -> False, "InLabel" -> "In[5]:=", 
-    "Cells" -> {{"Output", "0", "Out[5]="}}|>, 
+            DisplayForm]}], "-", RowBox[{"UnitStep", "[", RowBox[{"-", "k"}], 
+           "]"}]}], "Out[4]="}}|>, <|"Code" -> "vev[%]", "Reset" -> False, 
+    "InLabel" -> "In[5]:=", "Cells" -> {{"Output", "0", "Out[5]="}}|>, 
    <|"Code" -> "snegfermionoperators[c];\nordering[c] = \
 SEA;\nsnegfreeindexes[k1, k2];\nnormalorder[nc[c[AN, k1, UP], c[CR, k2, \
 UP]]]", "Reset" -> True, "InLabel" -> "In[1]:=", 
@@ -40,12 +37,11 @@ UP]]]", "Reset" -> True, "InLabel" -> "In[1]:=",
                    SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
                  ScriptBaselineShifts -> {1, 1}], DisplayForm]}], ")"}]}], 
          "+", RowBox[{TemplateBox[{RowBox[{"k1", ",", "k2"}]}, 
-            "KroneckerDeltaSeq"], " ", TagBox[RowBox[
-             {TagBox[StyleBox["\"\[Theta]\"", FontColor -> RGBColor[0, 1, 
-                  0]], StyleForm[#1, FontColor -> RGBColor[0, 1, 0]] & ], 
-              "(", RowBox[{"-", "k2"}], ")"}], DisplayForm]}]}], 
-       "Out[4]="}}|>, <|"Code" -> "snegfermionoperators[d];\nnormalorder[nc[d\
-[AN, 1, UP], d[CR, 1, UP]]]", "Reset" -> True, "InLabel" -> "In[1]:=", 
+            "KroneckerDeltaSeq"], " ", RowBox[{"UnitStep", "[", 
+             RowBox[{"-", "k2"}], "]"}]}]}], "Out[4]="}}|>, 
+   <|"Code" -> 
+     "snegfermionoperators[d];\nnormalorder[nc[d[AN, 1, UP], d[CR, 1, UP]]]", 
+    "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Output", RowBox[
         {"-", RowBox[{"(", RowBox[{TagBox[StyleBox[TemplateBox[
                 {"d", RowBox[{"1", TagBox[StyleBox["\"\[UpArrow]\"", 
@@ -135,11 +131,8 @@ nc[c[CR, k, UP], c[AN, k, UP]], {k}]]", "Reset" -> True,
                    ScriptBaselineShifts -> {1, 1}], DisplayForm]}]}], ",", 
              RowBox[{"{", "k", "}"}]}], "]"}], "-", 
          RowBox[{"sum", "[", RowBox[{RowBox[{RowBox[{"eps", "[", "k", "]"}], 
-               " ", TagBox[RowBox[{TagBox[StyleBox["\"\[Theta]\"", 
-                    FontColor -> RGBColor[0, 1, 0]], StyleForm[#1, 
-                     FontColor -> RGBColor[0, 1, 0]] & ], "(", RowBox[
-                   {"-", "k"}], ")"}], DisplayForm]}], ",", 
-             RowBox[{"{", "k", "}"}]}], "]"}]}], "Out[5]="}}|>, 
+               " ", RowBox[{"UnitStep", "[", RowBox[{"-", "k"}], "]"}]}], 
+             ",", RowBox[{"{", "k", "}"}]}], "]"}]}], "Out[5]="}}|>, 
    <|"Code" -> "snegfermionoperators[c];\nordering[c] = \
 SEA;\nsnegfreeindexes[k1, k2];\nx = nc[c[CR, k1, UP], c[AN, k2, \
 UP]];\nnormalorder[x] == x - vev[x]", "Reset" -> True, 
@@ -196,16 +189,14 @@ c[CR, k3, UP], c[AN, k4, UP]];\nnormalorder[x]", "Reset" -> True,
          RowBox[{TemplateBox[{RowBox[{"k1", ",", "k4"}]}, 
             "KroneckerDeltaSeq"], " ", TemplateBox[
             {RowBox[{"k2", ",", "k3"}]}, "KroneckerDeltaSeq"], " ", 
-           TagBox[RowBox[{TagBox[StyleBox["\"\[Theta]\"", FontColor -> 
-                 RGBColor[0, 1, 0]], StyleForm[#1, FontColor -> RGBColor[0, 
-                   1, 0]] & ], "(", RowBox[{"-", "k1"}], ")"}], 
-            DisplayForm]}], "+", RowBox[{"vev", "[", 
-           RowBox[{TagBox[StyleBox[TemplateBox[{"c", RowBox[{"k1", 
-                   TagBox[StyleBox["\"\[UpArrow]\"", FontColor -> RGBColor[1, 
-                       0, 0]], StyleForm[#1, FontColor -> RGBColor[1, 0, 
-                        0]] & ]}], "\"\[Dagger]\""}, "Subsuperscript", 
-                SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 
-                1, ScriptBaselineShifts -> {1, 1}], DisplayForm], 
+           RowBox[{"UnitStep", "[", RowBox[{"-", "k1"}], "]"}]}], "+", 
+         RowBox[{"vev", "[", RowBox[{TagBox[StyleBox[TemplateBox[
+                {"c", RowBox[{"k1", TagBox[StyleBox["\"\[UpArrow]\"", 
+                     FontColor -> RGBColor[1, 0, 0]], StyleForm[#1, 
+                      FontColor -> RGBColor[1, 0, 0]] & ]}], 
+                 "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
+                 SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+               ScriptBaselineShifts -> {1, 1}], DisplayForm], 
              StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
              TagBox[StyleBox[TemplateBox[{"c", RowBox[{"k3", TagBox[
                     StyleBox["\"\[UpArrow]\"", FontColor -> RGBColor[1, 0, 

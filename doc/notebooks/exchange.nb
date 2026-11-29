@@ -41,13 +41,9 @@ expectation value of the two-particle operator splits into the direct \
                 "KroneckerDeltaSeq"], " ", TemplateBox[{RowBox[{"k2", ",", 
                    "k4"}]}, "KroneckerDeltaSeq"], " ", TemplateBox[
                 {RowBox[{"s1", ",", "s2"}]}, "KroneckerDeltaSeq"]}]}], ")"}], 
-         " ", TagBox[RowBox[{TagBox[StyleBox["\"\[Theta]\"", 
-              FontColor -> RGBColor[0, 1, 0]], StyleForm[#1, FontColor -> 
-                RGBColor[0, 1, 0]] & ], "(", RowBox[{"-", "k1"}], ")"}], 
-          DisplayForm], " ", TagBox[RowBox[{TagBox[StyleBox["\"\[Theta]\"", 
-              FontColor -> RGBColor[0, 1, 0]], StyleForm[#1, FontColor -> 
-                RGBColor[0, 1, 0]] & ], "(", RowBox[{"-", "k2"}], ")"}], 
-          DisplayForm]}]], "Output", CellLabel -> "Out[4]="]}, Open]], 
+         " ", RowBox[{"UnitStep", "[", RowBox[{"-", "k1"}], "]"}], " ", 
+         RowBox[{"UnitStep", "[", RowBox[{"-", "k2"}], "]"}]}]], "Output", 
+      CellLabel -> "Out[4]="]}, Open]], 
   Cell[TextData[{"For the electron gas with ", 
      Cell[BoxData[FormBox[RowBox[{SubscriptBox["H", StyleBox["int", 
             FontSlant -> "Plain"]], "=", FractionBox["1", 

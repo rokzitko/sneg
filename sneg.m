@@ -31,7 +31,7 @@
 
 BeginPackage["Sneg`"];
 
-snegidstring = "sneg.m 2.2.0 Nov 2026";
+snegidstring = "sneg.m 2.2.1 Nov 2026";
 snegcopyright = "Copyright (C) 2002-2026 Rok Zitko";
 
 $SnegVersion = StringSplit[snegidstring][[2]];
@@ -1050,6 +1050,7 @@ If[!ValueQ[listmajoranaoperators], listmajoranaoperators={} ];
 If[!ValueQ[listspinoperators],     listspinoperators={} ];
 
 If[!ValueQ[listrealconstants],     listrealconstants={} ];
+If[!ValueQ[listpositiveconstants], listpositiveconstants={} ];
 If[!ValueQ[listintegerconstants],  listintegerconstants={} ];
 If[!ValueQ[listcomplexconstants],  listcomplexconstants={} ];
 If[!ValueQ[listgrassmanconstants], listgrassmanconstants={} ];
@@ -1228,16 +1229,10 @@ flagrealfunction[x_] := (
 );
 snegrealfunctions[l__] := Scan[flagrealfunction, {l}];
 
-snegpositiveconstants[l__] := Scan[
-{  snegnonopQ[#] ^= True;
-   Conjugate[#] ^= #;
-   addto[listrealconstants, #];
-
-   Unprotect[Power];
-   Power[Power[#, n_], 1/2] /; (EvenQ[n]) := Power[#,n/2];
-   Power[-Power[#, n_], 1/2] /; (EvenQ[n]) := I Power[#,n/2];
-   Protect[Power];
-}&, {l}];
+snegpositiveconstants[l__] := (
+  snegrealconstants[l];
+  Scan[addto[listpositiveconstants, #] &, {l}]
+);
 
 sneggrassmanconstants[l__] := Scan[
 {
@@ -1338,40 +1333,10 @@ snegfreeindexes[l__] := Scan[
    addto[listfreeindexes, #];}&,
 {l}];
 
-(* Make commonly used functions Numeric *)
-SetAttributes[KroneckerDelta, NumericFunction];
-SetAttributes[UnitStep, NumericFunction];
-
-Unprotect[KroneckerDelta];
-KroneckerDelta[a_List, b_List] /; Length[a] == Length[b] :=
-  Inner[KroneckerDelta, a, b, Times];
-
-KroneckerDelta /: Conjugate[KroneckerDelta[a__]] :=
-  KroneckerDelta[a] /; Conjugate[{a}] === {a};
-
-Protect[KroneckerDelta];
-
-Unprotect[UnitStep];
-UnitStep /: Conjugate[UnitStep[a_]] :=
-  UnitStep[a] /; Conjugate[a] === a;
-Protect[UnitStep];
-
-If[PrettyOutput,
-  Unprotect[KroneckerDelta];
-  Format[KroneckerDelta[x_, y_], StandardForm] :=
-   DisplayForm @
-    StyleBox[SubscriptBox[StyleForm["\[Delta]", FontColor -> Green],
-        RowBox[{x,y}]],
-        ScriptSizeMultipliers -> 1,
-        ScriptBaselineShifts -> {1, 1}];
-  Protect[KroneckerDelta];
-
-  Unprotect[UnitStep];
-  Format[UnitStep[x_], StandardForm] := DisplayForm @
-    RowBox[{StyleForm["\[Theta]", FontColor -> Green],
-      "(", x, ")"}];
-  Protect[UnitStep];
-];
+(* The delta for matching tuples is the product of their component deltas. *)
+snegdelta[a_List, b_List] /; Length[a] == Length[b] :=
+  Times @@ MapThread[snegdelta, {a, b}];
+snegdelta[a_, b_] := KroneckerDelta[a, b];
 
 (* Checking for operator quantities with indexes *)
 operatorQ[op_?operatorQ[k___]] := True;
@@ -1392,7 +1357,8 @@ operator expressions. Applications f[...] of declared real or complex
 functions (snegnonopQ[f]) are numbers. *)
 
 isnumericQ[z_] := And @@ (If[NumericQ@#, True,
-  If[MemberQ[Quiet[Attributes@Evaluate@Head@#], NumericFunction] ||
+  If[Head[#] === KroneckerDelta || Head[#] === UnitStep ||
+     MemberQ[Quiet[Attributes@Evaluate@Head@#], NumericFunction] ||
      snegnonopQ[#] === True || snegnonopQ[Head[#]] === True, True, False]] & /@
   Level[If[FreeQ[z, avg], z, z /. _avg -> 1], {0, Infinity}]);
 
@@ -1688,7 +1654,7 @@ snegOrderedQ[x1:op_[__], x2:op_[__]] /; majoranaQ[op] := OrderedQ[{x1, x2}];
 
 acmt[x1:op_[j1__], x2:op_[j2__]] /; majoranaQ[op] :=
   If[Length[{j1}] == Length[{j2}],
-    Inner[KroneckerDelta, {j1}, {j2}, Times], 0];
+    Inner[snegdelta, {j1}, {j2}, Times], 0];
 
 acmt[x1:op1_[___], x2:op2_[___]] /; majoranaQ[op1] && majoranaQ[op2] && op1 =!= op2 := 0;
 
@@ -1816,7 +1782,7 @@ acmt[op_[i1_], op_[i2_]] /; fermionQ[op] := If[i1 =!= i2, 1, 0];
 
 acmt[op_[i1_, j1___], op_[i2_, j2___]] /; fermionQ[op] :=
   If[i1 =!= i2 && Length[{j1}] == Length[{j2}],
-    Inner[KroneckerDelta, {j1}, {j2}, Times], 0];
+    Inner[snegdelta, {j1}, {j2}, Times], 0];
 
 
 (* cmt[op1, op2] returns the commutator [op1,op2] for bosonic operators. *)
@@ -1827,11 +1793,11 @@ cmt[op_[AN], op_[CR]] /; bosonQ[op] = +1;
 
 cmt[op_[CR, j1__], op_[AN, j2__]] /; bosonQ[op] :=
   If[Length[{j1}] == Length[{j2}],
-    -Inner[KroneckerDelta, {j1}, {j2}, Times], 0];
+    -Inner[snegdelta, {j1}, {j2}, Times], 0];
 
 cmt[op_[AN, j1__], op_[CR, j2__]] /; bosonQ[op] :=
   If[Length[{j1}] == Length[{j2}],
-    +Inner[KroneckerDelta, {j1}, {j2}, Times], 0];
+    +Inner[snegdelta, {j1}, {j2}, Times], 0];
 
 
 
@@ -1872,7 +1838,7 @@ cmt[op_[i___, SPININDEXy], op_[i___, SPININDEXm]] /; spinQ[op] = -I op[i, SPININ
 
 cmt[op_[i1__, j1_], op_[i2__, j2_]] /; spinQ[op] && {i1} =!= {i2} :=
   If[Length[{i1}] == Length[{i2}],
-    +Inner[KroneckerDelta, {i1}, {i2}, Times], 0] cmt[op[i1, j1], op[i1, j2]];
+    +Inner[snegdelta, {i1}, {i2}, Times], 0] cmt[op[i1, j1], op[i1, j2]];
 
 cmt[op1_?spinQ[i1___], op2_?spinQ[i2___]] /; (op1 =!= op2) = 0;
 
@@ -1953,9 +1919,18 @@ dd[a___, HoldPattern[dd[b__]], c___] := dd[a, b, c];
 dd[] := 1;
 
 (* Conjugation *)
+snegscalarconjugate[z_] := Conjugate[z] /. {
+  HoldPattern[Conjugate[KroneckerDelta[a__]]] /; Conjugate[{a}] === {a} :> KroneckerDelta[a],
+  HoldPattern[Conjugate[UnitStep[a_]]] /; Conjugate[a] === a :> UnitStep[a],
+  HoldPattern[Conjugate[a : (_Plus | _Times)]] /; !FreeQ[a, _KroneckerDelta | _UnitStep] :>
+    Map[snegscalarconjugate, a],
+  HoldPattern[Conjugate[a_^n_Integer]] /; !FreeQ[a, _KroneckerDelta | _UnitStep] :>
+    snegscalarconjugate[a]^n
+};
+
 SetAttributes[conj, Listable];
-conj[z_?isnumericQ] := Conjugate[z];
-conj[z_?isnumericQ a_] := Conjugate[z] conj[a];
+conj[z_?isnumericQ] := snegscalarconjugate[z];
+conj[z_?isnumericQ a_] := snegscalarconjugate[z] conj[a];
 conj[a_ + b_] := conj[a] + conj[b];
 conj[nc[a_, b__]] := conj[nc[b]] ~ nc ~ conj[a];
 
@@ -2206,9 +2181,9 @@ isnumericQ[sum[z_?isnumericQ, {__}]] := True;
 scalar[a_. scalar[b_]] := scalar[a b];
 
 (* scalar is greedy: it absorbs all non-operator quantities *)
-a_  scalar[b_] /; isnumericQ[a] ^:= scalar[a b];
-scalar[a_] + scalar[b_] ^:= scalar[a + b];
-scalar[a_] scalar[b_] ^:= scalar[a b];
+scalar /: a_ scalar[b_] /; isnumericQ[a] := scalar[a b];
+scalar /: scalar[a_] + scalar[b_] := scalar[a + b];
+scalar /: scalar[a_] scalar[b_] := scalar[a b];
 
 (* Conjugation handling. Note that we use conj[] for scalar, too, instead of Conjugate[]. *)
 conj[scalar[x_]] := scalar[conj[x]];
@@ -2542,7 +2517,7 @@ conjunction with Wick's theorem. *)
 
 vev[nc[op1_[i1_, k1_, j1___], op2_[i2_, k2_, j2___]]] :=
   If[op1 === op2,
-    KroneckerDelta[{j1}, {j2}] KroneckerDelta[k1, k2] *
+    snegdelta[{j1}, {j2}] KroneckerDelta[k1, k2] *
     (If[i1 == CR && i2 == AN, UnitStep[-k1], 0]
     + If[i1 == AN && i2 == CR, UnitStep[k1], 0]),
     0
@@ -2850,18 +2825,6 @@ fastpow[op_, i_] /; i<0 := (Message[fastpow::negativepower, op, i]; Null);
 fastpow[op_, 4] := Simplify @ nc[fastpow[op, 2], fastpow[op, 2]];
 fastpow[op_, 6] := Simplify @ nc[fastpow[op, 4], fastpow[op, 2]];
 fastpow[op_, 8] := Simplify @ nc[fastpow[op, 4], fastpow[op, 4]];
-
-(* DANGEROUS: avoid using Power directly! *)
-(* The modified Power operators is can be used only when defined explicitly
-   by calling the function definencPower[]. *)
-definencPower[] := Module[{},
-  Unprotect[Power];
-  Power[expr_, i_Integer] := pow[expr, i] /;
-   (!isnumericQ[expr] && 
-    (Count[expr, nc[__]] != 0 || Count[expr, _?operatorQ] != 0) &&
-    i >= 0);
-  Protect[Power];
-];
 
 (* Hopping operator *)
 SetAttributes[hop, Listable];
@@ -4038,7 +4001,7 @@ braketrule[bra[b___], ket[k___]]  /; pairpattern[{b}, {k}] :=
     pos = nonnullpos[{b}];
     l1 = Extract[{b}, pos];
     l2 = Extract[{k}, pos];
-    Inner[KroneckerDelta, l1, l2, Times]
+    Inner[snegdelta, l1, l2, Times]
   ];
 
 (* When bra and ket are juxtaposed, we can evaluate the scalar
@@ -4895,6 +4858,7 @@ SnegSimplify[expr_] := Module[{x},
 ];
 
 SnegFullSimplify[expr_] := Simplify[expr,
+  Assumptions -> Flatten[{$Assumptions, Map[# > 0 &, Cases[listpositiveconstants, _Symbol]]}],
   TransformationFunctions -> { Automatic, SnegSimplifyNumber,
   SnegSimplifyHubbard, SnegSimplifyHop, SnegSimplifySpin,
   SnegSimplifyMisc, SnegSimplify }];
@@ -4954,6 +4918,9 @@ snegAssumingHoldForm[HoldPattern[x:TagSet[var_, def__]], expr_] :=
 snegAssuming[x___] := snegAssumingHoldForm[x] /. HoldForm[a_] -> a;
 
 (* Simplify KroneckerDelta and UnitStep expressions. *)
+snegvectordeltarule = HoldPattern[KroneckerDelta[a_List, b_List]] /;
+  Length[a] == Length[b] :> snegdelta[a, b];
+
 SimplifyKDfunc[expr_] := (expr //. {
   KroneckerDelta[k_, l_] UnitStep[k_] UnitStep[-l_] -> 0,
   KroneckerDelta[k_, l_] UnitStep[-k_] UnitStep[l_] -> 0,
@@ -4965,10 +4932,10 @@ SimplifyKDfunc[expr_] := (expr //. {
   HoldPattern[UnitStep[x__]^n_Integer?Positive] :> UnitStep[x]
   });
   
-SimplifyKD[expr_] := Simplify[expr,
+SimplifyKD[expr_] := Simplify[expr /. snegvectordeltarule,
 TransformationFunctions -> {Automatic, SimplifyKDfunc}];
 
-FullSimplifyKD[expr_] := FullSimplify[expr,
+FullSimplifyKD[expr_] := FullSimplify[expr /. snegvectordeltarule,
 TransformationFunctions -> {Automatic, SimplifyKDfunc}];
 
 (* "Thread" spin projection values enlisted in l over all operators
@@ -6201,7 +6168,7 @@ nc[x___, x1:op_?xoperatorQ[j1___, a_, b_], x2:op_[j2___, c_, d_], y___] /;
   With[{sg = (-1)^(snegxparity[x1] snegxparity[x2])},
     sg nc[x, x2, x1, y] +
     If[Length[{j1}] == Length[{j2}],
-      Inner[KroneckerDelta, {j1}, {j2}, Times] (
+      Inner[snegdelta, {j1}, {j2}, Times] (
         KroneckerDelta[b, c] nc[x, op[j1, a, d], y] -
         sg KroneckerDelta[d, a] nc[x, op[j1, c, b], y]), 0]];
 

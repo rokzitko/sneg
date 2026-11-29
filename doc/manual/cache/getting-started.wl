@@ -1,8 +1,8 @@
-<|"Source" -> "getting-started.tex", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "getting-started.tex", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "Needs[\"sneg`\"];\n$SnegVersion", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 
-    "Cells" -> {{"Output", "\"2.2.0\"", "Out[2]=", <|"Kind" -> "Single", 
-        "Parts" -> {"\\text{2.2.0}"}|>}}|>, 
+    "Cells" -> {{"Output", "\"2.2.1\"", "Out[2]=", <|"Kind" -> "Single", 
+        "Parts" -> {"\\text{2.2.1}"}|>}}|>, 
    <|"Code" -> "snegfermionoperators[d];\nu = d[AN, UP]; v = d[AN, \
 DO];\nTableForm[{{antikomutator[u, conj[u]], antikomutator[u, conj[v]]},\n    \
        {antikomutator[v, conj[u]], antikomutator[v, conj[v]]}},\n  \

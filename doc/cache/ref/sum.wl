@@ -1,4 +1,4 @@
-<|"Source" -> "sum.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "sum.md", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "snegfermionoperators[c];\nsnegfreeindexes[k, \
 sigma];\nsnegrealfunctions[eps];\nH = sum[eps[k] number[c[k], sigma], {k, \
 sigma}]", "Reset" -> True, "InLabel" -> "In[1]:=", 
@@ -215,25 +215,22 @@ SEA;\nsnegfreeindexes[k, sigma];\nsnegrealfunctions[eps];\nvev[sum[eps[k] \
 number[cs[k], sigma], {k, sigma}]]", "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Output", RowBox[{"sum", "[", 
          RowBox[{RowBox[{RowBox[{"eps", "[", "k", "]"}], " ", 
-             TagBox[RowBox[{TagBox[StyleBox["\"\[Theta]\"", FontColor -> 
-                   RGBColor[0, 1, 0]], StyleForm[#1, FontColor -> RGBColor[0, 
-                     1, 0]] & ], "(", RowBox[{"-", "k"}], ")"}], 
-              DisplayForm]}], ",", RowBox[{"{", RowBox[{"k", ",", "sigma"}], 
-             "}"}]}], "]"}], "Out[5]="}}|>, 
-   <|"Code" -> "snegfreeindexes[k];\nsnegrealfunctions[f, g];\ns = sum[f[k] + \
-g[k], {k}];\n{s == sum[f[k], {k}] + sum[g[k], {k}], sumExpand[s], \
-sumCollect[sumExpand[s]]}", "Reset" -> True, "InLabel" -> "In[1]:=", 
-    "Cells" -> {{"Output", RowBox[
-        {"{", RowBox[{RowBox[{RowBox[{"sum", "[", RowBox[
-                {RowBox[{RowBox[{"f", "[", "k", "]"}], "+", RowBox[{"g", "[", 
-                     "k", "]"}]}], ",", RowBox[{"{", "k", "}"}]}], "]"}], 
-             "\[Equal]", RowBox[{RowBox[{"sum", "[", RowBox[
-                  {RowBox[{"f", "[", "k", "]"}], ",", RowBox[{"{", "k", 
-                     "}"}]}], "]"}], "+", RowBox[{"sum", "[", RowBox[
-                  {RowBox[{"g", "[", "k", "]"}], ",", RowBox[{"{", "k", 
-                     "}"}]}], "]"}]}]}], ",", RowBox[
-            {RowBox[{"sum", "[", RowBox[{RowBox[{"f", "[", "k", "]"}], ",", 
-                 RowBox[{"{", "k", "}"}]}], "]"}], "+", 
+             RowBox[{"UnitStep", "[", RowBox[{"-", "k"}], "]"}]}], ",", 
+           RowBox[{"{", RowBox[{"k", ",", "sigma"}], "}"}]}], "]"}], 
+       "Out[5]="}}|>, <|"Code" -> "snegfreeindexes[k];\nsnegrealfunctions[f, \
+g];\ns = sum[f[k] + g[k], {k}];\n{s == sum[f[k], {k}] + sum[g[k], {k}], \
+sumExpand[s], sumCollect[sumExpand[s]]}", "Reset" -> True, 
+    "InLabel" -> "In[1]:=", "Cells" -> 
+     {{"Output", RowBox[{"{", RowBox[
+          {RowBox[{RowBox[{"sum", "[", RowBox[{RowBox[{RowBox[{"f", "[", "k", 
+                     "]"}], "+", RowBox[{"g", "[", "k", "]"}]}], ",", 
+                 RowBox[{"{", "k", "}"}]}], "]"}], "\[Equal]", 
+             RowBox[{RowBox[{"sum", "[", RowBox[{RowBox[{"f", "[", "k", 
+                     "]"}], ",", RowBox[{"{", "k", "}"}]}], "]"}], "+", 
+               RowBox[{"sum", "[", RowBox[{RowBox[{"g", "[", "k", "]"}], ",", 
+                   RowBox[{"{", "k", "}"}]}], "]"}]}]}], ",", 
+           RowBox[{RowBox[{"sum", "[", RowBox[{RowBox[{"f", "[", "k", "]"}], 
+                 ",", RowBox[{"{", "k", "}"}]}], "]"}], "+", 
              RowBox[{"sum", "[", RowBox[{RowBox[{"g", "[", "k", "]"}], ",", 
                  RowBox[{"{", "k", "}"}]}], "]"}]}], ",", 
            RowBox[{"sum", "[", RowBox[{RowBox[{RowBox[{"f", "[", "k", "]"}], 

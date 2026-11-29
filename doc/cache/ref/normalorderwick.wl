@@ -1,4 +1,4 @@
-<|"Source" -> "normalorderwick.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "normalorderwick.md", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "snegfermionoperators[c];\nordering[c] = \
 SEA;\nsnegfreeindexes[k1, k2];\nx = nc[c[CR, k1, UP], c[AN, k1, UP], c[CR, \
 k2, DO], c[AN, k2, DO]];\nnormalorderwick[x]", "Reset" -> True, 
@@ -31,15 +31,10 @@ k2, DO], c[AN, k2, DO]];\nnormalorderwick[x]", "Reset" -> True,
                    "\"\""}, "Subsuperscript", SyntaxForm -> 
                    SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
                  ScriptBaselineShifts -> {1, 1}], DisplayForm]}], ")"}]}], 
-         "-", RowBox[{TagBox[RowBox[{TagBox[StyleBox["\"\[Theta]\"", 
-                FontColor -> RGBColor[0, 1, 0]], StyleForm[#1, FontColor -> 
-                  RGBColor[0, 1, 0]] & ], "(", RowBox[{"-", "k1"}], ")"}], 
-            DisplayForm], " ", TagBox[RowBox[{TagBox[StyleBox["\"\[Theta]\"", 
-                FontColor -> RGBColor[0, 1, 0]], StyleForm[#1, FontColor -> 
-                  RGBColor[0, 1, 0]] & ], "(", RowBox[{"-", "k2"}], ")"}], 
-            DisplayForm]}]}], "Out[5]="}}|>, <|"Code" -> "vevwick[%]", 
-    "Reset" -> False, "InLabel" -> "In[6]:=", 
-    "Cells" -> {{"Output", "0", "Out[6]="}}|>, 
+         "-", RowBox[{RowBox[{"UnitStep", "[", RowBox[{"-", "k1"}], "]"}], 
+           " ", RowBox[{"UnitStep", "[", RowBox[{"-", "k2"}], "]"}]}]}], 
+       "Out[5]="}}|>, <|"Code" -> "vevwick[%]", "Reset" -> False, 
+    "InLabel" -> "In[6]:=", "Cells" -> {{"Output", "0", "Out[6]="}}|>, 
    <|"Code" -> "snegfermionoperators[c];\nordering[c] = \
 SEA;\nsnegfreeindexes[k1, k2];\nx = nc[c[CR, k1, UP], c[AN, k1, UP], c[CR, \
 k2, DO], c[AN, k2, DO]];\nnormalorder[x]", "Reset" -> True, 

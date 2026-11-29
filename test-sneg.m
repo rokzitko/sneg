@@ -31,6 +31,14 @@
   14. 7. 2011 - subtraction (with Expand) instead of comparison
 *)
 
+(* Mathematica can make a built-in ReadProtected when lazily loading its boxes. *)
+systemAlgebraDefinitions[] := Function[s, {DeleteCases[Attributes[s], ReadProtected], OwnValues[s], DownValues[s],
+  UpValues[s], SubValues[s]}, HoldAll] /@ {KroneckerDelta, UnitStep, Power, Plus, Times, Condition};
+originalSystemAlgebra = systemAlgebraDefinitions[];
+systemAlgebraBoxes[] := ToBoxes[{KroneckerDelta[snegTestIndex, snegTestOtherIndex],
+  UnitStep[snegTestIndex], snegTestIndex^2}];
+originalSystemAlgebraBoxes = systemAlgebraBoxes[];
+
 Check[reslt=Get[FileNameJoin[{DirectoryName[$InputFileName], "sneg.m"}]],
   Print["Messages detected. Aborting."];
   Exit[1];
@@ -129,7 +137,9 @@ If[harnessProbes =!= ConstantArray[False, 5],
 ];
 
 Print["** Package contexts **"];
-test[$SnegVersion, "2.2.0"];
+test[$SnegVersion, "2.2.1"];
+testcase["Loading SNEG preserves protected algebra definitions", systemAlgebraDefinitions[], originalSystemAlgebra];
+testcase["Loading SNEG preserves system algebra formatting", systemAlgebraBoxes[], originalSystemAlgebraBoxes];
 test[MemberQ[$Packages, "sneg`"], True];
 test[MemberQ[$ContextPath, "Sneg`"], True];
 test[Context[number], "Sneg`"];
@@ -137,6 +147,29 @@ test[Check[Needs["sneg`"]; True, False, Needs::nocont], True];
 test[Map[Context, {"qbasis", "genhop", "UP", "CR", "VACUUM", "Hubbard", "snegtex", "isnumericQ"}], ConstantArray["Sneg`", 8]];
 test[Map[Names["Sneg`" <> #] &, {"s", "u", "states", "energy", "snegswdummies", "snegtexop"}], ConstantArray[{}, 6]];
 test[Names["Sneg`Private`snegswdummies"], {"Sneg`Private`snegswdummies"}];
+
+testgroup["Local delta and step algebra",
+ Module[{i, j, k, l, z, c},
+  snegrealconstants[i, j, k, l]; snegcomplexconstants[z];
+  snegfermionoperators[c];
+  testcase["Contraction of vector labels",
+    antikomutator[c[AN, {i, j}, UP], c[CR, {k, l}, UP]],
+    KroneckerDelta[i, k] KroneckerDelta[j, l]];
+  testcase["Explicit simplification of tuple deltas",
+    SimplifyKD[KroneckerDelta[{i, j}, {k, l}]], KroneckerDelta[i, k] KroneckerDelta[j, l]];
+  testcase["Empty tuple delta", FullSimplifyKD[KroneckerDelta[{}, {}]], 1];
+  testcase["Scalar recognition", isnumericQ[KroneckerDelta[i, j] UnitStep[k]], True];
+  testcase["Real scalar adjoint",
+    conj[nc[KroneckerDelta[i, j] UnitStep[k], c[AN, UP]]],
+    KroneckerDelta[i, j] UnitStep[k] c[CR, UP]];
+  testcase["Complex prefactor with real delta and step factors",
+    conj[z (KroneckerDelta[i, j] + UnitStep[k]^2)],
+    Conjugate[z] (KroneckerDelta[i, j] + UnitStep[k]^2)];
+  testcase["Undeclared reality is not inferred", conj[UnitStep[z]], Conjugate[UnitStep[z]]];
+  testcase["Mathematica's value at the step boundary", UnitStep[0], 1];
+  testcase["Protected definitions survive ordinary operations",
+    systemAlgebraDefinitions[], originalSystemAlgebra];
+ ]];
 
 Print["** Listable functions **"];
 test[nc[{a, b}, c], {nc[a, c], nc[b, c]}];
@@ -2991,14 +3024,14 @@ test[ Sneg`Private`contractone[{1, 1, {aa, bb, cc, dd}}, {1, 3}],
       {2, contraction[aa, cc], {1, bb, 1, dd}} ];
 
 test[ contraction[c[CR, k, alpha, sigma], c[AN, k1, alpha1, sigma1]],
-  KroneckerDelta[k, k1]*KroneckerDelta[{alpha, sigma}, {alpha1, sigma1}]*
+  KroneckerDelta[k, k1]*KroneckerDelta[alpha, alpha1]*KroneckerDelta[sigma, sigma1]*
   UnitStep[-k] ];
 
 test[ contraction[c[AN, k, alpha, sigma], c[CR, k1, alpha1, sigma1]] 
   // Simplify, 
   KroneckerDelta[k, k1] 
   (KroneckerDelta[alpha, alpha1] KroneckerDelta[sigma, sigma1] - 
-   KroneckerDelta[{alpha, sigma}, {alpha1, sigma1}] UnitStep[-k1])//Simplify
+   KroneckerDelta[alpha, alpha1]*KroneckerDelta[sigma, sigma1] UnitStep[-k1])//Simplify
 ];
 
 test[ Sneg`Private`contractone[{1, 1, {c[CR, k, alpha, sigma], c[AN, k, alpha, sigma]}},
@@ -3134,18 +3167,16 @@ test[ wick[nc[c[CR, k1, alpha, sigma], c[AN, k2, alpha, sigma],
  dd[nc[c[0, k3, alpha, tau], c[1, k4, alpha, tau]]]*
   KroneckerDelta[k1, k2]*UnitStep[-k1] - 
  dd[nc[c[0, k3, alpha, tau], c[1, k2, alpha, sigma]]]*
-  KroneckerDelta[k1, k4]*KroneckerDelta[{alpha, sigma}, 
-   {alpha, tau}]*UnitStep[-k1] + dd[KroneckerDelta[sigma, tau]]*
+  KroneckerDelta[k1, k4]*KroneckerDelta[sigma, tau]*UnitStep[-k1] + dd[KroneckerDelta[sigma, tau]]*
   KroneckerDelta[k1, k4]*KroneckerDelta[k2, k3]*
-  KroneckerDelta[{alpha, sigma}, {alpha, tau}]*UnitStep[-k1] + 
+  KroneckerDelta[sigma, tau]*UnitStep[-k1] +
  dd[nc[c[0, k1, alpha, sigma], c[1, k2, alpha, sigma]]]*
   KroneckerDelta[k3, k4]*UnitStep[-k3] - 
  dd[nc[c[0, k1, alpha, sigma], c[1, k4, alpha, tau]]]*
-  KroneckerDelta[k2, k3]*KroneckerDelta[{alpha, sigma}, 
-   {alpha, tau}]*UnitStep[-k3] + KroneckerDelta[k1, k2]*
+  KroneckerDelta[k2, k3]*KroneckerDelta[sigma, tau]*UnitStep[-k3] + KroneckerDelta[k1, k2]*
   KroneckerDelta[k3, k4]*UnitStep[-k1]*UnitStep[-k3] - 
  KroneckerDelta[k1, k4]*KroneckerDelta[k2, k3]*
-  KroneckerDelta[{alpha, sigma}, {alpha, tau}]^2*UnitStep[-k1]*
+  KroneckerDelta[sigma, tau]^2*UnitStep[-k1]*
   UnitStep[-k3] ];
 
 Print["* vevwick[] *"];
@@ -3268,9 +3299,9 @@ Module[{y1, y2, y3},
   test[ SimplifyKD @ vevwick[y3],
     SimplifyKD[
     KroneckerDelta[k1, k4]*KroneckerDelta[k2, k3]*
-    KroneckerDelta[{alpha, sigma}, {beta, tau}]*UnitStep[-k1]*
+    (KroneckerDelta[alpha, beta]*KroneckerDelta[sigma, tau])*UnitStep[-k1]*
     (KroneckerDelta[alpha, beta]*KroneckerDelta[sigma, tau] - 
-    KroneckerDelta[{alpha, sigma}, {beta, tau}]*UnitStep[-k3]) ]
+    (KroneckerDelta[alpha, beta]*KroneckerDelta[sigma, tau])*UnitStep[-k3]) ]
   ];
 ];
 
@@ -3366,6 +3397,7 @@ Block[{BASIS = BASIS, PrettyOutput = False,
     listspinoperators = listspinoperators,
     listmajoranaoperators = listmajoranaoperators,
     listrealconstants = listrealconstants,
+    Sneg`Private`listpositiveconstants = Sneg`Private`listpositiveconstants,
     listcomplexconstants = listcomplexconstants,
     listintegerconstants = listintegerconstants,
     listgrassmanconstants = listgrassmanconstants,
@@ -3896,15 +3928,12 @@ testgroup["Operator exponentials and power series",
   testcase["Finite sine series", Expand[snegSeries[Sin[x], 5]], Expand[101 x/120]];
   Do[testcase["Fast operator powers", fastpow[x, k], If[EvenQ[k], 1, x]], {k, 0, 8}];
   testcase["Negative power message", Quiet[pow[x, -1], pow::negativepower], Null];
-  With[{savedPower = DownValues[Power]},
-    Sneg`Private`definencPower[];
-    testcase["Optional nc power syntax", n^3, n];
-    testcase["Numeric powers retain their meaning", 3^4, 81];
-    Unprotect[Power]; DownValues[Power] = savedPower; Protect[Power]];
+  testcase["Explicit noncommutative power", pow[n, 3], n];
+  testcase["Numeric powers retain their meaning", 3^4, 81];
  ]];
 
 testgroup["Scalar declarations and masking",
- Module[{f, real, complex, integer, positive, rf, cf, argument, rules, inverse},
+ Module[{f, real, complex, integer, positive, scale, rf, cf, argument, rules, inverse},
   snegfermionoperators[f];
   snegrealconstants[real]; snegcomplexconstants[complex]; snegintegerconstants[integer];
   snegrealfunctions[rf]; snegcomplexfunctions[cf];
@@ -3923,12 +3952,17 @@ testgroup["Scalar declarations and masking",
   testcase["Masking preserves declarations", Conjugate[real], real];
   {rules, inverse} = Sneg`Private`maskconstants[];
   testcase["Mask rules invert", {real, complex, integer} /. rules /. inverse, {real, complex, integer}];
-  With[{savedPower = DownValues[Power]},
-    snegpositiveconstants[positive];
-    testcase["Positive square root", Sqrt[positive^2], positive];
-    testcase["Positive fourth power root", Sqrt[positive^4], positive^2];
-    testcase["Negative square root", Sqrt[-positive^2], I positive];
-    Unprotect[Power]; DownValues[Power] = savedPower; Protect[Power]];
+  snegpositiveconstants[positive];
+  testcase["Positive constant is a real scalar", {isnumericQ[positive], conj[positive]}, {True, positive}];
+  testcase["Positive square root", SnegFullSimplify[Sqrt[positive^2]], positive];
+  testcase["Positive fourth power root", SnegFullSimplify[Sqrt[positive^4]], positive^2];
+  testcase["Negative square root", SnegFullSimplify[Sqrt[-positive^2]], I positive];
+  testcase["Local assumptions combine with caller assumptions",
+    Assuming[scale < 0, SnegFullSimplify[Sqrt[scale^2 positive^2]]], -scale positive];
+  testcase["An assigned parameter cannot supply a contradictory assumption",
+    Block[{positive = -1}, Assuming[scale > 0, SnegFullSimplify[Sqrt[scale^2]]]], scale];
+  testcase["Positive declaration preserves protected algebra definitions",
+    systemAlgebraDefinitions[], originalSystemAlgebra];
  ]];
 
 testgroup["Symbolic sums and simplification",

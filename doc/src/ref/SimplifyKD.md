@@ -12,6 +12,7 @@ see also: FullSimplifyKD, sumSimplifyKD, sumSimplify, vev, ordering, Simplify
 - $\delta^n = \delta$ and $\theta^n = \theta$ for positive integer powers $n$;
 - $\theta(k) + \theta(-k) = 1$, $1 - \theta(-k) = \theta(k)$, $\theta(-k) - 1 = -\theta(k)$, $\theta(k)\theta(-k) = 0$;
 - $\delta_{kl}\,\theta(k)\theta(-l) = \delta_{kl}\,\theta(-k)\theta(l) = 0$.
+- A Kronecker delta between two lists of the same length is replaced by the product of the corresponding component deltas.
 - Here $\theta(x)$ is `UnitStep[x]`. With `SEA` ordering (see `ordering`), momenta are measured from the Fermi level, and $\theta(-k)$ and $\theta(k)$ are the occupation of the state $k$ in the Fermi sea and its complement.
 - Since `UnitStep[0]` is 1, the identities with $\theta(k)$ and $\theta(-k)$ hold only for $k \ne 0$; `SimplifyKD` assumes that the arguments of the step functions are nonzero.
 - `SimplifyKD` does not perform sums; use `sumSimplifyKD`. `FullSimplifyKD` uses `FullSimplify` instead of `Simplify`.

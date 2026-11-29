@@ -75,15 +75,15 @@ h = Table[braketop[f[CR, i, 0], H, f[CR, j, 0]], {i, 0, 2}, {j, 0, 2}];
 Simplify[Eigenvalues[h /. {t -> 1, theta -> Pi/2}] - Table[-2 Cos[(2 Pi m + Pi/2)/3], {m, 0, 2}]]
 ```
 ---
-Spectrum of the half-filled Hubbard ring with four sites in the sector $S_z = 0$:
+Lowest energy of the half-filled four-site Hubbard ring in the sector $S_z = 0$. The occupation-number basis allows direct sparse matrix construction:
 ```wl
 snegfermionoperators[c];
 snegrealconstants[t, U];
 ops = Table[c[n], {n, 0, 3}];
 H = clusterhop[-t, c, c, 1, {4}] + U Sum[hubbard[c[n]], {n, 0, 3}];
-makebasis[ops];
-bz = Select[qszbasis[ops], First[#] == {0, 0} &];
-Min[Eigenvalues[N[matrixrepresentationop[H /. {t -> 1, U -> 4}, bz[[1, 2]]]]]]
+bz = Select[qszbasisvc[ops, 1/2], First[#] == {0, 0} &];
+m = matrixrepresentationvcsparse[H /. {t -> 1, U -> 4}, bz[[1, 2]]];
+Min[Eigenvalues[N[Normal[m]]]]
 ```
 
 ### Possible Issues
