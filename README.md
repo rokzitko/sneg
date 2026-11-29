@@ -137,6 +137,11 @@ Get["/absolute/path/to/sneg/sneg.m"]
 
 ## Documentation
 
+**Quick reference.** [Start with four runnable Mathematica recipes](QUICKREF.md)
+for fermionic algebra, Wick’s theorem, Hubbard model exact diagonalization,
+and Green’s functions. The [plain-text documentation index](llms.txt) links
+to versioned function references and worked examples.
+
 **Mathematica help.** The SNEG 2.2 paclet includes searchable English
 function reference pages, tutorials, and evaluated examples in the Wolfram
 Documentation Center on Mathematica 14.0 or newer. Search for a SNEG
@@ -145,7 +150,7 @@ open the SNEG guide (`paclet:SNEG/guide/SNEG`). See the
 [documentation build instructions](doc/README.md) to build the help pages
 from a checkout.
 
-**Manual.** [*Second Quantization with SNEG* (PDF)](https://github.com/rokzitko/sneg/releases/download/v2.2.0/sneg-manual.pdf)
+**Manual.** [*Second Quantization with SNEG* (PDF)](https://github.com/rokzitko/sneg/releases/latest/download/sneg-manual.pdf)
 includes worked solid-state models, a grouped function reference, and
 exercises with solutions. The [companion notebooks](doc/notebooks/) reproduce
 selected calculations in Mathematica. To build the PDF locally, run
@@ -204,6 +209,19 @@ Build the release paclet with:
 ```sh
 wolframscript -file build-paclet.m
 ```
+
+When preparing a release, update the version and pinned reference links in
+`QUICKREF.md` and `llms.txt`. Check the recipes against the release paclet
+with a Wolfram kernel and build the HTML and text files with Pandoc:
+
+```sh
+python3 doc/web/test-quickref.py build/SNEG.paclet --kernel /path/to/WolframKernel
+python3 doc/web/build-quickref.py
+```
+
+Publish the contents of `build/sneg-quickref/` under `/sneg/` on
+nrgljubljana.ijs.si. Use the existing sitemap generator and verify the
+public HTML and that both text files match the repository sources.
 
 ## Compatibility
 
