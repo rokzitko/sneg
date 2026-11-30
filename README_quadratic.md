@@ -83,11 +83,15 @@ bogoliubov[H /. {t -> 1, Dl -> 1, mu -> 0}, {f[1], f[2], f[3]}][[{1, 3}]]
 
 Numerical fermionic matrices are diagonalized as Hermitian matrices whose
 positive-energy eigenvectors $x_m$ define the quasiparticles; the remaining
-columns are $C x_m = \tau_x x_m^*$. Zero modes are paired into fermions in a
-basis invariant under $C$. Bosonic matrices are diagonalized by Colpa's
-method [Physica A 93, 327 (1978)], which requires $M$ to be positive
-definite; otherwise (dynamical instability, Goldstone zero modes) a message
-is given.
+columns are $C x_m = \tau_x x_m^*$. The numerical routine builds a
+$C$-invariant basis to pair zero modes into fermions. Some valid matrices
+with exact zero modes can still produce `bogoliubov::phs`. The
+[function reference](doc/src/ref/bogoliubov.md#possible-issues) shows how to
+obtain their energies and Gaussian averages separately. The numerical
+bosonic solver uses Colpa's method [Physica A 93, 327 (1978)] and requires
+$M$ to be positive definite. Failure of this check can signal an energetic
+instability or a zero mode. Diagnose dynamical instability from the
+linearized dynamics governed by $\eta M$.
 
 Symbolic matrices are supported if they decompose into blocks of at most two
 modes, which covers singlet pairing, two-mode squeezing, and two-level

@@ -12,10 +12,10 @@ related links: [S. Bravyi, D. P. DiVincenzo, and D. Loss, Ann. Phys. 326, 2793 (
 - The transformation is the same as in `schriefferwolff`: $H_\mathrm{eff} = e^S (H_0 + V) e^{-S}$ with the anti-Hermitian, block-off-diagonal generator $S = S_1 + S_2 + \cdots$ ($P S P = Q S Q = 0$, $S_m$ of order $V^m$). Order by order, $[H_0, S_m] = P R_m Q + Q R_m P$ and $H^{(m)}_\mathrm{eff} = P R_m P$, where $R_m$ is the part of order $m$ of $e^{S'} H e^{-S'}$, $S' = S_1 + \cdots + S_{m-1}$.
 - At second order, $H^{(2)}_\mathrm{eff} = \frac12 P [S_1, V] P$, with the matrix elements
 $$(H^{(2)}_\mathrm{eff})_{ij} = \frac12 \sum_{q \in Q} V_{iq} V_{qj} (\frac{1}{E_i - E_q} + \frac{1}{E_j - E_q}),\qquad i, j \in P,$$
-in the eigenbasis of $H_0$. For a degenerate $P$ subspace with energy $E_P$ this is $P V Q (E_P - H_0)^{-1} Q V P$. The $P$ subspace need not be degenerate; it only has to be separated from $Q$ (no vanishing denominators $E_i - E_q$).
+in the eigenbasis of $H_0$. For degenerate $P$ at energy $E_P$ outside the $Q$ spectrum, this is $P V Q (E_P I_Q - H_{0,Q})^{-1} Q V P$, with $H_{0,Q}$ and $I_Q$ the restriction of $H_0$ and the identity on $Q$. Disjoint spectra guarantee nonzero denominators. With overlapping spectra, the algorithm sets generator entries with zero off-diagonal remainder to zero, including entries between degenerate states.
 - *H0* and *V* are $d \times d$ matrices, and *pind* is a list of distinct indexes in $1, \ldots, d$; $Q$ is spanned by the other basis states. The results are $|P| \times |P|$ matrices in the basis given by *pind* (in that order).
 - *H0* must not couple $P$ and $Q$ (`schriefferwolffmatrix::block`). If *H0* is diagonal, it may be symbolic. A non-diagonal *H0* must be numerical; it is diagonalized within the $P$ and $Q$ blocks, and the results are transformed back to the original basis (`schriefferwolffmatrix::diag` for symbolic non-diagonal matrices).
-- A nonzero element of a block-off-diagonal remainder with a vanishing energy denominator gives the message `schriefferwolff::res` and `$Failed`.
+- When solving for a generator, a nonzero element of the off-diagonal remainder with a vanishing energy denominator gives `schriefferwolff::res` and `$Failed`. At order *n*, the generator $S_n$ is computed only with `"Generator" -> True`.
 - Invalid dimensions or indexes give `schriefferwolffmatrix::dim` and `$Failed`.
 - The following option can be given:
 
@@ -104,9 +104,13 @@ off[1/10]/off[1/20]
 `schriefferwolff` gives the same result for operators; `schriefferwolffmatrix` serves as an independent check, see the Applications above and the examples of `schriefferwolff`.
 
 ### Possible Issues
-$P$ and $Q$ must be separated in energy; a coupling between degenerate states of $P$ and $Q$ is a resonance:
+A coupling between degenerate states of $P$ and $Q$ is a resonance. The first-order projected Hamiltonian can still be computed by itself. Requesting $S_1$ or going to second order requires the resonant denominator:
 ```wl
-schriefferwolffmatrix[{{0, 0}, {0, 0}}, {{0, 1}, {1, 0}}, {1}, 2]
+h0 = ConstantArray[0, {2, 2}];
+v = {{0, 1}, {1, 0}};
+schriefferwolffmatrix[h0, v, {1}, 1]
+schriefferwolffmatrix[h0, v, {1}, 1, "Generator" -> True]
+schriefferwolffmatrix[h0, v, {1}, 2]
 ```
 ---
 $H_0$ must not couple $P$ and $Q$:

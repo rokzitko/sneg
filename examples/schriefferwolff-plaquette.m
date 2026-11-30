@@ -2,8 +2,9 @@
    model on a four-site ring (2x2 plaquette): the spectrum of the effective
    spin Hamiltonian is compared with exact diagonalization. The errors of the
    second- and fourth-order effective Hamiltonians scale as t^4/U^3 and
-   t^6/U^5. Run with: wolframscript -file schriefferwolff-plaquette.m
-   (about 5 minutes). *)
+   t^6/U^5. From the repository root, run
+     wolframscript -file examples/schriefferwolff-plaquette.m
+   The fourth-order calculation takes several minutes. *)
 
 Get[FileNameJoin[{DirectoryName[$InputFileName], "..", "sneg.m"}]];
 

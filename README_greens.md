@@ -71,9 +71,13 @@ greensfunction[d[AN, UP], d[CR, UP], H, z]
 (* 1/(z - e - v1^2/(z - e1) - v2^2/(z - e2)) *)
 ```
 
-For a spin in a field, $H = B S^z$, the bosonic (commutator) function is
-`greensfunction[S[1, 4], S[1, 5], B S[1, 3], z]` $= 2\langle S^z\rangle/
-(z + B)$.
+For a spin in a field, $H = B S^z$, the commutator Green's function of $S^+$
+and $S^-$ is $2\langle S^z\rangle/(z + B)$.
+
+```wl
+snegspinoperators[{S, 1/2}]; snegrealconstants[B];
+greensfunction[S[1, 4], S[1, 5], B S[1, 3], z]
+```
 
 ## Exact references for finite systems
 

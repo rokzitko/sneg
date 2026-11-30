@@ -1,4 +1,4 @@
-<|"Source" -> "bogoliubov.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "bogoliubov.md", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "snegfermionoperators[c];\nsnegrealconstants[xi, \
 Dl];\nHS = xi number[c[1]] - Dl (nc[c[CR, 1, UP], c[CR, 1, DO]] + nc[c[AN, 1, \
 DO], c[AN, 1, UP]]);\n{eps, T, Egs} = bogoliubov[HS, {c[1]}];\n{eps, Egs}", 
@@ -204,6 +204,12 @@ If[EvenQ[First[{##}]], RotationMatrix[Pi, {1, 0, 0}], IdentityMatrix[3]] \
     "Cells" -> {{"Message", "bogoliubov::posdef: The bosonic BdG matrix is \
 not positive definite (dynamical instability or zero modes)."}, 
       {"Output", "$Failed", "Out[5]="}}|>, 
+   <|"Code" -> "m = -IdentityMatrix[2];\nEigenvalues[DiagonalMatrix[{1, -1}] \
+. m]\nbogoliubov[m, \"Boson\"]", "Reset" -> True, "InLabel" -> "In[1]:=", 
+    "Cells" -> {{"Output", RowBox[{"{", RowBox[{RowBox[{"-", "1"}], ",", 
+           "1"}], "}"}], "Out[2]="}, {"Message", "bogoliubov::posdef: The \
+bosonic BdG matrix is not positive definite (dynamical instability or zero \
+modes)."}, {"Output", "$Failed", "Out[3]="}}|>, 
    <|"Code" -> "snegspinlessfermionoperators[f];\nsnegrealconstants[t, mu, \
 Dl];\nH = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, j, 0], f[CR, j + 1, 0]] + \
 nc[f[AN, j + 1, 0], f[AN, j, 0]]), {j, 2}] - mu Sum[number[f[j]], {j, \
@@ -234,16 +240,13 @@ L}]]];\nbogoliubov[M /. {t -> 1, Dl -> 1, mu -> 0}, \"Fermion\"]",
 particle-hole symmetry of the BdG matrix of the modes (a, a^dagger); for \
 Bloch BdG matrices H(k) use \"Momentum\" -> True."}, 
       {"Output", "$Failed", "Out[6]="}}|>, 
-   <|"Code" -> "Sort[Chop[Eigenvalues[N[M /. {t -> 1, Dl -> 1, mu -> 0}]]]]", 
+   <|"Code" -> "Sort[Eigenvalues[M /. {t -> 1, Dl -> 1, mu -> 0}]]", 
     "Reset" -> False, "InLabel" -> "In[7]:=", 
-    "Cells" -> {{"Output", RowBox[
-        {"{", RowBox[{RowBox[{"-", "2.0000000000000004`"}], ",", 
-           RowBox[{"-", "2.`"}], ",", RowBox[{"-", "2.`"}], ",", 
-           RowBox[{"-", "1.9999999999999996`"}], ",", "0", ",", "0", ",", 
-           "1.9999999999999996`", ",", "1.9999999999999998`", ",", 
-           "1.9999999999999998`", ",", "2.`"}], "}"}], "Out[7]="}}|>, 
-   <|"Code" -> "gaussianaverage[{number[f[1]], number[f[3]]}, M /. {t -> 1, \
-Dl -> 1, mu -> 0}, Table[f[j], {j, L}], 0]", "Reset" -> False, 
+    "Cells" -> {{"Output", RowBox[{"{", RowBox[{RowBox[{"-", "2"}], ",", 
+           RowBox[{"-", "2"}], ",", RowBox[{"-", "2"}], ",", 
+           RowBox[{"-", "2"}], ",", "0", ",", "0", ",", "2", ",", "2", ",", 
+           "2", ",", "2"}], "}"}], "Out[7]="}}|>, 
+   <|"Code" -> "Chop[gaussianaverage[{number[f[1]], number[f[L]]},\n  M /. {t \
+-> 1, Dl -> 1, mu -> 0}, Table[f[j], {j, L}], 0] - 1/2]", "Reset" -> False, 
     "InLabel" -> "In[8]:=", "Cells" -> 
-     {{"Output", RowBox[{"{", RowBox[{"0.5`", ",", "0.5`"}], "}"}], 
-       "Out[8]="}}|>}|>
+     {{"Output", RowBox[{"{", RowBox[{"0", ",", "0"}], "}"}], "Out[8]="}}|>}|>

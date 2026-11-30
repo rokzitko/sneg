@@ -14,15 +14,17 @@ projector $P$ ($Q = 1 - P$) by
 $$H_\mathrm{eff} = e^{S} H e^{-S},\qquad S = S_1 + S_2 + \dots,$$
 
 where $S$ is anti-Hermitian and block-off-diagonal ($PSP = QSQ = 0$) and
-$S_n$ is of order $V^n$. This canonical generator is unique. Order by order,
+$S_n$ is of order $V^n$. The off-diagonal equation fixes this generator
+uniquely when the spectra of $H_0$ in $P$ and $Q$ are disjoint. Order by order,
 with $R_n$ the part of order $n$ of $e^{S'} H e^{-S'}$,
 $S' = S_1 + \dots + S_{n-1}$,
 
 $$[H_0, S_n] = P R_n Q + Q R_n P,\qquad H_\mathrm{eff}^{(n)} = P R_n P .$$
 
 In particular $H_\mathrm{eff}^{(2)} = \frac12 P[S_1, V]P$ with
-$[H_0, S_1] = PVQ + QVP$, which for degenerate $P$ (energy $E_P$) equals
-$P V Q (E_P - H_0)^{-1} Q V P$.
+$[H_0, S_1] = PVQ + QVP$. For degenerate $P$ at energy $E_P$ outside the
+$Q$ spectrum, this is $P V Q (E_P I_Q - H_{0,Q})^{-1} Q V P$, where
+$H_{0,Q}$ and $I_Q$ are the restriction of $H_0$ and the identity on $Q$.
 
 `schriefferwolff[H0, V, P, n]` returns the list
 $\{P H_0 P, PVP, P H_\mathrm{eff}^{(2)} P, \dots,
@@ -42,10 +44,13 @@ given by `"Simplify"` (default `Simplify`).
 * $P$ is written with number operators of the local modes (or diagonal
   X-operators), e.g. `projector1[d[]]` for single occupancy, and
   $P^2 = P$. It then commutes with $H_0$.
-* Components of $V$ (and of the higher-order remainders) that connect $P$
-  and $Q$ must have nonzero energy denominators; otherwise
-  `schriefferwolff::res` is reported. Symbolic denominators such as
-  $\epsilon_k - \epsilon_d$ are only rejected if they vanish identically.
+* When solving for a generator, a nonzero component of the off-diagonal
+  remainder with a vanishing energy denominator triggers `schriefferwolff::res`.
+  The highest-order generator is computed only with `"Generator" -> True`.
+  A successful first-order calculation of the projected Hamiltonian alone
+  therefore does not establish that the blocks can be decoupled at that order.
+  Symbolic denominators such as $\epsilon_k - \epsilon_d$ are only rejected
+  if they vanish identically.
 
 The method splits every normal-ordered operator monomial $M$ into
 eigenoperators of $H_0$: for $f(n)$ a polynomial in occupation numbers,
@@ -141,7 +146,7 @@ For explicit clusters, $P$ is a product of local projectors and the order is
 arbitrary. The runtime grows quickly with the order and the number of
 sites: the dimer to fourth order takes less than a second, the four-site
 ring to second order a few seconds, and the 2x2 plaquette to fourth order
-(ring exchange) about four minutes; see
+(ring exchange) several minutes. See
 [`examples/schriefferwolff-plaquette.m`](examples/schriefferwolff-plaquette.m),
 which compares the effective spectrum with exact diagonalization (errors
 scale as $t^4/U^3$ and $t^6/U^5$ at second and fourth order).

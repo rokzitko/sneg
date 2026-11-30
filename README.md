@@ -152,7 +152,9 @@ The output is `doc/manual/sneg-manual.pdf`.
 
 **Additional material**
 
-* Example notebooks and scripts in [`examples`](examples/).
+* Example notebooks and scripts in [`examples`](examples/). If a notebook
+  opens with `` << sneg`sneg` ``, replace that input with
+  ``Needs["sneg`"]`` before evaluating it.
 * [Momentum space and lattices](README_momentum.md),
   [spin algebras](README_spin.md),
   [quadratic forms and mean-field theory](README_quadratic.md),

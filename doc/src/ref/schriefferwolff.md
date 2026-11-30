@@ -9,8 +9,8 @@ related links: [J. R. Schrieffer and P. A. Wolff, Phys. Rev. 149, 491 (1966)](ht
 - `schriefferwolff[H0, V, P, n]` gives the contributions of orders 0, 1, ..., *n* in *V* to the effective Hamiltonian $P H_\mathrm{eff} P$ obtained by the canonical Schrieffer-Wolff transformation of $H_0 + V$ with respect to the projector *P*.
 
 ## Details
-- The Hamiltonian $H = H_0 + V$ is block-diagonalized with respect to $P$ and $Q = 1 - P$ by the unitary transformation $H_\mathrm{eff} = e^S H e^{-S}$, $S = S_1 + S_2 + \cdots$, with $S$ anti-Hermitian and block-off-diagonal ($P S P = Q S Q = 0$), and $S_n$ of order $V^n$. This canonical generator is unique.
-- The result is the list $\{P H_0 P, P V P, P H^{(2)}_\mathrm{eff} P, \ldots, P H^{(n)}_\mathrm{eff} P\}$. At second order, $H^{(2)}_\mathrm{eff} = \frac12 P [S_1, V] P$; for a degenerate $P$ subspace with energy $E_P$, it equals $P V Q (E_P - H_0)^{-1} Q V P$.
+- The Hamiltonian $H = H_0 + V$ is block-diagonalized with respect to $P$ and $Q = 1 - P$ by the unitary transformation $H_\mathrm{eff} = e^S H e^{-S}$, $S = S_1 + S_2 + \cdots$, with $S$ anti-Hermitian and block-off-diagonal ($P S P = Q S Q = 0$), and $S_n$ of order $V^n$. The off-diagonal equation fixes this generator uniquely when the spectra of $H_0$ in $P$ and $Q$ are disjoint.
+- The result is the list $\{P H_0 P, P V P, P H^{(2)}_\mathrm{eff} P, \ldots, P H^{(n)}_\mathrm{eff} P\}$. At second order, $H^{(2)}_\mathrm{eff} = \frac12 P [S_1, V] P$. For degenerate $P$ at energy $E_P$ outside the $Q$ spectrum, this equals $P V Q (E_P I_Q - H_{0,Q})^{-1} Q V P$, with $H_{0,Q}$ and $I_Q$ the restriction of $H_0$ and the identity on $Q$.
 - $H_0$ must be diagonal in the occupation numbers of the local modes, e.g. $\epsilon_d n_d + U n_{d\uparrow} n_{d\downarrow}$. All other operators in $V$ must be eigenoperators of the rest of $H_0$: band energies $\sum_k \epsilon_k n_k$, linear bosons $\omega b^\dagger b$, Zeeman terms $B S^z$, and atomic Hamiltonians $\sum_a E_a X^{aa}$ are allowed.
 - $P$ is written with number operators of the local modes or diagonal X-operators, e.g. `projector1[d[]]` for single occupancy of the level `d[]`, and must satisfy $P^2 = P$.
 - For translation-invariant Hamiltonians written as sums over a declared lattice index (see `sneglatticeindexes`), $P$ can be given as a rule `{c, f}`, meaning the local projector `f[c[R]]` on every site. This is supported up to second order.
@@ -21,7 +21,7 @@ related links: [J. R. Schrieffer and P. A. Wolff, Phys. Rev. 149, 491 (1966)](ht
 | `"Simplify"` | `Simplify` | function applied to the coefficients |
 
 - With `"Generator" -> True`, the result is `{list, {S1, ..., Sn}}`.
-- If a component of $V$ that connects $P$ and $Q$ has a vanishing energy denominator, the message `schriefferwolff::res` is issued and `$Failed` is returned. Symbolic denominators such as $\epsilon_k - \epsilon_d$ are only rejected if they vanish identically.
+- When solving for a generator, a nonzero component of the off-diagonal remainder with a vanishing energy denominator issues `schriefferwolff::res` and returns `$Failed`. At order *n*, the generator $S_n$ is computed only with `"Generator" -> True`. Symbolic denominators such as $\epsilon_k - \epsilon_d$ are only rejected if they vanish identically.
 - The run time grows quickly with the order and with the number of sites: the dimer to fourth order takes about a second, the 2×2 plaquette to fourth order (ring exchange) several minutes.
 
 ## Developer Notes

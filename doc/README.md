@@ -59,7 +59,8 @@ the help sources. Each named case study in `manual/case-studies.tsv` selects
 a particular help example or a source in `manual/studies/`. Each study runs
 in an independent kernel. The notebook exporter uses the same source and
 cached outputs and refuses stale code. The files in `doc/notebooks/` open
-in Mathematica and are intended for distribution from auger.ijs.si.
+in Mathematica and are available with the
+[web worked examples](https://nrgljubljana.ijs.si/sneg/examples/).
 To check a downloaded notebook, run
 `wolframscript -file doc/manual/test-notebook.wl doc/notebooks/hubbard-dimer.nb`;
 this evaluates the notebook's input boxes in order and compares its output cells.

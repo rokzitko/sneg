@@ -15,13 +15,13 @@ related links: [J. H. P. Colpa, Physica A 93, 327 (1978)](https://doi.org/10.101
 - The BdG matrix refers to $H = \frac12 \Psi^\dagger M \Psi + E_0$ with $\Psi = (a_1, \ldots, a_n, a_1^\dagger, \ldots, a_n^\dagger)^T$, as returned by `quadraticform`. The quasiparticle spinor is $\Phi = (\gamma_1, \ldots, \gamma_n, \gamma_1^\dagger, \ldots, \gamma_n^\dagger)^T$, and $T$ has the blocks $U$ (upper left), $V^*$ (upper right), $V$ (lower left), and $U^*$ (lower right), i.e. $a_i = \sum_m (U_{im} \gamma_m + V_{im}^* \gamma_m^\dagger)$. Column $m$ of $T$ contains the coefficients $(U_{1m}, \ldots, U_{nm}, V_{1m}, \ldots, V_{nm})$ of the quasiparticle $\gamma_m$.
 - Fermions: $T$ is unitary and $T^\dagger M T = \mathrm{diag}(\varepsilon_1, \ldots, \varepsilon_n, -\varepsilon_1, \ldots, -\varepsilon_n)$. Then $H = \sum_m \varepsilon_m \gamma_m^\dagger \gamma_m + E_\mathrm{gs}$ with $E_\mathrm{gs} = E_0 - \frac12 \sum_m \varepsilon_m$.
 - Bosons: $T$ is paraunitary, $T^\dagger \eta T = \eta$ with $\eta = \mathrm{diag}(1, \ldots, 1, -1, \ldots, -1)$, which preserves the commutation relations, and $T^\dagger M T = \mathrm{diag}(\varepsilon_1, \ldots, \varepsilon_n, \varepsilon_1, \ldots, \varepsilon_n)$. Then $H = \sum_m \varepsilon_m \gamma_m^\dagger \gamma_m + E_\mathrm{gs}$ with $E_\mathrm{gs} = E_0 + \frac12 \sum_m \varepsilon_m$.
-- For numerical matrices, the quasiparticle energies are non-negative and sorted in ascending order.
+- Without `"Momentum" -> True`, the numerical routines return non-negative quasiparticle energies in ascending order.
 - Numerical fermionic matrices are diagonalized as Hermitian matrices; the eigenvectors $x_m$ with positive eigenvalues define the quasiparticles, and the remaining columns are $C x_m = \tau_x x_m^*$. Eigenvalues with $|\lambda| \le$ `"Tolerance"` $\times \max(1, \max|\lambda|)$ are zero modes; they are combined into fermions with $\varepsilon = 0$ in a basis invariant under $C$, so that $T$ keeps the BdG structure. At $T = 0$ these modes are half occupied in `gaussianaverage`.
-- Numerical bosonic matrices are diagonalized by Colpa's method: Cholesky decomposition $M = K^\dagger K$ and diagonalization of $K \eta K^\dagger$. This requires $M$ to be positive definite. Otherwise (dynamical instability, or zero modes such as Goldstone modes) the message `bogoliubov::posdef` is given and `$Failed` is returned.
+- Numerical bosonic matrices are diagonalized by Colpa's method: Cholesky decomposition $M = K^\dagger K$ and diagonalization of $K \eta K^\dagger$. This requires $M$ to be positive definite. The routine gives `bogoliubov::posdef` and returns `$Failed` when this check fails. Dynamical stability depends on the spectrum and diagonalizability of $\eta M$.
 - Symbolic matrices are supported if the graph of nonzero matrix elements decomposes into blocks of at most two of the $2n$ components of $\Psi$. This covers singlet pairing ($c_{\uparrow}$ with $c_{\downarrow}^\dagger$), two-mode squeezing ($a$ with $b^\dagger$), single-mode squeezing ($b$ with $b^\dagger$), and the hybridization of two levels. Larger blocks give the message `bogoliubov::symbolic`. The symbolic results assume real diagonal elements and real quasiparticle energies; the energies are listed in the order of the modes and are not sorted, and their sign is not checked.
 - *M* must have the particle-hole symmetry of a BdG matrix, $\tau_x M^* \tau_x = -M$ (fermions) or $M$ (bosons), where $\tau_x$ exchanges the two halves of $\Psi$; otherwise `bogoliubov::phs` is given.
 - `bogoliubov[H, modes]` computes `quadraticform[H, modes]` and diagonalizes the matrix; the modes are specified as in `quadraticform`. The result is `{eps, T, Egs}`.
-- With `"Momentum" -> True`, *M* is a Bloch BdG matrix $H(k)$ for $\Psi_k = (c_k, c_{-k}^\dagger)$, whose particle-hole symmetry relates $k$ and $-k$. All $2n$ columns of $T$ are then eigenvectors of $H(k)$ (fermions, $T$ unitary) or of $\eta H(k)$ (bosons, $T$ paraunitary), and `eps` lists all $2n$ diagonal elements of $T^\dagger H(k) T$: the energies of the quasiparticles $\gamma_k$ followed by $-\varepsilon(-k)$ (fermions) or $\varepsilon(-k)$ (bosons). For numerical fermionic matrices, the first $n$ entries are the largest eigenvalues, with zero modes assigned to the particle columns first; if there are more than $n$ positive or negative eigenvalues, `bogoliubov::count` is given.
+- With `"Momentum" -> True`, *M* is a Bloch BdG matrix $H(k)$ for $\Psi_k = (c_k, c_{-k}^\dagger)$, whose particle-hole symmetry relates $k$ and $-k$. All $2n$ columns of $T$ are then eigenvectors of $H(k)$ (fermions, $T$ unitary) or of $\eta H(k)$ (bosons, $T$ paraunitary), and `eps` lists all $2n$ diagonal elements of $T^\dagger H(k) T$: the energies of the quasiparticles $\gamma_k$ followed by $-\varepsilon(-k)$ (fermions) or $\varepsilon(-k)$ (bosons). For numerical fermionic matrices, positive modes fill the particle columns and negative modes fill the hole columns. Modes within the zero-mode tolerance fill the remaining particle columns first. If there are more than $n$ positive or negative modes outside that tolerance, the routine gives `bogoliubov::count`.
 - The following options can be given:
 
 | `"Tolerance"` | `10^-10` | relative tolerance for zero modes (fermions) and for the positive definiteness of $M$ (bosons) |
@@ -186,13 +186,20 @@ quadraticoperator[DiagonalMatrix[{e1, e2, -e1, -e2}], {g[1], g[2]}]
 ```
 
 ### Possible Issues
-A bosonic matrix that is not positive definite cannot be diagonalized by a paraunitary transformation. The Heisenberg ring without a staggered field has Goldstone zero modes:
+The numerical Colpa solver rejects bosonic matrices that fail its positive-definiteness check. The linear spin-wave matrix of the Heisenberg ring without a staggered field has zero modes:
 ```wl
 snegspinoperators[{S, 1/2}];
 snegbosonoperators[b];
 h = Sum[spinspin[S[i], S[Mod[i, 4] + 1]], {i, 4}];
 h = rotatespin[h, S, If[EvenQ[First[{##}]], RotationMatrix[Pi, {1, 0, 0}], IdentityMatrix[3]] &];
 bogoliubov[holsteinprimakoff[h, S -> b, 2], Table[b[i], {i, 4}]]
+```
+---
+A negative oscillator Hamiltonian $H=-b^\dagger b$ is already diagonal in the original modes. Its dynamical matrix $\eta M$ has real eigenvalues, although $M$ fails the positive-definiteness check:
+```wl
+m = -IdentityMatrix[2];
+Eigenvalues[DiagonalMatrix[{1, -1}] . m]
+bogoliubov[m, "Boson"]
 ```
 ---
 Symbolic matrices are limited to blocks of at most two components; the Kitaev chain couples all components:
@@ -213,7 +220,7 @@ bogoliubov[e number[f[1]], {f[1]}]
 bogoliubov[-number[f[1]], {f[1]}]
 ```
 ---
-Exact zero modes of real BdG matrices can make the numerical diagonalization fail with `bogoliubov::phs`, although the matrix is a valid BdG matrix. This happens for the Kitaev chain with five sites at $t = \Delta$, $\mu = 0$: the zero-mode eigenvectors returned by `Eigensystem` are odd under the particle-hole conjugation $C$, and the construction of the $C$-invariant basis fails:
+The numerical routine can report `bogoliubov::phs` for a valid BdG matrix with exact zero modes. For the five-site Kitaev chain at $t = \Delta$, $\mu = 0$, roundoff in the zero-mode eigenvectors can make the construction of a $C$-invariant basis return the wrong number of vectors, although the input matrix has particle-hole symmetry:
 ```wl
 snegspinlessfermionoperators[f];
 snegrealconstants[t, mu, Dl];
@@ -222,10 +229,11 @@ H = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, j, 0], f[CR, j + 1, 0]] + nc[f[AN,
 M = First[quadraticform[H, Table[f[j], {j, L}]]];
 bogoliubov[M /. {t -> 1, Dl -> 1, mu -> 0}, "Fermion"]
 ```
-The same failure can occur for other real BdG matrices with exact zero modes. The energies are still available from the eigenvalues $\pm\varepsilon_m$ of $M$, and `gaussianaverage`, which does not construct $T$ for numerical fermionic matrices, gives the averages; here the occupation of the end sites:
+The same failure can occur for other real BdG matrices with exact zero modes. The energies are still available from the eigenvalues $\pm\varepsilon_m$ of $M$. For numerical fermion matrices, `gaussianaverage` evaluates occupations without constructing $T$. Here both end-site occupations are $1/2$:
 ```wl
-Sort[Chop[Eigenvalues[N[M /. {t -> 1, Dl -> 1, mu -> 0}]]]]
+Sort[Eigenvalues[M /. {t -> 1, Dl -> 1, mu -> 0}]]
 ```
 ```wl
-gaussianaverage[{number[f[1]], number[f[3]]}, M /. {t -> 1, Dl -> 1, mu -> 0}, Table[f[j], {j, L}], 0]
+Chop[gaussianaverage[{number[f[1]], number[f[L]]},
+  M /. {t -> 1, Dl -> 1, mu -> 0}, Table[f[j], {j, L}], 0] - 1/2]
 ```

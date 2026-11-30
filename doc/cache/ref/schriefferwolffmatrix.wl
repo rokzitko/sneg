@@ -1,4 +1,4 @@
-<|"Source" -> "schriefferwolffmatrix.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "schriefferwolffmatrix.md", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "snegrealconstants[D1, \
 v];\nschriefferwolffmatrix[{{0, 0}, {0, D1}}, {{0, v}, {v, 0}}, {1}, 6]", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 
@@ -129,12 +129,19 @@ t^2])/2, {t, 0, 4}, Assumptions -> U > 0]", "Reset" -> False,
 lam vm) . MatrixExp[-Sum[lam^m gen[[m]], {m, 4}]])[[1, \
 2]]];\noff[1/10]/off[1/20]", "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Output", "31.79732668222751`", "Out[4]="}}|>, 
-   <|"Code" -> 
-     "schriefferwolffmatrix[{{0, 0}, {0, 0}}, {{0, 1}, {1, 0}}, {1}, 2]", 
+   <|"Code" -> "h0 = ConstantArray[0, {2, 2}];\nv = {{0, 1}, {1, \
+0}};\nschriefferwolffmatrix[h0, v, {1}, 1]\nschriefferwolffmatrix[h0, v, {1}, \
+1, \"Generator\" -> True]\nschriefferwolffmatrix[h0, v, {1}, 2]", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 
-    "Cells" -> {{"Message", "schriefferwolff::res: Resonance: the \
-block-off-diagonal component 1 has a vanishing energy denominator, so P and Q \
-are degenerate."}, {"Output", "$Failed", "Out[1]="}}|>, 
+    "Cells" -> {{"Output", RowBox[
+        {"{", RowBox[{RowBox[{"{", RowBox[{"{", "0", "}"}], "}"}], ",", 
+           RowBox[{"{", RowBox[{"{", "0", "}"}], "}"}]}], "}"}], "Out[3]="}, 
+      {"Message", "schriefferwolff::res: Resonance: the block-off-diagonal \
+component 1 has a vanishing energy denominator, so P and Q are degenerate."}, 
+      {"Output", "$Failed", "Out[4]="}, {"Message", "schriefferwolff::res: \
+Resonance: the block-off-diagonal component 1 has a vanishing energy \
+denominator, so P and Q are degenerate."}, {"Output", "$Failed", 
+       "Out[5]="}}|>, 
    <|"Code" -> 
      "schriefferwolffmatrix[{{0, 1}, {1, 2}}, {{0, 0}, {0, 0}}, {1}, 2]", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 
