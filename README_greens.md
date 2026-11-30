@@ -102,10 +102,12 @@ $\sum_j w_j\omega_j^n$.
 
 ## Limitations
 
-* The closure is exact; for interacting lattice models the equations of
-  motion do not close, and approximations such as Hubbard-I decouplings have
-  to be applied to the commutators by hand.
+* Finite fermionic clusters have a finite operator space. The closure can
+  still exceed `"MaxOperators"`. Generic interacting lattices in the
+  thermodynamic limit need not close on a finite set of operators. Apply
+  approximations such as Hubbard-I decoupling to the commutators explicitly.
 * `eomclosure` and `greensfunction` require explicit modes (no symbolic
   sums); `liouvillian` and `spectralmoments` accept sums.
-* `thermalaverage` and `lehmann` work with fermion modes only; their cost
-  grows as $2^{2n}$ for $n$ modes (spin included).
+* `thermalaverage` and `lehmann` work with fermion modes only. For $n$ modes
+  (spin included), they use dense matrices of dimension $D=2^n$, with storage
+  proportional to $D^2$ and typical diagonalization cost proportional to $D^3$.

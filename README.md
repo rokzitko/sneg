@@ -107,32 +107,25 @@ PacletInstall[
 ]
 ```
 
-Load the installed package and check its version with:
+Load the installed package, then check its version in a separate input cell.
 
 ```wl
 Needs["sneg`"]
+```
+
+```wl
 $SnegVersion
 ```
 
-The canonical capitalization `Needs["Sneg`"]` is also supported.
+The canonical capitalization ``Needs["Sneg`"]`` is also supported.
 
 Remove the installed paclet with `PacletUninstall["SNEG"]`.
 
-For Mathematica versions 7 through 12.0, download the
-[main branch archive](https://github.com/rokzitko/sneg/archive/refs/heads/main.zip)
-or clone the repository. Place it in the per-user application directory
-returned by:
+The [sneg.m](sneg.m) file is a standalone package. Copy it to any directory
+and load it by path in Mathematica 7 or newer.
 
 ```wl
-FileNameJoin[{$UserBaseDirectory, "Applications", "sneg"}]
-```
-
-The directory must be named `sneg`; rename an extracted `sneg-main`
-directory if necessary. Load a legacy installation with `<< sneg``.
-A checkout at any location can also be loaded directly:
-
-```wl
-Get["/absolute/path/to/sneg/sneg.m"]
+Get["/absolute/path/to/sneg.m"]
 ```
 
 ## Documentation

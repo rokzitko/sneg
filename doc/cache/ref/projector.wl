@@ -1,4 +1,4 @@
-<|"Source" -> "projector.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "projector.md", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "snegfermionoperators[c];\nprojector[c[], PROJ1]", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Output", RowBox[
@@ -467,11 +467,14 @@ s[t, U];\nbz = Select[qszbasisvc[{c[1], c[2]}], First[#] == {0, 0} &];\nH = \
 -t hop[c[1], c[2]] + U (hubbard[c[1]] + hubbard[c[2]]);\n{hmat} = Last /@ \
 makematricesbzvc[H /. {t -> 1, U -> 4}, bz];\n{dmat} = Last /@ \
 makematricesbzvc[projector2[c[1]] + projector2[c[2]], bz];\n{vals, vecs} = \
-Eigensystem[N[hmat]];\npsi = vecs[[First[Ordering[vals, \
-1]]]];\n{Conjugate[psi].dmat.psi, N[(1 - 4/Sqrt[4^2 + 16])/2]}", 
-    "Reset" -> True, "InLabel" -> "In[1]:=", 
-    "Cells" -> {{"Output", RowBox[{"{", RowBox[{"0.1464466094067262`", ",", 
-           "0.14644660940672627`"}], "}"}], "Out[9]="}}|>, 
+Eigensystem[hmat];\npsi = Normalize[Extract[vecs, FirstPosition[vals, \
+Min[vals]]]];\ndoubleOccupancy = \
+FullSimplify[Conjugate[psi].dmat.psi];\n{doubleOccupancy, \
+FullSimplify[doubleOccupancy == (1 - 4/Sqrt[4^2 + 16])/2]}", "Reset" -> True, 
+    "InLabel" -> "In[1]:=", "Cells" -> 
+     {{"Output", RowBox[{"{", RowBox[{RowBox[{FractionBox["1", "4"], " ", 
+             RowBox[{"(", RowBox[{"2", "-", SqrtBox["2"]}], ")"}]}], ",", 
+           "True"}], "}"}], "Out[10]="}}|>, 
    <|"Code" -> "snegfermionoperators[d, f];\nExpand[nc[projector1[d[]], \
 hop[d[], f[]], projector1[d[]]]]", "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Output", "0", "Out[2]="}}|>, 

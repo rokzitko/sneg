@@ -99,8 +99,8 @@ c_\downarrow^\dagger + c_\downarrow c_\uparrow)$:
 snegfermionoperators[c]; snegrealconstants[xi];
 HS = xi (number[c[1], UP] + number[c[1], DO]) -
   Dl (nc[c[CR, 1, UP], c[CR, 1, DO]] + nc[c[AN, 1, DO], c[AN, 1, UP]]);
-{eps, T, Egs} = bogoliubov[HS, {c[1]}]
-(* eps = {E, E}, E = Sqrt[Dl^2 + xi^2], Egs = xi - E,
+{quasiparticleEnergies, T, Egs} = bogoliubov[HS, {c[1]}]
+(* quasiparticleEnergies = {E, E}, E = Sqrt[Dl^2 + xi^2], Egs = xi - E,
    T[[1, 1]]^2 = u^2 = (1 + xi/E)/2, T[[4, 1]]^2 = v^2 = (1 - xi/E)/2 *)
 ```
 

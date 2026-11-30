@@ -44,14 +44,15 @@ First /@ makeallmatricesbzvc[spinplus[c[1]], bz]
 ```
 
 ### Applications
-Lehmann representation of the local spectral function $A_{11}(\omega)$ of the half-filled Hubbard dimer at $T = 0$, for $t = 1$ and $U = 4$. The interaction is written in the particle-hole symmetric form $\frac{U}{2} \sum_i (n_i - 1)^2$, which includes the chemical potential $\mu = U/2$. Eigenvalues and eigenvectors by subspace:
+Lehmann representation of the local spectral function $A_{11}(\omega)$ of the half-filled Hubbard dimer at $T = 0$, for $t = 1$ and $U = 4$. The interaction is written in the particle-hole symmetric form $\frac{U}{2} \sum_i (n_i - 1)^2$, which includes the chemical potential $\mu = U/2$. Compute exact eigenvalues and normalize the eigenvectors in each subspace:
 ```wl
 snegfermionoperators[c];
 bz = qszbasisvc[{c[1], c[2]}];
 H = -hop[c[1], c[2]] + 2 Total[isozsq[{c[1], c[2]}]];
-eig = Association[Map[First[#] -> Eigensystem[N[Last[#]]] &, makematricesbzvc[H, bz]]];
+eig = Association[Map[Function[block, With[{es = Eigensystem[Last[block]]},
+  First[block] -> {First[es], Normalize /@ Last[es]}]], makematricesbzvc[H, bz]]];
 {vals, vecs} = eig[{0, 0}];
-E0 = Min[vals]; gs = vecs[[First[Ordering[vals]]]];
+E0 = Min[vals]; gs = Extract[vecs, FirstPosition[vals, E0]];
 E0
 ```
 Matrix elements of $c^\dagger_{1\uparrow}$ and $c_{1\uparrow}$ between the subspaces:
@@ -62,15 +63,20 @@ Keys[cdag]
 ```
 Poles and weights of the electron-addition part, $\omega = E_n - E_0$ with weights $|\langle n | c^\dagger_{1\uparrow} | 0 \rangle|^2$ for the states $|n\rangle$ in the subspace $(Q, S_z) = (1, 1/2)$:
 ```wl
-add = Transpose[{eig[{1, 1/2}][[1]] - E0, Abs[eig[{1, 1/2}][[2]] . cdag[{{1, 1/2}, {0, 0}}] . gs]^2}]
+add = FullSimplify[Transpose[{eig[{1, 1/2}][[1]] - E0,
+  Abs[Conjugate[eig[{1, 1/2}][[2]]] . cdag[{{1, 1/2}, {0, 0}}] . gs]^2}]]
 ```
 Electron-removal part, $\omega = E_0 - E_n$ with the states in $(-1, -1/2)$:
 ```wl
-rem = Transpose[{E0 - eig[{-1, -1/2}][[1]], Abs[eig[{-1, -1/2}][[2]] . cann[{{-1, -1/2}, {0, 0}}] . gs]^2}]
+rem = FullSimplify[Transpose[{E0 - eig[{-1, -1/2}][[1]],
+  Abs[Conjugate[eig[{-1, -1/2}][[2]]] . cann[{{-1, -1/2}, {0, 0}}] . gs]^2}]]
 ```
-The weights add up to $\langle \{c_{1\uparrow}, c^\dagger_{1\uparrow}\} \rangle = 1$, and the spectrum is particle-hole symmetric, with poles at $|\omega| = \sqrt{U^2/4 + 4t^2} \mp t$:
+The weights add up to $\langle \{c_{1\uparrow}, c^\dagger_{1\uparrow}\} \rangle = 1$. The spectrum is particle-hole symmetric, with equal weights at opposite frequencies and poles at $|\omega| = \sqrt{U^2/4 + 4t^2} \mp t$.
 ```wl
-{Total[Join[add, rem][[All, 2]]], Sort[add[[All, 1]]] == Sort[-rem[[All, 1]]], N[Sqrt[4 + 4] + {-1, 1}]}
+poles = Sqrt[4 + 4] + {-1, 1};
+FullSimplify[{Total[Join[add, rem][[All, 2]]] == 1,
+  SortBy[add, N[First[#]] &] == SortBy[{-#[[1]], #[[2]]} & /@ rem, N[First[#]] &],
+  Sort[add[[All, 1]], Less] == poles}]
 ```
 
 ### Properties & Relations

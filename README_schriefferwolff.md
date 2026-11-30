@@ -101,11 +101,14 @@ $\mathbf s_{kk'} = \frac12\sum_{\sigma\sigma'} c^\dagger_{k\sigma}
 
 $$J_{kk'} = V_k V_{k'}\left[\frac{1}{\epsilon_k - \epsilon_d} +
 \frac{1}{\epsilon_d + U - \epsilon_k} + \frac{1}{\epsilon_{k'} - \epsilon_d}
-+ \frac{1}{\epsilon_d + U - \epsilon_{k'}}\right],$$
++ \frac{1}{\epsilon_d + U - \epsilon_{k'}}\right].$$
 
-which is antiferromagnetic ($J_{kk'} > 0$) for
-$\epsilon_d < \epsilon_k, \epsilon_{k'} < \epsilon_d + U$, together with
-potential scattering and a constant energy shift. Automatically renamed
+The bracket is positive for $\epsilon_d < \epsilon_k, \epsilon_{k'} < \epsilon_d + U$,
+so the diagonal exchange is antiferromagnetic for nonzero hybridization.
+For the real hybridizations used here, the sign of an off-diagonal entry
+also depends on the sign of $V_k V_{k'}$, which can change with the phases
+of the bath orbitals. The second-order term also includes potential
+scattering and a constant energy shift. Automatically renamed
 summation indexes are given canonical names ($k, k_1, \dots$) and sums that
 differ only by the names of their indexes are combined.
 

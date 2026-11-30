@@ -27,8 +27,9 @@ variables. Both hold only for declared lattice and momentum indexes:
 
 * Generic indexes keep the bare-index delta rules, because on an open chain
   $\sum_i \delta_{j,i+1} f(i) = f(j-1)$ fails at the boundary.
-* Deltas with coefficients other than ±1, such as $\delta_{2k,q}$, have
-  several solutions on the torus and are left unevaluated.
+* Deltas with coefficients other than ±1 are left unevaluated. On a finite
+  grid, $2k=q$ can have zero, one, or several solutions, depending on the
+  grid and $q$.
 * Sums containing `SEA`-ordered operators are never shifted. For linearized
   (unbounded) bands the shift is not a symmetry of the Fermi sea; this is the
   origin of the anomalous commutator of density operators in the

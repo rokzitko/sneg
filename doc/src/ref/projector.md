@@ -70,9 +70,10 @@ bz = Select[qszbasisvc[{c[1], c[2]}], First[#] == {0, 0} &];
 H = -t hop[c[1], c[2]] + U (hubbard[c[1]] + hubbard[c[2]]);
 {hmat} = Last /@ makematricesbzvc[H /. {t -> 1, U -> 4}, bz];
 {dmat} = Last /@ makematricesbzvc[projector2[c[1]] + projector2[c[2]], bz];
-{vals, vecs} = Eigensystem[N[hmat]];
-psi = vecs[[First[Ordering[vals, 1]]]];
-{Conjugate[psi].dmat.psi, N[(1 - 4/Sqrt[4^2 + 16])/2]}
+{vals, vecs} = Eigensystem[hmat];
+psi = Normalize[Extract[vecs, FirstPosition[vals, Min[vals]]]];
+doubleOccupancy = FullSimplify[Conjugate[psi].dmat.psi];
+{doubleOccupancy, FullSimplify[doubleOccupancy == (1 - 4/Sqrt[4^2 + 16])/2]}
 ```
 ---
 The hybridization of an impurity level `d` with a bath level `f` changes the charge of the impurity, so that its projection onto the local-moment subspace vanishes, $P_1 V P_1 = 0$; the effective coupling arises in second order (Schrieffer-Wolff transformation):
