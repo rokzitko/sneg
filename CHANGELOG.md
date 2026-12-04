@@ -4,7 +4,9 @@ Summary of changes by release. The full notes of each release are on the
 [GitHub releases page](https://github.com/rokzitko/sneg/releases). Changes
 before 2015 are listed in [`ChangeLog.OLD`](ChangeLog.OLD).
 
-## 2.2.2 (not released)
+## 2.2.2 (2026-12-04)
+
+[Release notes](https://github.com/rokzitko/sneg/releases/tag/v2.2.2)
 
 - Open systems: `lindbladadjoint`, `lindbladclosure`, and `lindbladmatrix`
   for the Lindblad master equation. See

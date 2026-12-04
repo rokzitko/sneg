@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build the SNEG quick reference and publication list for publication under /sneg/."""
 
+import argparse
 from pathlib import Path
 import re
 import subprocess
@@ -53,12 +54,19 @@ def publications():
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--release", metavar="VERSION",
+                        help="published release that QUICKREF.md and llms.txt describe "
+                             "(default: the version in PacletInfo.wl); needed between "
+                             "releases, when PacletInfo.wl has the version in development")
+    args = parser.parse_args()
     reference = ROOT / "QUICKREF.md"
     index = ROOT / "llms.txt"
     reference_text = reference.read_bytes()
     index_text = index.read_bytes()
-    version = re.search(r'"Version"\s*->\s*"([^"]+)"',
-                        (ROOT / "PacletInfo.wl").read_text(encoding="utf-8"))[1]
+    version = args.release or re.search(
+        r'"Version"\s*->\s*"([^"]+)"',
+        (ROOT / "PacletInfo.wl").read_text(encoding="utf-8"))[1]
     for path, data in ((reference, reference_text), (index, index_text)):
         if f"SNEG {version}" not in data.decode("utf-8"):
             raise SystemExit(f"Update {path.name} to SNEG {version} before publishing")

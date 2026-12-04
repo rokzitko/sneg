@@ -288,6 +288,10 @@ python3 doc/web/test-quickref.py build/SNEG.paclet --kernel /path/to/WolframKern
 python3 doc/web/build-quickref.py
 ```
 
+Between releases, when `PacletInfo.wl` already has the version in
+development, build the pages for the published release with
+`python3 doc/web/build-quickref.py --release VERSION`.
+
 Publish the contents of `build/sneg-quickref/` under `/sneg/` on
 nrgljubljana.ijs.si. Use the existing sitemap generator and verify the
 public HTML and that both text files match the repository sources.

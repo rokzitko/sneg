@@ -1,6 +1,6 @@
 # SNEG
 
-> SNEG is an open-source Wolfram Language package for symbolic second quantization and many-body physics in Mathematica. These references cover the GitHub release SNEG 2.2.1.
+> SNEG is an open-source Wolfram Language package for symbolic second quantization and many-body physics in Mathematica. These references cover the GitHub release SNEG 2.2.2.
 
 Load the GitHub paclet with ``Needs["sneg`"]`` and evaluate `$SnegVersion` in a subsequent cell. Start with the quick reference for runnable examples of fermionic operator algebra, Wick’s theorem, Hubbard model exact diagonalization, and Green’s functions. SNEG is also in the Wolfram Paclet Repository: `PacletInstall["RokZitko/SNEG"]`, loaded with ``Needs["RokZitko`SNEG`"]``; the functions are then in the context ``RokZitko`SNEG` ``.
 
@@ -8,18 +8,19 @@ Load the GitHub paclet with ``Needs["sneg`"]`` and evaluate `$SnegVersion` in a 
 
 - [Quick reference (plain text)](https://nrgljubljana.ijs.si/sneg/quick-reference/index.txt): Installation, conventions, and four runnable recipes with expected results.
 - [Quick reference (HTML)](https://nrgljubljana.ijs.si/sneg/quick-reference/): The same recipes with rendered equations and links to worked notebooks.
-- [GitHub release v2.2.1](https://github.com/rokzitko/sneg/releases/tag/v2.2.1): Paclet downloads and release notes.
+- [GitHub release v2.2.2](https://github.com/rokzitko/sneg/releases/tag/v2.2.2): Paclet downloads and release notes.
 - [SNEG manual (PDF)](https://nrgljubljana.ijs.si/sneg/sneg-manual.pdf): Worked solid-state calculations, function reference, and exercises.
 
 ## Versioned function references
 
-- [SNEG guide](https://raw.githubusercontent.com/rokzitko/sneg/v2.2.1/doc/src/guide/SNEG.md): Functions grouped by task.
-- [nc](https://raw.githubusercontent.com/rokzitko/sneg/v2.2.1/doc/src/ref/nc.md): Noncommutative multiplication and automatic reordering.
-- [ordering](https://raw.githubusercontent.com/rokzitko/sneg/v2.2.1/doc/src/ref/ordering.md): EMPTY, SEA, and NONE ordering conventions.
-- [vevwick](https://raw.githubusercontent.com/rokzitko/sneg/v2.2.1/doc/src/ref/vevwick.md): Vacuum expectation values using Wick contractions.
-- [qszbasisvc](https://raw.githubusercontent.com/rokzitko/sneg/v2.2.1/doc/src/ref/qszbasisvc.md): Occupation-number bases classified by charge and spin projection.
-- [matrixrepresentationvcsparse](https://raw.githubusercontent.com/rokzitko/sneg/v2.2.1/doc/src/ref/matrixrepresentationvcsparse.md): Square sparse matrices in a chosen occupation basis.
-- [greensfunction](https://raw.githubusercontent.com/rokzitko/sneg/v2.2.1/doc/src/ref/greensfunction.md): Retarded Green’s functions from closed equations of motion.
+- [SNEG guide](https://raw.githubusercontent.com/rokzitko/sneg/v2.2.2/doc/src/guide/SNEG.md): Functions grouped by task.
+- [nc](https://raw.githubusercontent.com/rokzitko/sneg/v2.2.2/doc/src/ref/nc.md): Noncommutative multiplication and automatic reordering.
+- [ordering](https://raw.githubusercontent.com/rokzitko/sneg/v2.2.2/doc/src/ref/ordering.md): EMPTY, SEA, and NONE ordering conventions.
+- [vevwick](https://raw.githubusercontent.com/rokzitko/sneg/v2.2.2/doc/src/ref/vevwick.md): Vacuum expectation values using Wick contractions.
+- [qszbasisvc](https://raw.githubusercontent.com/rokzitko/sneg/v2.2.2/doc/src/ref/qszbasisvc.md): Occupation-number bases classified by charge and spin projection.
+- [matrixrepresentationvcsparse](https://raw.githubusercontent.com/rokzitko/sneg/v2.2.2/doc/src/ref/matrixrepresentationvcsparse.md): Square sparse matrices in a chosen occupation basis.
+- [greensfunction](https://raw.githubusercontent.com/rokzitko/sneg/v2.2.2/doc/src/ref/greensfunction.md): Retarded Green’s functions from closed equations of motion.
+- [lindbladclosure](https://raw.githubusercontent.com/rokzitko/sneg/v2.2.2/doc/src/ref/lindbladclosure.md): Closed equations of motion for expectation values under a Lindblad master equation.
 
 ## Worked examples
 
