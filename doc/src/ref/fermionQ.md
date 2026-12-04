@@ -18,7 +18,7 @@ see also: operatorQ, bosonQ, majoranaQ, spinQ, snegfermionoperators, snegspinles
 ```wl
 snegfermionoperators[c];
 snegspinlessfermionoperators[f];
-{fermionQ[c], fermionQ[c[CR, 1, UP]], fermionQ[f[AN, 1, 0]]}
+{fermionQ[c], fermionQ[c[CR, 1, UP]], fermionQ[f[AN, 1]]}
 ```
 
 ### Scope

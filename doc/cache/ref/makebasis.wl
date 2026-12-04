@@ -1,4 +1,4 @@
-<|"Source" -> "makebasis.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "makebasis.md", "SnegVersion" -> "2.2.1", 
  "Results" -> 
   {<|"Code" -> "snegfermionoperators[c];\nmakebasis[{c[1], c[2]}]", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 
@@ -60,13 +60,12 @@
        "Out[2]//InputForm="}}|>, <|"Code" -> "snegspinlessfermionoperators[a]\
 ;\nmakebasis[{a[1], a[2]}] // InputForm", "Reset" -> True, 
     "InLabel" -> "In[1]:=", "Cells" -> 
-     {{"Output", InterpretationBox[StyleBox["{a[0, 1, 0], a[0, 2, 0]}", 
+     {{"Output", InterpretationBox[StyleBox["{a[0, 1], a[0, 2]}", 
          ShowStringCharacters -> True, NumberMarks -> True], 
-        InputForm[{a[0, 1, 0], a[0, 2, 0]}], Editable -> True, 
-        AutoDelete -> True], "Out[2]//InputForm="}}|>, 
-   <|"Code" -> "snegfermionoperators[d];\nsnegrealconstants[eps, \
-U];\nmakebasis[{d[]}];\nstates = vc @@@ Tuples[{0, 1}, Length[BASIS]]", 
-    "Reset" -> True, "InLabel" -> "In[1]:=", 
+        InputForm[{a[0, 1], a[0, 2]}], Editable -> True, AutoDelete -> True], 
+       "Out[2]//InputForm="}}|>, <|"Code" -> "snegfermionoperators[d];\nsnegr\
+ealconstants[eps, U];\nmakebasis[{d[]}];\nstates = vc @@@ Tuples[{0, 1}, \
+Length[BASIS]]", "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Output", RowBox[
         {"{", RowBox[{TagBox[RowBox[{TagBox[StyleBox[
                 "\"\[LeftDoubleBracketingBar]\"", FontColor -> RGBColor[0, 1, 

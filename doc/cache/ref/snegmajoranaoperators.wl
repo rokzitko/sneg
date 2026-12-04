@@ -1,4 +1,4 @@
-<|"Source" -> "snegmajoranaoperators.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "snegmajoranaoperators.md", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "snegmajoranaoperators[g];\n{nc[g[1], g[1]], \
 nc[g[2], g[1]], antikomutator[g[1], g[2]], conj[g[1]]}", "Reset" -> True, 
     "InLabel" -> "In[1]:=", "Cells" -> 

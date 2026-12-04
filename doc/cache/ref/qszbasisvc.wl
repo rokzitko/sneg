@@ -1,4 +1,4 @@
-<|"Source" -> "qszbasisvc.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "qszbasisvc.md", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "snegfermionoperators[d];\nqszbasisvc[{d[]}]", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Output", RowBox[

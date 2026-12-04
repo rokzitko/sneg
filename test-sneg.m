@@ -137,7 +137,7 @@ If[harnessProbes =!= ConstantArray[False, 5],
 ];
 
 Print["** Package contexts **"];
-test[$SnegVersion, "2.2.1"];
+test[$SnegVersion, "2.2.2"];
 testcase["Loading SNEG preserves protected algebra definitions", systemAlgebraDefinitions[], originalSystemAlgebra];
 testcase["Loading SNEG preserves system algebra formatting", systemAlgebraBoxes[], originalSystemAlgebraBoxes];
 test[MemberQ[$Packages, "sneg`"], True];
@@ -147,6 +147,12 @@ test[Check[Needs["sneg`"]; True, False, Needs::nocont], True];
 test[Map[Context, {"qbasis", "genhop", "UP", "CR", "VACUUM", "Hubbard", "snegtex", "isnumericQ"}], ConstantArray["Sneg`", 8]];
 test[Map[Names["Sneg`" <> #] &, {"s", "u", "states", "energy", "snegswdummies", "snegtexop"}], ConstantArray[{}, 6]];
 test[Names["Sneg`Private`snegswdummies"], {"Sneg`Private`snegswdummies"}];
+(* Helper called by the QSZTZ basis constructor of NRG Ljubljana, and a
+   basis constructor used in the example notebooks. *)
+test[Context[qsbasisBadOps], "Sneg`"];
+test[Context[QSpseudospin], "Sneg`"];
+(* Rule list introduced as a public symbol in SNEG 2.1. *)
+test[Context[rulesumCollectKD], "Sneg`"];
 
 testgroup["Local delta and step algebra",
  Module[{i, j, k, l, z, c},
@@ -1879,7 +1885,7 @@ Print["** basis with no symmetries **"];
 test[ bzQ[nonebasisvc[{c[]}]], True ];
 test[ nonebasisvc[{c[]}], {{{}, {vc[0, 0], vc[0, 1], vc[1, 0], vc[1, 1]}}} ];
 
-snegspinlessfermionoperators[spinlessop];
+snegfermionoperators[{spinlessop, 0}];
 snegfermionoperators[spin1op];
 snegfermionoperators[spin32op];
 spinof[spin1op] ^= 1;
@@ -2667,6 +2673,12 @@ test[ SimplifyKD[KroneckerDelta[k1, k2]^(-1)],
   KroneckerDelta[k1, k2]^(-1) ];
 test[ SimplifyKD[UnitStep[k]^2], UnitStep[k] ];
 test[ SimplifyKD[UnitStep[k]^(-1)], UnitStep[k]^(-1) ];
+
+(* A sum of a scalar that does not depend on the summation index is the
+   scalar times the number of terms; this used to loop until $IterationLimit. *)
+test[ sum[scalar[z], {k}], scalar[z] sum[1, {k}] ];
+test[ sum[scalar[z + 1/z], {k}] == scalar[1/z + z] sum[1, {k}], True ];
+test[ scalar[z sum[a[CR, k], {k}]], sum[scalar[z a[CR, k]], {k}] ];
 
 Print["* vev *"];
 
@@ -4150,7 +4162,7 @@ sneglatticeindexes[{momi, momj}, momN];
 snegmomentumindexes[{momk, momp, momq}, momN];
 sneglatticevectors[moma1, moma2];
 snegfermionoperators[momc, momck, momd];
-snegspinlessfermionoperators[momf, momfk];
+snegfermionoperators[{momf, 0}, {momfk, 0}];
 snegbosonoperators[momb, mombk];
 snegrealconstants[momt, momU, momv, momw, momalpha, momV, momtheta, momz];
 snegcomplexfunctions[momg];
@@ -4504,7 +4516,7 @@ snegspinoperators[spG, spH, {spS, 1/2}, {spT, 1}, {spQ, sps}];
 snegspinoperators[{spR1, 1/2}, {spR2, 1}, {spR3, 3/2}, {spR4, 2}, {spR5, 5/2}];
 snegspincomponentindexes[spa, spb];
 snegfermionoperators[spc, spd, {spc1, 1}];
-snegspinlessfermionoperators[spf];
+snegfermionoperators[{spf, 0}];
 snegbosonoperators[spbo, spbk, spsa, spsb];
 snegmajoranaoperators[spm];
 sneggrassmanconstants[spz];
@@ -4926,7 +4938,7 @@ testgroup["Spin documentation examples",
 (* Quadratic forms, Bogoliubov transformations, and mean-field theory. The
    finite-space references use the Jordan-Wigner matrices fockcreate and
    truncated boson ladder matrices, independent of nc and Wick's theorem. *)
-snegspinlessfermionoperators[qff, qffk, qfg];
+snegfermionoperators[{qff, 0}, {qffk, 0}, {qfg, 0}];
 snegfermionoperators[qfc, qfck, qfd];
 snegbosonoperators[qfb, qfbk, qfgb];
 snegspinoperators[{qfS, qfs}];
@@ -5826,6 +5838,212 @@ testgroup["Equations of motion and Green's functions",
   testcase["Exact diagonalization needs fermion modes",
     {Quiet[lehmann[gfb[AN], gfb[CR], number[gfb[]], {gfb}, 1], lehmann::mode],
      Quiet[thermalaverage[number[gfc[3]], gfdimer, {gfc[1], gfc[2]}, 1], lehmann::mode]}, {$Failed, $Failed}];
+ ]];
+
+(* Operators declared with snegspinlessfermionoperators carry no spin index.
+   The reference calculations use operators of spin 0 declared with
+   snegfermionoperators[{g, 0}], which carry the spin index 0; "strip"
+   removes that index. *)
+testgroup["Spinless fermions without spin index",
+ Block[{strip, kit, hop1, pair, h, hg, modes, b, rules, expr, mats},
+  snegspinlessfermionoperators[slf, slfk, slq, slx];
+  snegfermionoperators[{slg, 0}, {slgk, 0}];
+  snegspinoperators[{slS, 1/2}];
+  snegrealconstants[slt, slmu, slD];
+  sneglatticeindexes[{slR}, slN];
+  snegmomentumindexes[{slk}, slN];
+  strip[x_] := x /. {slg[t_, j___, 0] :> slf[t, j], slgk[t_, j___, 0] :> slfk[t, j]};
+
+  testcase["Constructors",
+    {number[slf[1]], number[slf[]], hop[slf[1], slf[2]], hubbard[slf[1]], spinxyz[slf[1]]},
+    {nc[slf[CR, 1], slf[AN, 1]], nc[slf[CR], slf[AN]],
+     nc[slf[CR, 1], slf[AN, 2]] + nc[slf[CR, 2], slf[AN, 1]], 0, {0, 0, 0}}];
+  testcase["Spin 0 with spin index",
+    {number[slg[1]], hop[slg[1], slg[2]], makebasis[{slg[1], slg[]}], spinof[slg], spinof[slf]},
+    {nc[slg[CR, 1, 0], slg[AN, 1, 0]],
+     nc[slg[CR, 1, 0], slg[AN, 2, 0]] + nc[slg[CR, 2, 0], slg[AN, 1, 0]],
+     {slg[CR, 1, 0], slg[CR, 0]}, 0, 0}];
+  testcase["Constructors agree with the indexed form",
+    strip[{number[slg[1, 2]], hop[slg[1], slg[2, "a"]], hop[slg[], slg[3]], basis[slg[1]], isozsq[slg[1]]}],
+    {number[slf[1, 2]], hop[slf[1], slf[2, "a"]], hop[slf[], slf[3]], basis[slf[1]], isozsq[slf[1]]}];
+  testcase["Single-particle basis", {makebasis[{slf[1], slf[]}], basis[slf[]], basis[slf[0]]},
+    {{slf[CR, 1], slf[CR]}, {1, slf[CR]}, {1, slf[CR, 0]}}];
+  testcase["Anticommutation relations",
+    {antikomutator[slf[AN, 1], slf[CR, 1]], antikomutator[slf[AN, 1], slf[CR, 2]],
+     antikomutator[slf[AN, 0], slf[CR, 0]], nc[slf[CR, 1], slf[CR, 1]], vev[nc[slf[AN, 1], slf[CR, 1]]]},
+    {1, 0, 1, 0, 1}];
+  testcase["Number operator in a hand-written basis",
+    {matrixrepresentationop[number[slf[1]], {slf[CR, 1]}],
+     matrixrepresentationop[nc[slf[CR, 1], slf[AN, 1]], {slf[CR, 1]}]}, {{{1}}, {{1}}}];
+  testcase["Site label 0",
+    matrixrepresentationop[number[slf[0]] + 2 number[slf[1]],
+      {1, slf[CR, 0], slf[CR, 1], nc[slf[CR, 0], slf[CR, 1]]}], DiagonalMatrix[{0, 1, 2, 3}]];
+
+  testcase["Bases with charge and spin projection",
+    {qszbasisvc[{slf[1], slf[2]}], qszbasis[{slf[1]}], qbasis[{slf[0], slf[1]}]},
+    {{{{-1, 0}, {vc[0, 0]}}, {{0, 0}, {vc[0, 1], vc[1, 0]}}, {{1, 0}, {vc[1, 1]}}},
+     {{{-1/2, 0}, {1}}, {{1/2, 0}, {slf[CR, 1]}}},
+     {{{-1}, {1}}, {{0}, {slf[CR, 1], slf[CR, 0]}}, {{1}, {nc[slf[CR, 0], slf[CR, 1]]}}}}];
+  testcase["Bases agree with the indexed form",
+    strip[{qszbasis[{slg[1], slg[2], slg[3]}], qbasis[{slg[1], slg[2]}], nonebasis[{slg[1], slg[2]}],
+      qszbasisvc[{slg[1], slg[2], slg[3]}]}],
+    {qszbasis[{slf[1], slf[2], slf[3]}], qbasis[{slf[1], slf[2]}], nonebasis[{slf[1], slf[2]}],
+      qszbasisvc[{slf[1], slf[2], slf[3]}]}];
+  testcase["Bases with total spin need spin 1/2",
+    Quiet[{qsbasis[{slf[1]}], qsbasisvc[{slf[1]}]}, {qsbasis::spin, qsbasisvc::spin}], {$Failed, $Failed}];
+
+  mats[f_] := Module[{bz = qbasisvc[{f[1], f[2]}]},
+    {Map[matrixrepresentationvc[slt hop[f[1], f[2]] + slmu number[f[1]], Last[#]] &, bz],
+     ap[number[f[1]], vc[1, 0]], ap[hop[f[1], f[2]], vc[1, 0]], strip[vc2ops[vc[1, 1]]]}];
+  testcase["Matrices in the occupation-number basis", First[mats[slf]],
+    {{{0}}, {{0, slt}, {slt, slmu}}, {{slmu}}}];
+  testcase["Occupation-number states agree with the indexed form", mats[slf], mats[slg]];
+
+  kit[f_, s___] := Sum[-slt hop[f[j], f[j + 1]] + slD (nc[f[CR, j, s], f[CR, j + 1, s]] +
+      nc[f[AN, j + 1, s], f[AN, j, s]]), {j, 2}] - slmu Sum[number[f[j]], {j, 3}];
+  modes = {slf[1], slf[2], slf[3]};
+  testcase["Kitaev chain BdG matrix", quadraticform[kit[slf], modes],
+    quadraticform[kit[slg, 0], {slg[1], slg[2], slg[3]}]];
+  testcase["Kitaev chain constant", Last[quadraticform[kit[slf], modes]], -3 slmu/2];
+  testcase["Quadratic form round trip",
+    Expand[quadraticoperator[Sequence @@ Insert[quadraticform[kit[slf], modes], modes, 2]] - kit[slf]], 0];
+  testcase["Kitaev chain zero mode",
+    Chop[First[bogoliubov[kit[slf] /. {slt -> 1, slD -> 1, slmu -> 0}, modes]] - {0, 2, 2}, 10^-10], {0, 0, 0}];
+  h = kit[slf] /. {slt -> 1, slD -> 3/5, slmu -> 3/10};
+  b = bogoliubov[N[h], modes];
+  rules = bogoliubovrules[b[[2]], modes, slq];
+  testcase["Hamiltonian in spinless quasiparticle operators",
+    Chop[Expand[(N[h] /. rules) - Sum[b[[1, m]] number[slq[m]], {m, 3}] - b[[3]]], 10^-10], 0];
+  testcase["Quasiparticle operators carry no spin index",
+    Union[Cases[rules[[All, 2]], slq[__], Infinity]],
+    Sort[Flatten[Table[{slq[CR, m], slq[AN, m]}, {m, 3}]]]];
+  testcase["Thermal average and Lehmann representation of a single level",
+    Chop[Flatten[{thermalaverage[number[slf[1]], -number[slf[1]], {slf[1]}, 0],
+      lehmann[slf[AN, 1], slf[CR, 1], 2 number[slf[1]], {slf[1]}, 0]}] - {1, 2, 1}, 10^-10], {0, 0, 0}];
+  testcase["Thermal average agrees with the indexed form",
+    thermalaverage[number[slf[1]], slt hop[slf[1], slf[2]] - number[slf[2]] /. slt -> 1/2, {slf[1], slf[2]}, 1/3],
+    thermalaverage[number[slg[1]], slt hop[slg[1], slg[2]] - number[slg[2]] /. slt -> 1/2, {slg[1], slg[2]}, 1/3]];
+  testcase["Equation of motion of a level",
+    Simplify[greensfunction[slf[AN], slf[CR], slmu number[slf[]], slz] - 1/(slz - slmu)], 0];
+
+  expr = nc[slS[1, 4], slS[2, 5]] + nc[slS[1, 5], slS[2, 4]] + nc[slS[1, 3], slS[2, 3]] + slS[3, 1];
+  testcase["Jordan-Wigner transformation agrees with the indexed form",
+    strip[jordanwigner[expr, slS -> slg, {1, 2, 3}]], jordanwigner[expr, slS -> slf, {1, 2, 3}]];
+  testcase["Jordan-Wigner string",
+    jordanwigner[slS[2, 4], slS -> slf, {1, 2}], slf[CR, 2] + 2 nc[slf[CR, 1], slf[CR, 2], slf[AN, 1]]];
+
+  hop1[f_] := sum[-slt hop[f[slR], f[slR + 1]] - slmu number[f[slR]], {slR}];
+  pair[f_, s___] := sum[slD (nc[f[CR, slR, s], f[CR, slR + 1, s]] + nc[f[AN, slR + 1, s], f[AN, slR, s]]), {slR}];
+  h = fourier[hop1[slf], slf -> slfk, slR -> slk];
+  hg = fourier[hop1[slg], slg -> slgk, slR -> slk];
+  testcase["Fourier transformation agrees with the indexed form", strip[hg], h];
+  testcase["Bloch Hamiltonian",
+    {blochhamiltonian[h, {slfk}, slk], blochhamiltonian[h, {slfk}, slk] === blochhamiltonian[hg, {slgk}, slk]},
+    {{{-slmu - slt blochphase[slk, 1] - slt blochphase[-slk, 1]}}, True}];
+  testcase["Bloch BdG Hamiltonian agrees with the indexed form",
+    bdghamiltonian[fourier[hop1[slf] + pair[slf], slf -> slfk, slR -> slk], {slfk}, slk],
+    bdghamiltonian[fourier[hop1[slg] + pair[slg, 0], slg -> slgk, slR -> slk], {slgk}, slk]];
+  testcase["Cluster hopping", {clusterhop[slt, slf[], slf[], 1, {3}],
+      strip[clusterhop[slt, slg["A"], slg["B"], 1, {4}]] === clusterhop[slt, slf["A"], slf["B"], 1, {4}]},
+    {Expand[slt (hop[slf[0], slf[1]] + hop[slf[1], slf[2]] + hop[slf[2], slf[0]])], True}];
+  testcase["Finite-cluster Fourier rules agree with the indexed form",
+    strip[Expand[clusterhop[slt, slg[], slg[], 1, {4}] /. fourierrules[slg -> slgk, {4}]]],
+    Expand[clusterhop[slt, slf[], slf[], 1, {4}] /. fourierrules[slf -> slfk, {4}]]];
+
+  testcase["Simplification to number operators",
+    SnegSimplify[nc[slf[CR, 1], slf[AN, 1]]], HoldForm[number[slf[1]]]];
+  testcase["LaTeX output", {snegtex[nc[slf[CR, 1], slf[AN, 2]]], snegtex[slg[CR, 1, 0]]},
+    {"\\mathrm{slf}^\\dagger_{1} \\mathrm{slf}_{2}", "\\mathrm{slg}^\\dagger_{1,0}"}];
+  testcase["Output form shows the spin index 0",
+    Block[{PrettyOutput = True, idx},
+      snegfermionoperators[{slp, 0}]; snegspinlessfermionoperators[slr];
+      idx[x_] := Map[ToString, Flatten[Cases[ToBoxes[x, StandardForm],
+        TemplateBox[{_, RowBox[l_], _}, ___] :> l, {0, Infinity}]]];
+      {idx[slp[CR, 1, 0]], idx[slr[CR, 1]]}], {{"1", "0"}, {"1"}}];
+  testcase["A later declaration replaces the convention",
+    {(snegfermionoperators[{slx, 0}]; number[slx[1]]), (snegspinlessfermionoperators[slx]; number[slx[1]]),
+     (snegfermionoperators[slx]; number[slx[1], UP])},
+    {nc[slx[CR, 1, 0], slx[AN, 1, 0]], nc[slx[CR, 1], slx[AN, 1]], nc[slx[CR, 1, UP], slx[AN, 1, UP]]}];
+ ]];
+
+(* Lindblad master equation. The matrices lbmat are built from Jordan-Wigner
+   matrices independently of the package; the damped oscillator, the Bloch
+   equations, and the level with gain and loss are compared with their
+   analytic equations of motion. *)
+testgroup["Lindblad equations of motion",
+ Block[{lbcr, lbmat, jo, js, jf, j2, h2, cl, ops, m, a, lv, rho, rhodot, ev, x, ss, odd},
+  snegbosonoperators[lba];
+  snegspinlessfermionoperators[lbf];
+  snegfermionoperators[lbc];
+  snegspinoperators[{lbS, 1/2}];
+  snegrealconstants[lbw, lbg, lbn, lbgp, lbe, lbgi, lbgo];
+  lbcr[n_, k_] := Fold[KroneckerProduct, Table[Which[j < k, {{1, 0}, {0, -1}}, j == k, {{0, 0}, {1, 0}},
+    True, IdentityMatrix[2]], {j, n}]];
+  lbmat[e_, n_] := Total[Map[Function[t, Module[{o = Cases[{t}, lbf[_, _], Infinity]},
+    (t /. {HoldPattern[nc[__]] -> 1, lbf[_, _] -> 1}) If[o === {}, IdentityMatrix[2^n],
+      Dot @@ Replace[o, {lbf[CR, j_] :> lbcr[n, j], lbf[AN, j_] :> Transpose[lbcr[n, j]]}, {1}]]]],
+    sum2list[Expand[e]]]];
+
+  jo = {{lbg (lbn + 1), lba[AN]}, {lbg lbn, lba[CR]}};
+  testcase["Damped oscillator",
+    Simplify[{lindbladadjoint[number[lba[]], lbw number[lba[]], jo] - lbg (lbn - number[lba[]]),
+      lindbladadjoint[lba[AN], lbw number[lba[]], jo] + (lbg/2 + I lbw) lba[AN]}], {0, 0}];
+  testcase["The identity is conserved", lindbladadjoint[1, lbw number[lba[]], jo], 0];
+  testcase["Unitary limit", Expand[lindbladadjoint[lba[AN], lbw number[lba[]], {}] + I lbw lba[AN]], 0];
+  testcase["Closed equations of the oscillator", lindbladclosure[number[lba[]], lbw number[lba[]], jo],
+    {{nc[lba[CR], lba[AN]], 1}, {{-lbg, lbg lbn}, {0, 0}}, {1, 0}}];
+
+  js = {{lbg, lbS[5]}, {lbgp, lbS[3]}};
+  testcase["Bloch equations with decay and dephasing",
+    Simplify[{lindbladadjoint[lbS[5], lbw lbS[3], js] + (lbg/2 + lbgp/2 + I lbw) lbS[5],
+      lindbladadjoint[lbS[3], lbw lbS[3], js] + lbg (lbS[3] + 1/2)}], {0, 0}];
+
+  jf = {{lbgi, lbf[CR]}, {lbgo, lbf[AN]}};
+  cl = lindbladclosure[number[lbf[]], lbe number[lbf[]], jf];
+  testcase["Level with gain and loss", cl,
+    {{nc[lbf[CR], lbf[AN]], 1}, {{-lbgi - lbgo, lbgi}, {0, 0}}, {1, 0}}];
+  testcase["Steady-state occupation from the closed equations",
+    Simplify[(x /. First[Solve[First[cl[[2]] . {x, 1}] == 0, x]]) - lbgi/(lbgi + lbgo)], 0];
+  ss = First[NullSpace[Normal[lindbladmatrix[lbe number[lbf[]], jf, {lbf[]}]]]];
+  testcase["Steady-state density matrix of the level",
+    Simplify[{ss[[4]]/(ss[[1]] + ss[[4]]) - lbgi/(lbgi + lbgo), ss[[2]], ss[[3]]}], {0, 0, 0}];
+
+  h2 = 7/10 hop[lbf[1], lbf[2]] + 3/10 number[lbf[1]] - 1/5 number[lbf[2]] + 1/2 nc[number[lbf[1]], number[lbf[2]]];
+  j2 = {{2/5, lbf[CR, 1]}, {3/5, lbf[AN, 2]}, {1/10, number[lbf[1]]}};
+  {ops, m, a} = lindbladclosure[number[lbf[1]], h2, j2];
+  lv = lindbladmatrix[lbmat[h2, 2], Map[{#[[1]], lbmat[#[[2]], 2]} &, j2]];
+  SeedRandom[7];
+  rho = RandomComplex[{-1 - I, 1 + I}, {4, 4}]; rho = rho . ConjugateTranspose[rho]; rho = rho/Tr[rho];
+  rhodot = ArrayReshape[lv . Flatten[rho], {4, 4}];
+  ev[y_] := Tr[lbmat[y, 2] . rho];
+  testcase["Starting operator in the closed set", Expand[a . ops - number[lbf[1]]], 0];
+  testcase["Closed equations agree with the superoperator",
+    Max[Abs[N[Map[Tr[lbmat[#, 2] . rhodot] &, ops] - m . Map[ev, ops]]]] < 10^-12, True];
+  odd = lbf[AN, 1] + 2 nc[lbf[CR, 2], lbf[CR, 1], lbf[AN, 1]];
+  testcase["Adjoint generator agrees with the superoperator for an odd operator",
+    Abs[N[Tr[lbmat[odd, 2] . rhodot] - ev[lindbladadjoint[odd, h2, j2]]]] < 10^-12, True];
+  testcase["Trace and Hermiticity are preserved",
+    {Abs[Tr[rhodot]] < 10^-12, Max[Abs[Flatten[rhodot - ConjugateTranspose[rhodot]]]] < 10^-12}, {True, True}];
+  testcase["Operator and matrix forms have the same spectrum",
+    Expand[CharacteristicPolynomial[Normal[lindbladmatrix[h2, j2, {lbf[1], lbf[2]}]], x] -
+      CharacteristicPolynomial[Normal[lv], x]], 0];
+  ss = NullSpace[Normal[lv]];
+  testcase["Unique steady state", Length[ss], 1];
+  rho = ArrayReshape[First[ss], {4, 4}]; rho = rho/Tr[rho];
+  testcase["Steady-state current balance", Simplify[2/5 (1 - ev[number[lbf[1]]]) - 3/5 ev[number[lbf[2]]]], 0];
+
+  ss = NullSpace[Normal[lindbladmatrix[hubbard[lbc[]], {{1, lbc[AN, UP]}, {2, lbc[AN, DO]}}, {lbc[]}]]];
+  testcase["Loss empties a spin-1/2 level", {Length[ss], Normalize[First[ss]] . UnitVector[16, 1] // Abs}, {1, 1}];
+
+  testcase["Jump operators must be given as pairs",
+    Quiet[{lindbladadjoint[lba[AN], 0, {lbg, lba[AN]}], lindbladclosure[lba[AN], 0, {lba[AN]}],
+      lindbladmatrix[{{1}}, {{{1}}}]},
+      {lindbladadjoint::jump, lindbladclosure::jump, lindbladmatrix::jump}], {$Failed, $Failed, $Failed}];
+  testcase["Open hierarchy",
+    Quiet[lindbladclosure[number[lbf[1]], h2, j2, "MaxOperators" -> 2], lindbladclosure::open], $Failed];
+  testcase["Matrix dimensions", Quiet[lindbladmatrix[IdentityMatrix[2], {{1, {{1}}}}], lindbladmatrix::dim], $Failed];
+  testcase["Operator form needs fermion modes",
+    Quiet[lindbladmatrix[number[lba[]], jo, {lba[]}], lindbladmatrix::mode], $Failed];
  ]];
 
 testgroup["LaTeX output",

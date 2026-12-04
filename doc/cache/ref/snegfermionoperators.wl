@@ -1,4 +1,4 @@
-<|"Source" -> "snegfermionoperators.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "snegfermionoperators.md", "SnegVersion" -> "2.2.1", 
  "Results" -> 
   {<|"Code" -> 
      "snegfermionoperators[c, d];\n{c[CR, 1, UP], c[AN, 1, UP], d[CR, DO]}", 

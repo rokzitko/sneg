@@ -14,7 +14,7 @@ $$a_i \to \sum_{m=1}^{n} (T_{im} \gamma_m + T_{i,n+m} \gamma_m^\dagger),\qquad a
 - The modes $a_i$ are specified as in `quadraticform` (`c` or `c[j...]`; for fermions with spin, the spin index is added as the last index and varies fastest). They must be single operators; modes given as functions (e.g. bonding orbitals) are rejected with `bogoliubovrules::mode`.
 - The quasiparticle operators $\gamma_m$ are specified as
   - a boson symbol `g`: $\gamma_m$ = `g[AN, m]`;
-  - a spinless fermion symbol `g` (declared with `snegspinlessfermionoperators`): $\gamma_m$ = `g[AN, m, 0]`;
+  - a spinless fermion symbol `g` (declared with `snegspinlessfermionoperators`): $\gamma_m$ = `g[AN, m]`;
   - a list of mode templates, as for the modes $a_i$, e.g. `{gam[1]}` for a spin-1/2 fermion gives $\gamma_1 = \gamma_{1\uparrow}$, $\gamma_2 = \gamma_{1\downarrow}$.
 - The number of quasiparticle modes must equal $n$; otherwise, or for a spinful fermion symbol, the message `bogoliubovrules::qp` is given. A matrix of the wrong dimension gives `quadraticoperator::dim`. In these cases `$Failed` is returned.
 - The quasiparticle operators must have the same statistics as the modes $a_i$; this is not checked.
@@ -96,5 +96,5 @@ bogoliubovrules[IdentityMatrix[4], {c[1]}, {gam[1]}]
 Modes given as functions cannot be replaced by rules:
 ```wl
 snegspinlessfermionoperators[f, g];
-bogoliubovrules[IdentityMatrix[2], {Function[x, (f[x, 1, 0] + f[x, 2, 0])/Sqrt[2]]}, g]
+bogoliubovrules[IdentityMatrix[2], {Function[x, (f[x, 1] + f[x, 2])/Sqrt[2]]}, g]
 ```

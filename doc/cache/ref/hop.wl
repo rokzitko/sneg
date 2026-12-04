@@ -1,4 +1,4 @@
-<|"Source" -> "hop.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "hop.md", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "snegfermionoperators[c];\nhop[c[1], c[2]]", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Output", RowBox[
@@ -337,42 +337,28 @@
    <|"Code" -> "snegspinlessfermionoperators[a];\nhop[a[1], a[2]]", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Output", RowBox[
-        {RowBox[{TagBox[StyleBox[TemplateBox[{"a", RowBox[{"1", ""}], 
+        {RowBox[{TagBox[StyleBox[TemplateBox[{"a", RowBox[{"1"}], 
                "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
                SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
              ScriptBaselineShifts -> {1, 1}], DisplayForm], 
            StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
-           TagBox[StyleBox[TemplateBox[{"a", RowBox[{"2", ""}], "\"\""}, 
+           TagBox[StyleBox[TemplateBox[{"a", RowBox[{"2"}], "\"\""}, 
               "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
              ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> {1, 1}], 
             DisplayForm]}], "+", RowBox[
-          {TagBox[StyleBox[TemplateBox[{"a", RowBox[{"2", ""}], 
-               "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
-               SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
-             ScriptBaselineShifts -> {1, 1}], DisplayForm], 
-           StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
-           TagBox[StyleBox[TemplateBox[{"a", RowBox[{"1", ""}], "\"\""}, 
+          {TagBox[StyleBox[TemplateBox[{"a", RowBox[{"2"}], "\"\[Dagger]\""}, 
               "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
              ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> {1, 1}], 
-            DisplayForm]}]}], "Out[2]="}}|>, 
-   <|"Code" -> "snegfermionoperators[c];\nbond = (c[#1, 1, #2] + c[#1, 2, \
-#2])/Sqrt[2] &;\nhop[bond, c[3]]", "Reset" -> True, "InLabel" -> "In[1]:=", 
-    "Cells" -> {{"Output", RowBox[
-        {FractionBox[RowBox[{RowBox[{TagBox[StyleBox[TemplateBox[
-                 {"c", RowBox[{"1", TagBox[StyleBox["\"\[DownArrow]\"", 
-                      FontColor -> RGBColor[0, 0, 1]], StyleForm[#1, 
-                       FontColor -> RGBColor[0, 0, 1]] & ]}], 
-                  "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
-                  SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
-                ScriptBaselineShifts -> {1, 1}], DisplayForm], 
-              StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
-              TagBox[StyleBox[TemplateBox[{"c", RowBox[{"3", TagBox[
-                     StyleBox["\"\[DownArrow]\"", FontColor -> RGBColor[0, 0, 
-                        1]], StyleForm[#1, FontColor -> RGBColor[0, 0, 
-                         1]] & ]}], "\"\""}, "Subsuperscript", SyntaxForm -> 
-                  SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
-                ScriptBaselineShifts -> {1, 1}], DisplayForm]}], "+", 
-            RowBox[{TagBox[StyleBox[TemplateBox[{"c", RowBox[{"2", 
+            DisplayForm], StyleBox["\[CenterDot]", FontColor -> 
+             RGBColor[0, 1, 0]], TagBox[StyleBox[TemplateBox[{"a", RowBox[
+                {"1"}], "\"\""}, "Subsuperscript", SyntaxForm -> 
+               SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+             ScriptBaselineShifts -> {1, 1}], DisplayForm]}]}], 
+       "Out[2]="}}|>, <|"Code" -> "snegfermionoperators[c];\nbond = (c[#1, 1, \
+#2] + c[#1, 2, #2])/Sqrt[2] &;\nhop[bond, c[3]]", "Reset" -> True, 
+    "InLabel" -> "In[1]:=", "Cells" -> 
+     {{"Output", RowBox[{FractionBox[RowBox[
+           {RowBox[{TagBox[StyleBox[TemplateBox[{"c", RowBox[{"1", 
                     TagBox[StyleBox["\"\[DownArrow]\"", FontColor -> 
                        RGBColor[0, 0, 1]], StyleForm[#1, FontColor -> 
                         RGBColor[0, 0, 1]] & ]}], "\"\[Dagger]\""}, 
@@ -385,14 +371,27 @@
                        FontColor -> RGBColor[0, 0, 1]] & ]}], "\"\""}, 
                  "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
                 ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> {1, 1}], 
-               DisplayForm]}]}], SqrtBox["2"]], "+", 
-         FractionBox[RowBox[{RowBox[{TagBox[StyleBox[TemplateBox[
-                 {"c", RowBox[{"1", TagBox[StyleBox["\"\[UpArrow]\"", 
-                      FontColor -> RGBColor[1, 0, 0]], StyleForm[#1, 
-                       FontColor -> RGBColor[1, 0, 0]] & ]}], 
+               DisplayForm]}], "+", RowBox[{TagBox[StyleBox[TemplateBox[
+                 {"c", RowBox[{"2", TagBox[StyleBox["\"\[DownArrow]\"", 
+                      FontColor -> RGBColor[0, 0, 1]], StyleForm[#1, 
+                       FontColor -> RGBColor[0, 0, 1]] & ]}], 
                   "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
                   SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
                 ScriptBaselineShifts -> {1, 1}], DisplayForm], 
+              StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
+              TagBox[StyleBox[TemplateBox[{"c", RowBox[{"3", TagBox[
+                     StyleBox["\"\[DownArrow]\"", FontColor -> RGBColor[0, 0, 
+                        1]], StyleForm[#1, FontColor -> RGBColor[0, 0, 
+                         1]] & ]}], "\"\""}, "Subsuperscript", SyntaxForm -> 
+                  SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                ScriptBaselineShifts -> {1, 1}], DisplayForm]}]}], 
+          SqrtBox["2"]], "+", FractionBox[RowBox[
+           {RowBox[{TagBox[StyleBox[TemplateBox[{"c", RowBox[{"1", 
+                    TagBox[StyleBox["\"\[UpArrow]\"", FontColor -> RGBColor[
+                        1, 0, 0]], StyleForm[#1, FontColor -> RGBColor[1, 0, 
+                         0]] & ]}], "\"\[Dagger]\""}, "Subsuperscript", 
+                 SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 
+                 1, ScriptBaselineShifts -> {1, 1}], DisplayForm], 
               StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
               TagBox[StyleBox[TemplateBox[{"c", RowBox[{"3", TagBox[
                      StyleBox["\"\[UpArrow]\"", FontColor -> RGBColor[1, 0, 

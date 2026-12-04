@@ -1,4 +1,4 @@
-<|"Source" -> "operatorQ.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "operatorQ.md", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "snegfermionoperators[c];\nsnegbosonoperators[a];\
 \n{operatorQ[c], operatorQ[c[CR, 1, UP]], operatorQ[a[AN]]}", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 

@@ -16,7 +16,7 @@ c_{k\alpha\sigma} = N_s^{-1/2} \sum_R e^{-i k\cdot R}\, c_{R\alpha\sigma},$$
 so that $\sum_R e^{i K\cdot R} = N_s\,\delta_{K,0}$ and
 $\sum_k e^{i k\cdot X} = N_s\,\delta_{X,0}$. The site or momentum label is
 the first index after `CR`/`AN`; orbital indexes follow, and the spin index
-is last, as elsewhere in SNEG.
+is last, as elsewhere in SNEG. Spinless fermions have no spin index.
 
 Momentum labels are defined modulo reciprocal-lattice vectors (Umklapp
 processes are included implicitly) and site labels modulo the lattice

@@ -13,7 +13,7 @@ see also: hop, hubbard, chargecharge, isozsq, projector, spinz, isospinz, snegfe
 ## Details
 - The level is specified without the creation/annihilation and spin indexes: `c[i]` stands for the operators `c[CR, i, σ]` and `c[AN, i, σ]`. The level may have any number of indexes, `c[]`, `c[i]`, `c[i, α]`, ....
 - `number[c[i], σ]` is `nc[c[CR, i, σ], c[AN, i, σ]]` for any *σ*, also symbolic.
-- For spin-1/2 fermions, $\sigma \in \{\uparrow, \downarrow\}$ (`UP`, `DO`). For fermions with spin $s$, declared with `snegfermionoperators[{c, s}]`, the sum runs over $\sigma = -s, \ldots, s$. Spinless fermions (`snegspinlessfermionoperators`) carry the spin index 0, as in the basis constructors: `number[f[i]]` is `nc[f[CR, i, 0], f[AN, i, 0]]`.
+- For spin-1/2 fermions, $\sigma \in \{\uparrow, \downarrow\}$ (`UP`, `DO`). For fermions with spin $s$, declared with `snegfermionoperators[{c, s}]`, the sum runs over $\sigma = -s, \ldots, s$. Spinless fermions (`snegspinlessfermionoperators`) have no spin index: `number[f[i]]` is `nc[f[CR, i], f[AN, i]]`.
 - For bosons, `number[b[i]]` is `nc[b[CR, i], b[AN, i]]`; there is no spin index.
 - The level can also be an abstract orbital, a pure function `fn` with `fn[CR, σ]` the creation operator of the orbital (a linear combination of creation operators). Then `number[fn, σ]` is $a^\dagger_\sigma a_\sigma$ with $a^\dagger_\sigma$ = `fn[CR, σ]` and $a_\sigma$ = `conj[fn[CR, σ]]`, and `number[fn]` sums over `UP` and `DO`. The orbital should be normalized for this to be a number operator.
 - The result is in normal order. The eigenvalues of $n_{i\sigma}$ are 0 and 1, those of $n_i$ for a spin-1/2 level are 0, 1, 2.
@@ -67,7 +67,7 @@ snegfermionoperators[{f, 1}];
 number[f[]]
 ```
 ---
-Spinless fermions carry the spin index 0:
+Spinless fermions have no spin index:
 ```wl
 snegspinlessfermionoperators[a];
 number[a[1]]

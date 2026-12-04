@@ -1,4 +1,4 @@
-<|"Source" -> "avg.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "avg.md", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "snegfermionoperators[c];\n{avg[3 number[c[1], UP] \
 + 2], avg[nc[c[AN, 1, UP], c[CR, 1, UP]]]}", "Reset" -> True, 
     "InLabel" -> "In[1]:=", "Cells" -> 
@@ -95,12 +95,12 @@ DO]] c[AN, 1, UP]]", "Reset" -> True, "InLabel" -> "In[1]:=",
 m[number[f[k]], {k}]]", "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Output", RowBox[{"sum", "[", 
          RowBox[{TagBox[RowBox[{"\[LeftAngleBracket]", RowBox[{
-                TagBox[StyleBox[TemplateBox[{"f", RowBox[{"k", ""}], 
+                TagBox[StyleBox[TemplateBox[{"f", RowBox[{"k"}], 
                     "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
                     SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
                   ScriptBaselineShifts -> {1, 1}], DisplayForm], 
                 StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
-                TagBox[StyleBox[TemplateBox[{"f", RowBox[{"k", ""}], "\"\""}, 
+                TagBox[StyleBox[TemplateBox[{"f", RowBox[{"k"}], "\"\""}, 
                    "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
                   ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> 
                    {1, 1}], DisplayForm]}], "\[RightAngleBracket]"}], 

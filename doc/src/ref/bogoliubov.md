@@ -52,7 +52,7 @@ The Kitaev chain with three sites at $t = \Delta = 1$, $\mu = 0$ has a Majorana 
 ```wl
 snegspinlessfermionoperators[f];
 snegrealconstants[t, mu, Dl];
-H = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, j, 0], f[CR, j + 1, 0]] + nc[f[AN, j + 1, 0], f[AN, j, 0]]), {j, 2}] - mu Sum[number[f[j]], {j, 3}];
+H = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, j], f[CR, j + 1]] + nc[f[AN, j + 1], f[AN, j]]), {j, 2}] - mu Sum[number[f[j]], {j, 3}];
 M = First[quadraticform[H, {f[1], f[2], f[3]}]];
 First[bogoliubov[M /. {t -> 1, Dl -> 1, mu -> 0}, "Fermion"]]
 ```
@@ -63,7 +63,7 @@ A numerical transformation is unitary and diagonalizes $M$:
 ```wl
 snegspinlessfermionoperators[f];
 snegrealconstants[t, mu, Dl];
-H = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, j, 0], f[CR, j + 1, 0]] + nc[f[AN, j + 1, 0], f[AN, j, 0]]), {j, 2}] - mu Sum[number[f[j]], {j, 3}];
+H = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, j], f[CR, j + 1]] + nc[f[AN, j + 1], f[AN, j]]), {j, 2}] - mu Sum[number[f[j]], {j, 3}];
 M = First[quadraticform[H, {f[1], f[2], f[3]}]] /. {t -> 1, Dl -> 1/2, mu -> 1/3};
 {eps, T} = bogoliubov[M, "Fermion"];
 eps
@@ -125,7 +125,7 @@ In the topological phase $|\mu| < 2t$, the open Kitaev chain has a quasiparticle
 snegspinlessfermionoperators[f];
 snegrealconstants[t, mu, Dl];
 L = 8;
-H = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, j, 0], f[CR, j + 1, 0]] + nc[f[AN, j + 1, 0], f[AN, j, 0]]), {j, L - 1}] - mu Sum[number[f[j]], {j, L}];
+H = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, j], f[CR, j + 1]] + nc[f[AN, j + 1], f[AN, j]]), {j, L - 1}] - mu Sum[number[f[j]], {j, L}];
 M = First[quadraticform[H, Table[f[j], {j, L}]]];
 {eps, T} = bogoliubov[M /. {t -> 1, Dl -> 1, mu -> 1/2}, "Fermion"];
 eps
@@ -166,7 +166,7 @@ N[Sqrt[(1 + 1/10)^2 - Cos[{0, Pi/2, Pi/2, Pi}]^2]]
 The many-body spectrum is $E_\mathrm{gs} + \sum_m n_m \varepsilon_m$, $n_m \in \{0, 1\}$. The ground-state energy agrees with exact diagonalization in the Fock space (`thermalaverage` of $H$ at $T = 0$):
 ```wl
 snegspinlessfermionoperators[f];
-H = Sum[-hop[f[j], f[j + 1]] + 1/2 (nc[f[CR, j, 0], f[CR, j + 1, 0]] + nc[f[AN, j + 1, 0], f[AN, j, 0]]), {j, 3}] - 1/3 Sum[number[f[j]], {j, 4}];
+H = Sum[-hop[f[j], f[j + 1]] + 1/2 (nc[f[CR, j], f[CR, j + 1]] + nc[f[AN, j + 1], f[AN, j]]), {j, 3}] - 1/3 Sum[number[f[j]], {j, 4}];
 modes = Table[f[j], {j, 4}];
 {eps, T, Egs} = bogoliubov[H, modes];
 {Egs, thermalaverage[H, H, modes, 0]}
@@ -206,7 +206,7 @@ Symbolic matrices are limited to blocks of at most two components; the Kitaev ch
 ```wl
 snegspinlessfermionoperators[f];
 snegrealconstants[t, mu, Dl];
-H = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, j, 0], f[CR, j + 1, 0]] + nc[f[AN, j + 1, 0], f[AN, j, 0]]), {j, 2}] - mu Sum[number[f[j]], {j, 3}];
+H = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, j], f[CR, j + 1]] + nc[f[AN, j + 1], f[AN, j]]), {j, 2}] - mu Sum[number[f[j]], {j, 3}];
 bogoliubov[First[quadraticform[H, {f[1], f[2], f[3]}]], "Fermion"]
 ```
 ---
@@ -225,7 +225,7 @@ The numerical routine can report `bogoliubov::phs` for a valid BdG matrix with e
 snegspinlessfermionoperators[f];
 snegrealconstants[t, mu, Dl];
 L = 5;
-H = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, j, 0], f[CR, j + 1, 0]] + nc[f[AN, j + 1, 0], f[AN, j, 0]]), {j, L - 1}] - mu Sum[number[f[j]], {j, L}];
+H = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, j], f[CR, j + 1]] + nc[f[AN, j + 1], f[AN, j]]), {j, L - 1}] - mu Sum[number[f[j]], {j, L}];
 M = First[quadraticform[H, Table[f[j], {j, L}]]];
 bogoliubov[M /. {t -> 1, Dl -> 1, mu -> 0}, "Fermion"]
 ```

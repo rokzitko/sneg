@@ -12,7 +12,7 @@ see also: snegspinlessfermionoperators, snegbosonoperators, snegmajoranaoperator
 - An operator `c` is written as `c[t, i, j, ..., σ]`. The first index `t` is `CR` for the creation operator $c^\dagger_{ij\ldots\sigma}$ and `AN` for the annihilation operator $c_{ij\ldots\sigma}$. The last index is the spin projection σ, `UP` or `DO` for spin 1/2; the indexes in between label the orbitals, sites, or momenta and can be numbers or symbols.
 - The operators obey the canonical anticommutation relations $\{c_\alpha, c^\dagger_\beta\} = \delta_{\alpha\beta}$, $\{c_\alpha, c_\beta\} = 0$, where α and β stand for all indexes. Operators of different declared fermion families anticommute.
 - Functions that construct operators, such as `number`, `hop`, or `hubbard`, take the level without the first and last indexes: `c[i]` or `c[]`.
-- For spin *s*, the spin index takes the values $-s, -s+1, \ldots, s$. Fermions with spin 0 (spinless fermions) are declared with `snegspinlessfermionoperators`.
+- For spin *s*, the spin index takes the values $-s, -s+1, \ldots, s$. Spinless fermions, which carry no spin index, are declared with `snegspinlessfermionoperators`; `snegfermionoperators[{c, 0}]` declares fermions of spin 0 with the spin index 0.
 - In output, `c[CR, i, UP]` is shown as $c^\dagger_{i\uparrow}$.
 - The declaration sets `operatorQ[c]` and `fermionQ[c]` to `True`. All declared fermion operators are listed in `listfermionoperators`.
 - The products are normal ordered with respect to the vacuum. Set `ordering[c] = SEA` for the particle-hole ordering with respect to the Fermi sea.

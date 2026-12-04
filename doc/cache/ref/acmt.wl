@@ -1,4 +1,4 @@
-<|"Source" -> "acmt.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "acmt.md", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "snegfermionoperators[c];\n{acmt[c[AN, 1, UP], \
 c[CR, 1, UP]], acmt[c[AN, 1, UP], c[CR, 2, UP]], acmt[c[CR, 1, UP], c[CR, 1, \
 UP]]}", "Reset" -> True, "InLabel" -> "In[1]:=", 

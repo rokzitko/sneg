@@ -18,7 +18,7 @@ is written in the BdG (Nambu) form $H = \frac12 \Psi^\dagger M \Psi + E_0$. The 
 - The matrix elements are computed as $M_{pq} = \eta_p \eta_q [\Psi_p, [H, \Psi_q^\dagger]]_\mp$, with the anticommutator for fermions and the commutator for bosons; $\eta_p = 1$ for fermions, and $\eta = (1, \ldots, 1, -1, \ldots, -1)$ for bosons. $M$ is therefore always in the symmetrized form above, independently of how the terms of $H$ are ordered or split, e.g. $\Delta\, c_1^\dagger c_2^\dagger$ and $-\Delta\, c_2^\dagger c_1^\dagger$ give the same $M$.
 - The modes are specified in one of the following forms:
 
-| `c` or `c[j...]` | a fermion level or a boson; for fermions with spin, the spin index is added as the last index and varies fastest, e.g. `{c[1], c[2]}` gives $(c_{1\uparrow}, c_{1\downarrow}, c_{2\uparrow}, c_{2\downarrow})$; spinless fermions get the index `0` |
+| `c` or `c[j...]` | a fermion level or a boson; for fermions with spin, the spin index is added as the last index and varies fastest, e.g. `{c[1], c[2]}` gives $(c_{1\uparrow}, c_{1\downarrow}, c_{2\uparrow}, c_{2\downarrow})$; spinless fermions have no spin index |
 | `Function[t, expr]` | a mode given by its operator for `t = CR` and `t = AN`, e.g. a bonding orbital $(c_1 + c_2)/\sqrt2$ |
 
 - All modes must be of the same statistics (all fermions or all bosons).
@@ -45,7 +45,7 @@ The Kitaev chain with three sites, $H = \sum_{j=1}^{2} [-t(f_j^\dagger f_{j+1} +
 ```wl
 snegspinlessfermionoperators[f];
 snegrealconstants[t, mu, Dl];
-H = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, j, 0], f[CR, j + 1, 0]] + nc[f[AN, j + 1, 0], f[AN, j, 0]]), {j, 2}] - mu Sum[number[f[j]], {j, 3}];
+H = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, j], f[CR, j + 1]] + nc[f[AN, j + 1], f[AN, j]]), {j, 2}] - mu Sum[number[f[j]], {j, 3}];
 {M, E0} = quadraticform[H, {f[1], f[2], f[3]}];
 MatrixForm[M]
 ```
@@ -89,8 +89,8 @@ Bonding and antibonding orbitals $(f_1 \pm f_2)/\sqrt2$ diagonalize the hopping 
 ```wl
 snegspinlessfermionoperators[f];
 snegrealconstants[t];
-bond = Function[x, (f[x, 1, 0] + f[x, 2, 0])/Sqrt[2]];
-anti = Function[x, (f[x, 1, 0] - f[x, 2, 0])/Sqrt[2]];
+bond = Function[x, (f[x, 1] + f[x, 2])/Sqrt[2]];
+anti = Function[x, (f[x, 1] - f[x, 2])/Sqrt[2]];
 quadraticform[-t hop[f[1], f[2]], {bond, anti}, "BdG" -> False]
 ```
 #### Bosons
@@ -124,11 +124,11 @@ quadraticform[w number[b[]] + lam (b[CR] + b[AN]), {b}]
 A non-Hermitian operator gives a warning; the matrix is returned:
 ```wl
 snegspinlessfermionoperators[f];
-quadraticform[nc[f[CR, 1, 0], f[AN, 2, 0]], {f[1], f[2]}, "BdG" -> False]
+quadraticform[nc[f[CR, 1], f[AN, 2]], {f[1], f[2]}, "BdG" -> False]
 ```
 With `"Check" -> False`, no check is made:
 ```wl
-quadraticform[nc[f[CR, 1, 0], f[AN, 2, 0]], {f[1], f[2]}, "BdG" -> False, "Check" -> False]
+quadraticform[nc[f[CR, 1], f[AN, 2]], {f[1], f[2]}, "BdG" -> False, "Check" -> False]
 ```
 
 ### Applications
@@ -138,7 +138,7 @@ At $t = \Delta$, $\mu = 0$, the open Kitaev chain has an exact zero-energy mode 
 snegspinlessfermionoperators[f];
 snegrealconstants[t, mu, Dl];
 L = 4;
-H = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, j, 0], f[CR, j + 1, 0]] + nc[f[AN, j + 1, 0], f[AN, j, 0]]), {j, L - 1}] - mu Sum[number[f[j]], {j, L}];
+H = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, j], f[CR, j + 1]] + nc[f[AN, j + 1], f[AN, j]]), {j, L - 1}] - mu Sum[number[f[j]], {j, L}];
 {M, E0} = quadraticform[H, Table[f[j], {j, L}]];
 Chop[First[bogoliubov[M /. {t -> 1, Dl -> 1, mu -> 0}, "Fermion"]]]
 ```
@@ -169,7 +169,7 @@ The BdG matrix is Hermitian and has the particle-hole symmetry $\tau_x M^* \tau_
 ```wl
 snegspinlessfermionoperators[f];
 snegrealconstants[t, mu, Dl];
-H = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, j, 0], f[CR, j + 1, 0]] + nc[f[AN, j + 1, 0], f[AN, j, 0]]), {j, 2}] - mu Sum[number[f[j]], {j, 3}];
+H = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, j], f[CR, j + 1]] + nc[f[AN, j + 1], f[AN, j]]), {j, 2}] - mu Sum[number[f[j]], {j, 3}];
 M = First[quadraticform[H, {f[1], f[2], f[3]}]];
 taux = ArrayFlatten[{{0, IdentityMatrix[3]}, {IdentityMatrix[3], 0}}];
 {M === ConjugateTranspose[M], Expand[taux . Conjugate[M] . taux + M] === ConstantArray[0, {6, 6}]}
@@ -182,7 +182,7 @@ The result does not depend on how the operators are ordered in $H$. Here the pai
 ```wl
 snegspinlessfermionoperators[f];
 snegrealconstants[Dl];
-quadraticform[Dl (nc[f[CR, 1, 0], f[CR, 2, 0]] + nc[f[AN, 2, 0], f[AN, 1, 0]]), {f[1], f[2]}] === quadraticform[-Dl (nc[f[CR, 2, 0], f[CR, 1, 0]] + nc[f[AN, 1, 0], f[AN, 2, 0]]), {f[1], f[2]}]
+quadraticform[Dl (nc[f[CR, 1], f[CR, 2]] + nc[f[AN, 2], f[AN, 1]]), {f[1], f[2]}] === quadraticform[-Dl (nc[f[CR, 2], f[CR, 1]] + nc[f[AN, 1], f[AN, 2]]), {f[1], f[2]}]
 ```
 ---
 For a number-conserving fermion Hamiltonian the two forms are related by $E_0 = C + \frac12 \mathrm{Tr}\, h$:

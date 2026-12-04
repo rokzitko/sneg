@@ -14,7 +14,7 @@ related links: [P. Jordan and E. Wigner, Z. Phys. 47, 631 (1928)](https://doi.or
   with $n_l = f^\dagger_l f_l$, and $S^x = (S^+ + S^-)/2$, $S^y = (S^+ - S^-)/(2i)$. The string $\prod_{l<k}(1 - 2n_l) = \prod_{l<k} e^{i\pi n_l}$ makes spins on different sites commute.
 - The spin-up state $|{\uparrow}\rangle$ corresponds to an occupied fermion level, the spin-down state to an empty one.
 - `S` must be a spin declared with `snegspinoperators[{S, 1/2}]`, otherwise the message `jordanwigner::spin` is issued; `f` must be a spinless fermion operator (`snegspinlessfermionoperators`), otherwise `jordanwigner::op`. In both cases `$Failed` is returned.
-- The fermion of the site `S[j]` is `f[j]`, i.e. `f[CR, j]` and `f[AN, j]` (internally with the spin index 0). Sites with several indexes are given as lists, e.g. `{{1, "a"}, {1, "b"}}`.
+- The fermion of the site `S[j]` is `f[j]`, i.e. `f[CR, j]` and `f[AN, j]`. Sites with several indexes are given as lists, e.g. `{{1, "a"}, {1, "b"}}`.
 - Only the operators of the listed sites are transformed; the result is expanded.
 - Nearest-neighbor terms in the chosen ordering give local fermion terms: the XX chain maps to free fermions with the hopping $J/2$, and the $S^z S^z$ coupling to a density-density interaction. Terms between distant sites in the ordering contain the string operators.
 

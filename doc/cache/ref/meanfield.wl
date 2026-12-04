@@ -1,4 +1,4 @@
-<|"Source" -> "meanfield.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "meanfield.md", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "snegfermionoperators[c];\nsnegrealconstants[U];\n\
 meanfield[U hubbard[c[1]], \"Hartree\"]", "Reset" -> True, 
     "InLabel" -> "In[1]:=", "Cells" -> 
@@ -1302,119 +1302,119 @@ MatrixForm", "Reset" -> True, "InLabel" -> "In[1]:=",
     "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Output", RowBox[{RowBox[{RowBox[{"-", "2"}], " ", 
            TagBox[RowBox[{"\[LeftAngleBracket]", RowBox[{TagBox[StyleBox[
-                  TemplateBox[{"f", RowBox[{"1", ""}], "\"\[Dagger]\""}, 
+                  TemplateBox[{"f", RowBox[{"1"}], "\"\[Dagger]\""}, 
                    "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
                   ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> 
                    {1, 1}], DisplayForm], StyleBox["\[CenterDot]", 
                  FontColor -> RGBColor[0, 1, 0]], TagBox[StyleBox[TemplateBox[
-                   {"f", RowBox[{"1", ""}], "\"\""}, "Subsuperscript", 
+                   {"f", RowBox[{"1"}], "\"\""}, "Subsuperscript", 
                    SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 
                    1, ScriptBaselineShifts -> {1, 1}], DisplayForm]}], 
               "\[RightAngleBracket]"}], DisplayForm], " ", 
            TagBox[RowBox[{"\[LeftAngleBracket]", RowBox[{TagBox[StyleBox[
-                  TemplateBox[{"f", RowBox[{"2", ""}], "\"\[Dagger]\""}, 
+                  TemplateBox[{"f", RowBox[{"2"}], "\"\[Dagger]\""}, 
                    "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
                   ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> 
                    {1, 1}], DisplayForm], StyleBox["\[CenterDot]", 
                  FontColor -> RGBColor[0, 1, 0]], TagBox[StyleBox[TemplateBox[
-                   {"f", RowBox[{"2", ""}], "\"\""}, "Subsuperscript", 
+                   {"f", RowBox[{"2"}], "\"\""}, "Subsuperscript", 
                    SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 
                    1, ScriptBaselineShifts -> {1, 1}], DisplayForm]}], 
               "\[RightAngleBracket]"}], DisplayForm], " ", 
            TagBox[RowBox[{"\[LeftAngleBracket]", RowBox[{TagBox[StyleBox[
-                  TemplateBox[{"f", RowBox[{"3", ""}], "\"\[Dagger]\""}, 
+                  TemplateBox[{"f", RowBox[{"3"}], "\"\[Dagger]\""}, 
                    "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
                   ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> 
                    {1, 1}], DisplayForm], StyleBox["\[CenterDot]", 
                  FontColor -> RGBColor[0, 1, 0]], TagBox[StyleBox[TemplateBox[
-                   {"f", RowBox[{"3", ""}], "\"\""}, "Subsuperscript", 
+                   {"f", RowBox[{"3"}], "\"\""}, "Subsuperscript", 
                    SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 
                    1, ScriptBaselineShifts -> {1, 1}], DisplayForm]}], 
               "\[RightAngleBracket]"}], DisplayForm]}], "+", 
          RowBox[{TagBox[RowBox[{"\[LeftAngleBracket]", RowBox[{
-                TagBox[StyleBox[TemplateBox[{"f", RowBox[{"2", ""}], 
+                TagBox[StyleBox[TemplateBox[{"f", RowBox[{"2"}], 
                     "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
                     SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
                   ScriptBaselineShifts -> {1, 1}], DisplayForm], 
                 StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
-                TagBox[StyleBox[TemplateBox[{"f", RowBox[{"2", ""}], "\"\""}, 
+                TagBox[StyleBox[TemplateBox[{"f", RowBox[{"2"}], "\"\""}, 
                    "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
                   ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> 
                    {1, 1}], DisplayForm]}], "\[RightAngleBracket]"}], 
             DisplayForm], " ", TagBox[RowBox[{"\[LeftAngleBracket]", 
-              RowBox[{TagBox[StyleBox[TemplateBox[{"f", RowBox[{"3", ""}], 
+              RowBox[{TagBox[StyleBox[TemplateBox[{"f", RowBox[{"3"}], 
                     "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
                     SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
                   ScriptBaselineShifts -> {1, 1}], DisplayForm], 
                 StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
-                TagBox[StyleBox[TemplateBox[{"f", RowBox[{"3", ""}], "\"\""}, 
+                TagBox[StyleBox[TemplateBox[{"f", RowBox[{"3"}], "\"\""}, 
                    "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
                   ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> 
                    {1, 1}], DisplayForm]}], "\[RightAngleBracket]"}], 
             DisplayForm], " ", RowBox[{TagBox[StyleBox[TemplateBox[
-                {"f", RowBox[{"1", ""}], "\"\[Dagger]\""}, "Subsuperscript", 
+                {"f", RowBox[{"1"}], "\"\[Dagger]\""}, "Subsuperscript", 
                 SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 
                 1, ScriptBaselineShifts -> {1, 1}], DisplayForm], 
              StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
-             TagBox[StyleBox[TemplateBox[{"f", RowBox[{"1", ""}], "\"\""}, 
+             TagBox[StyleBox[TemplateBox[{"f", RowBox[{"1"}], "\"\""}, 
                 "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
                ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> {1, 1}], 
               DisplayForm]}]}], "+", RowBox[
           {TagBox[RowBox[{"\[LeftAngleBracket]", RowBox[{TagBox[StyleBox[
-                  TemplateBox[{"f", RowBox[{"1", ""}], "\"\[Dagger]\""}, 
+                  TemplateBox[{"f", RowBox[{"1"}], "\"\[Dagger]\""}, 
                    "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
                   ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> 
                    {1, 1}], DisplayForm], StyleBox["\[CenterDot]", 
                  FontColor -> RGBColor[0, 1, 0]], TagBox[StyleBox[TemplateBox[
-                   {"f", RowBox[{"1", ""}], "\"\""}, "Subsuperscript", 
+                   {"f", RowBox[{"1"}], "\"\""}, "Subsuperscript", 
                    SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 
                    1, ScriptBaselineShifts -> {1, 1}], DisplayForm]}], 
               "\[RightAngleBracket]"}], DisplayForm], " ", 
            TagBox[RowBox[{"\[LeftAngleBracket]", RowBox[{TagBox[StyleBox[
-                  TemplateBox[{"f", RowBox[{"3", ""}], "\"\[Dagger]\""}, 
+                  TemplateBox[{"f", RowBox[{"3"}], "\"\[Dagger]\""}, 
                    "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
                   ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> 
                    {1, 1}], DisplayForm], StyleBox["\[CenterDot]", 
                  FontColor -> RGBColor[0, 1, 0]], TagBox[StyleBox[TemplateBox[
-                   {"f", RowBox[{"3", ""}], "\"\""}, "Subsuperscript", 
+                   {"f", RowBox[{"3"}], "\"\""}, "Subsuperscript", 
                    SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 
                    1, ScriptBaselineShifts -> {1, 1}], DisplayForm]}], 
               "\[RightAngleBracket]"}], DisplayForm], " ", 
-           RowBox[{TagBox[StyleBox[TemplateBox[{"f", RowBox[{"2", ""}], 
+           RowBox[{TagBox[StyleBox[TemplateBox[{"f", RowBox[{"2"}], 
                  "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
                  SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
                ScriptBaselineShifts -> {1, 1}], DisplayForm], 
              StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
-             TagBox[StyleBox[TemplateBox[{"f", RowBox[{"2", ""}], "\"\""}, 
+             TagBox[StyleBox[TemplateBox[{"f", RowBox[{"2"}], "\"\""}, 
                 "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
                ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> {1, 1}], 
               DisplayForm]}]}], "+", RowBox[
           {TagBox[RowBox[{"\[LeftAngleBracket]", RowBox[{TagBox[StyleBox[
-                  TemplateBox[{"f", RowBox[{"1", ""}], "\"\[Dagger]\""}, 
+                  TemplateBox[{"f", RowBox[{"1"}], "\"\[Dagger]\""}, 
                    "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
                   ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> 
                    {1, 1}], DisplayForm], StyleBox["\[CenterDot]", 
                  FontColor -> RGBColor[0, 1, 0]], TagBox[StyleBox[TemplateBox[
-                   {"f", RowBox[{"1", ""}], "\"\""}, "Subsuperscript", 
+                   {"f", RowBox[{"1"}], "\"\""}, "Subsuperscript", 
                    SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 
                    1, ScriptBaselineShifts -> {1, 1}], DisplayForm]}], 
               "\[RightAngleBracket]"}], DisplayForm], " ", 
            TagBox[RowBox[{"\[LeftAngleBracket]", RowBox[{TagBox[StyleBox[
-                  TemplateBox[{"f", RowBox[{"2", ""}], "\"\[Dagger]\""}, 
+                  TemplateBox[{"f", RowBox[{"2"}], "\"\[Dagger]\""}, 
                    "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
                   ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> 
                    {1, 1}], DisplayForm], StyleBox["\[CenterDot]", 
                  FontColor -> RGBColor[0, 1, 0]], TagBox[StyleBox[TemplateBox[
-                   {"f", RowBox[{"2", ""}], "\"\""}, "Subsuperscript", 
+                   {"f", RowBox[{"2"}], "\"\""}, "Subsuperscript", 
                    SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 
                    1, ScriptBaselineShifts -> {1, 1}], DisplayForm]}], 
               "\[RightAngleBracket]"}], DisplayForm], " ", 
-           RowBox[{TagBox[StyleBox[TemplateBox[{"f", RowBox[{"3", ""}], 
+           RowBox[{TagBox[StyleBox[TemplateBox[{"f", RowBox[{"3"}], 
                  "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
                  SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
                ScriptBaselineShifts -> {1, 1}], DisplayForm], 
              StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
-             TagBox[StyleBox[TemplateBox[{"f", RowBox[{"3", ""}], "\"\""}, 
+             TagBox[StyleBox[TemplateBox[{"f", RowBox[{"3"}], "\"\""}, 
                 "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
                ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> {1, 1}], 
               DisplayForm]}]}]}], "Out[2]="}}|>, 

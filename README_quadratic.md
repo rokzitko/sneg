@@ -33,7 +33,7 @@ always in the symmetrized form above, independently of how $H$ is written.
 
 Modes are given as for `blochhamiltonian`: templates `c` or `c[j...]`, where
 fermions get the spin index as the last index, varying fastest ($\uparrow,
-\downarrow$ for spin 1/2, `0` for spinless fermions), or functions
+\downarrow$ for spin 1/2; spinless fermions have no spin index), or functions
 `Function[t, ...]` returning the operator for `t = CR, AN` (e.g. bonding
 orbitals).
 
@@ -59,8 +59,8 @@ f_{j+1}^\dagger + f_{j+1} f_j)] - \mu\sum_j n_j$:
 ```wl
 Needs["sneg`"]
 snegspinlessfermionoperators[f]; snegrealconstants[t, mu, Dl];
-H = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, j, 0], f[CR, j + 1, 0]] +
-      nc[f[AN, j + 1, 0], f[AN, j, 0]]), {j, 2}] - mu Sum[number[f[j]], {j, 3}];
+H = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, j], f[CR, j + 1]] +
+      nc[f[AN, j + 1], f[AN, j]]), {j, 2}] - mu Sum[number[f[j]], {j, 3}];
 {M, E0} = quadraticform[H, {f[1], f[2], f[3]}]   (* E0 = -3 mu/2 *)
 quadraticoperator[M, {f[1], f[2], f[3]}, E0] - H // Expand   (* 0 *)
 ```
@@ -136,7 +136,7 @@ or linear terms, which $h(k)$ does not describe.
 snegspinlessfermionoperators[fk];
 sneglatticeindexes[{R}, Ns]; snegmomentumindexes[{k}, Ns];
 Hk = fourier[sum[-t hop[f[R], f[R + 1]] - mu number[f[R]] +
-    Dl (nc[f[CR, R, 0], f[CR, R + 1, 0]] + nc[f[AN, R + 1, 0], f[AN, R, 0]]), {R}], f -> fk, R -> k];
+    Dl (nc[f[CR, R], f[CR, R + 1]] + nc[f[AN, R + 1], f[AN, R]]), {R}], f -> fk, R -> k];
 {Hkm, E0k} = bdghamiltonian[Hk, {fk}, k]
 (* H(k) = {{-mu - 2 t cos k, 2 i Dl sin k}, {-2 i Dl sin k, mu + 2 t cos k}}, E0 = -mu Ns/2 *)
 ```

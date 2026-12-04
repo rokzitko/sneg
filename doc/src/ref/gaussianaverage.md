@@ -63,9 +63,9 @@ gaussianaverage[{number[c[1], UP], nc[c[AN, 1, DO], c[AN, 1, UP]], hubbard[c[1]]
 The matrix from `quadraticform` can be given instead of the Hamiltonian, which avoids recomputing it:
 ```wl
 snegspinlessfermionoperators[f];
-H = Sum[-hop[f[j], f[j + 1]] + 1/2 (nc[f[CR, j, 0], f[CR, j + 1, 0]] + nc[f[AN, j + 1, 0], f[AN, j, 0]]), {j, 2}];
+H = Sum[-hop[f[j], f[j + 1]] + 1/2 (nc[f[CR, j], f[CR, j + 1]] + nc[f[AN, j + 1], f[AN, j]]), {j, 2}];
 M = First[quadraticform[H, {f[1], f[2], f[3]}]];
-gaussianaverage[{number[f[1]], nc[f[AN, 2, 0], f[AN, 1, 0]], nc[number[f[1]], number[f[3]]]}, M, {f[1], f[2], f[3]}, 1/2]
+gaussianaverage[{number[f[1]], nc[f[AN, 2], f[AN, 1]], nc[number[f[1]], number[f[3]]]}, M, {f[1], f[2], f[3]}, 1/2]
 ```
 #### Momentum space
 BCS averages from the Bloch BdG matrix at $\xi_k = 2/5$, $\Delta = 3/10$, $E_k = 1/2$: $\langle c_{-k\downarrow} c_{k\uparrow} \rangle = \Delta/(2E_k) = 3/10$ and $\langle n_{k\uparrow} \rangle = v_k^2 = 1/10$:

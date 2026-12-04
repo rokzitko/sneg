@@ -1,4 +1,4 @@
-<|"Source" -> "sneglatticevectors.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "sneglatticevectors.md", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "sneglatticevectors[a1, a2];\n{Conjugate[a1], \
 latticeindexQ[a1], listlatticevectors}", "Reset" -> True, 
     "InLabel" -> "In[1]:=", "Cells" -> 

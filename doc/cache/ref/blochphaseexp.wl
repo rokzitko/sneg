@@ -1,4 +1,4 @@
-<|"Source" -> "blochphaseexp.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "blochphaseexp.md", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "snegmomentumindexes[{k}, \
 Ns];\nExpToTrig[blochphaseexp[blochphase[k, 1] + blochphase[-k, 1]]]", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 

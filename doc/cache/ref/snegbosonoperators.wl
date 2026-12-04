@@ -1,4 +1,4 @@
-<|"Source" -> "snegbosonoperators.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "snegbosonoperators.md", "SnegVersion" -> "2.2.1", 
  "Results" -> 
   {<|"Code" -> "snegbosonoperators[a];\n{a[CR], a[AN], a[CR, 1]}", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 

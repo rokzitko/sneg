@@ -1,10 +1,10 @@
-<|"Source" -> "bdghamiltonian.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "bdghamiltonian.md", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "snegspinlessfermionoperators[f, \
 fk];\nsnegrealconstants[t, mu, Dl];\nsneglatticeindexes[{R}, \
 Ns];\nsnegmomentumindexes[{k}, Ns];\nH = sum[-t hop[f[R], f[R + 1]] - mu \
-number[f[R]] + Dl (nc[f[CR, R, 0], f[CR, R + 1, 0]] + nc[f[AN, R + 1, 0], \
-f[AN, R, 0]]), {R}];\nHk = fourier[H, f -> fk, R -> k];\n{hk, E0} = \
-bdghamiltonian[Hk, {fk}, k]", "Reset" -> True, "InLabel" -> "In[1]:=", 
+number[f[R]] + Dl (nc[f[CR, R], f[CR, R + 1]] + nc[f[AN, R + 1], f[AN, R]]), \
+{R}];\nHk = fourier[H, f -> fk, R -> k];\n{hk, E0} = bdghamiltonian[Hk, {fk}, \
+k]", "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Output", RowBox[
         {"{", RowBox[{RowBox[{"{", RowBox[{RowBox[{"{", RowBox[
                   {RowBox[{RowBox[{"-", "mu"}], "-", RowBox[{"t", " ", 
@@ -84,8 +84,8 @@ k];\n{MatrixForm[hk], E0}", "Reset" -> True, "InLabel" -> "In[1]:=",
 fk];\nsnegrealconstants[t, m, Dl];\nsneglatticeindexes[{R}, \
 Ns];\nsnegmomentumindexes[{k}, Ns];\nH = sum[-t (hop[f[R, \"A\"], f[R, \
 \"B\"]] + hop[f[R, \"B\"], f[R + 1, \"A\"]]) + m (number[f[R, \"A\"]] - \
-number[f[R, \"B\"]]) + Dl (nc[f[CR, R, \"A\", 0], f[CR, R + 1, \"A\", 0]] + \
-nc[f[AN, R + 1, \"A\", 0], f[AN, R, \"A\", 0]]), {R}];\n{hk, E0} = \
+number[f[R, \"B\"]]) + Dl (nc[f[CR, R, \"A\"], f[CR, R + 1, \"A\"]] + \
+nc[f[AN, R + 1, \"A\"], f[AN, R, \"A\"]]), {R}];\n{hk, E0} = \
 bdghamiltonian[fourier[H, f -> fk, R -> k], {fk[\"A\"], fk[\"B\"]}, \
 k];\nMatrixForm[hk]", "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Output", TagBox[RowBox[{"(", "\[NoBreak]", 
@@ -172,7 +172,7 @@ q}]]]", "Reset" -> False, "InLabel" -> "In[11]:=",
                ")"}]}]}], "}"}], "Out[12]="}}|>, 
    <|"Code" -> "snegspinlessfermionoperators[fk];\nsnegrealconstants[t];\nsne\
 gmomentumindexes[{k}, Ns];\nbdghamiltonian[sum[-2 t Cos[k] nc[fk[CR, \"x\", \
-k, 0], fk[AN, \"x\", k, 0]], {k}], {fk[\"x\"]}, k, \"IndexPosition\" -> 2]", 
+k], fk[AN, \"x\", k]], {k}], {fk[\"x\"]}, k, \"IndexPosition\" -> 2]", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Output", RowBox[
         {"{", RowBox[{RowBox[{"{", RowBox[{RowBox[{"{", RowBox[
@@ -184,14 +184,14 @@ k, 0], fk[AN, \"x\", k, 0]], {k}], {fk[\"x\"]}, k, \"IndexPosition\" -> 2]",
                 {RowBox[{"Cos", "[", "k", "]"}], ",", RowBox[{"{", "k", 
                    "}"}]}], "]"}]}]}], "}"}], "Out[4]="}}|>, 
    <|"Code" -> "snegspinlessfermionoperators[fk];\nsnegmomentumindexes[{k}, \
-Ns];\nbdghamiltonian[sum[nc[fk[CR, k, 0], fk[AN, -k, 0]], {k}], {fk}, k]", 
+Ns];\nbdghamiltonian[sum[nc[fk[CR, k], fk[AN, -k]], {k}], {fk}, k]", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Message", "bdghamiltonian::transl: The Hamiltonian is not \
 translation invariant for the given orbitals; the residual off-diagonal part \
 is {{KroneckerDelta[-k, k13], 0}, {0, -KroneckerDelta[-k, k13]}}."}, 
       {"Output", "$Failed", "Out[3]="}}|>, 
-   <|"Code" -> "bdghamiltonian[sum[nc[fk[CR, k, 0], fk[AN, -k, 0]], {k}], \
-{fk}, k, \"Check\" -> False]", "Reset" -> False, "InLabel" -> "In[4]:=", 
+   <|"Code" -> "bdghamiltonian[sum[nc[fk[CR, k], fk[AN, -k]], {k}], {fk}, k, \
+\"Check\" -> False]", "Reset" -> False, "InLabel" -> "In[4]:=", 
     "Cells" -> {{"Output", RowBox[
         {"{", RowBox[{RowBox[{"{", RowBox[{RowBox[{"{", RowBox[
                   {TemplateBox[{RowBox[{RowBox[{"-", "k"}], ",", "k"}]}, 
@@ -205,9 +205,9 @@ is {{KroneckerDelta[-k, k13], 0}, {0, -KroneckerDelta[-k, k13]}}."},
                "]"}]}]}], "}"}], "Out[4]="}}|>, 
    <|"Code" -> "snegspinlessfermionoperators[f, fk];\nsnegrealconstants[t, \
 mu, Dl];\nsneglatticeindexes[{R}, Ns];\nsnegmomentumindexes[{k}, Ns];\nH = \
-sum[-t hop[f[R], f[R + 1]] - mu number[f[R]] + Dl (nc[f[CR, R, 0], f[CR, R + \
-1, 0]] + nc[f[AN, R + 1, 0], f[AN, R, 0]]), {R}];\nhk = \
-First[bdghamiltonian[fourier[H, f -> fk, R -> k], {fk}, k]];\ne2 = \
+sum[-t hop[f[R], f[R + 1]] - mu number[f[R]] + Dl (nc[f[CR, R], f[CR, R + 1]] \
++ nc[f[AN, R + 1], f[AN, R]]), {R}];\nhk = First[bdghamiltonian[fourier[H, f \
+-> fk, R -> k], {fk}, k]];\ne2 = \
 Simplify[ExpToTrig[blochphaseexp[Max[Eigenvalues[hk]]^2, {k -> \
 q}]]];\nFactor[{e2 /. q -> 0, e2 /. q -> Pi}]", "Reset" -> True, 
     "InLabel" -> "In[1]:=", "Cells" -> 
@@ -230,8 +230,8 @@ xi[k];\nF = gaussianaverage[nc[ck[AN, -k, DO], ck[AN, k, UP]], hk, {ck}, T, \
              SuperscriptBox["x", "2"]}]]}]], "Out[7]="}}|>, 
    <|"Code" -> "snegspinlessfermionoperators[f, fk];\nsnegrealconstants[t, \
 t2];\nsneglatticeindexes[{R}, Ns];\nsnegmomentumindexes[{k}, Ns];\nHk = \
-fourier[sum[-t hop[f[R], f[R + 1]] + I t2 (nc[f[CR, R + 2, 0], f[AN, R, 0]] - \
-nc[f[CR, R, 0], f[AN, R + 2, 0]]), {R}], f -> fk, R -> \
+fourier[sum[-t hop[f[R], f[R + 1]] + I t2 (nc[f[CR, R + 2], f[AN, R]] - \
+nc[f[CR, R], f[AN, R + 2]]), {R}], f -> fk, R -> \
 k];\n{First[bdghamiltonian[Hk, {fk}, k]], blochhamiltonian[Hk, {fk}, k]}", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Output", RowBox[
@@ -278,11 +278,10 @@ k];\n{First[bdghamiltonian[Hk, {fk}, k]], blochhamiltonian[Hk, {fk}, k]}",
                     DisplayForm]}]}], "}"}], "}"}]}], "}"}], "Out[6]="}}|>, 
    <|"Code" -> "snegspinlessfermionoperators[f, fk];\nsnegrealconstants[t, \
 mu, Dl];\nsneglatticeindexes[{R}, Ns];\nsnegmomentumindexes[{k}, Ns];\nH = \
-sum[-t hop[f[R], f[R + 1]] - mu number[f[R]] + Dl (nc[f[CR, R, 0], f[CR, R + \
-1, 0]] + nc[f[AN, R + 1, 0], f[AN, R, 0]]), {R}];\nhk = \
-First[bdghamiltonian[fourier[H, f -> fk, R -> k], {fk}, k]];\nnum = \
-blochphaseexp[hk /. {t -> 1, Dl -> 3/5, mu -> 3/10}, {k -> \
-9/10}];\nbogoliubov[num, \"Fermion\"]", "Reset" -> True, 
+sum[-t hop[f[R], f[R + 1]] - mu number[f[R]] + Dl (nc[f[CR, R], f[CR, R + 1]] \
++ nc[f[AN, R + 1], f[AN, R]]), {R}];\nhk = First[bdghamiltonian[fourier[H, f \
+-> fk, R -> k], {fk}, k]];\nnum = blochphaseexp[hk /. {t -> 1, Dl -> 3/5, mu \
+-> 3/10}, {k -> 9/10}];\nbogoliubov[num, \"Fermion\"]", "Reset" -> True, 
     "InLabel" -> "In[1]:=", "Cells" -> {{"Message", "bogoliubov::phs: The \
 matrix does not have the particle-hole symmetry of the BdG matrix of the \
 modes (a, a^dagger); for Bloch BdG matrices H(k) use \"Momentum\" -> True."}, 

@@ -6,7 +6,7 @@ keywords: second quantization, many-body physics, fermions, bosons, spin operato
 
 SNEG performs symbolic calculations with operators of second quantization: fermions, bosons, Majorana fermions, spins, and Hubbard X-operators. Products of operators are brought to a canonical (normal-ordered) form automatically, so that commutators, Hamiltonians, and matrix elements can be computed without sign errors. Functions for symbolic sums and momentum space, symmetry-adapted bases and exact diagonalization, quadratic Hamiltonians and Bogoliubov transformations, effective Hamiltonians, and Green's functions cover the standard calculations of solid-state theory.
 
-SNEG is the symbolic engine of the numerical renormalization group code [NRG Ljubljana](https://github.com/rokzitko/nrgljubljana) for quantum impurity problems. When publishing work that uses SNEG, please cite [R. Žitko, Comput. Phys. Commun. 182, 2259 (2011)](https://doi.org/10.1016/j.cpc.2011.05.013).
+SNEG is the symbolic engine of the numerical renormalization group code [NRG Ljubljana](https://github.com/rokzitko/nrgljubljana) for quantum impurity problems. When publishing work that uses SNEG, please cite both R. Žitko, Comput. Phys. Commun. 182, 2259–2264 (2011), [doi:10.1016/j.cpc.2011.05.013](https://doi.org/10.1016/j.cpc.2011.05.013), and the Zenodo record of the SNEG release you used (all versions: [doi:10.5281/zenodo.6470647](https://doi.org/10.5281/zenodo.6470647)).
 
 ## Declaring Operators and Parameters
 - `snegfermionoperators` declare fermion operators $c_{i\sigma}$
@@ -77,6 +77,10 @@ SNEG is the symbolic engine of the numerical renormalization group code [NRG Lju
 - `greensfunction` Green's function from closed equations of motion
 - `liouvillian`, `spectralmoments`, `eomclosure`, `thermalaverage`, `lehmann`
 
+## Open Systems
+- `lindbladadjoint` Lindblad equation of motion of an operator
+- `lindbladclosure`, `lindbladmatrix`
+
 ## Output and Conversion
 - `snegtex` LaTeX form of operator expressions
 - `snegtoascii`, `asciitosneg`, `snegold2newrules`
@@ -93,3 +97,4 @@ SNEG is the symbolic engine of the numerical renormalization group code [NRG Lju
 - [SNEG on GitHub](https://github.com/rokzitko/sneg)
 - [NRG Ljubljana](https://github.com/rokzitko/nrgljubljana)
 - [SNEG paper: Comput. Phys. Commun. 182, 2259 (2011)](https://doi.org/10.1016/j.cpc.2011.05.013)
+- [Zenodo archive of SNEG releases](https://doi.org/10.5281/zenodo.6470647)

@@ -1,4 +1,4 @@
-<|"Source" -> "coh.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "coh.md", "SnegVersion" -> "2.2.1", 
  "Results" -> 
   {<|"Code" -> 
      "sneggrassmanconstants[z];\nsnegspinlessfermionoperators[g];\ncoh[z, \

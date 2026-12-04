@@ -1,4 +1,4 @@
-<|"Source" -> "gaussianaverage.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "gaussianaverage.md", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "snegfermionoperators[c];\nH = -hop[c[1], \
 c[2]];\ngaussianaverage[{number[c[1]], nc[c[CR, 1, UP], c[AN, 2, UP]]}, H, \
 {c[1], c[2]}, 0]", "Reset" -> True, "InLabel" -> "In[1]:=", 
@@ -29,9 +29,9 @@ hubbard[c[1]]}, H, {c[1]}, 0]", "Reset" -> True, "InLabel" -> "In[1]:=",
     "Cells" -> {{"Output", RowBox[{"{", RowBox[{"0.09999999999999994`", ",", 
            "0.29999999999999993`", ",", "0.09999999999999999`"}], "}"}], 
        "Out[3]="}}|>, <|"Code" -> "snegspinlessfermionoperators[f];\nH = \
-Sum[-hop[f[j], f[j + 1]] + 1/2 (nc[f[CR, j, 0], f[CR, j + 1, 0]] + nc[f[AN, j \
-+ 1, 0], f[AN, j, 0]]), {j, 2}];\nM = First[quadraticform[H, {f[1], f[2], \
-f[3]}]];\ngaussianaverage[{number[f[1]], nc[f[AN, 2, 0], f[AN, 1, 0]], \
+Sum[-hop[f[j], f[j + 1]] + 1/2 (nc[f[CR, j], f[CR, j + 1]] + nc[f[AN, j + 1], \
+f[AN, j]]), {j, 2}];\nM = First[quadraticform[H, {f[1], f[2], \
+f[3]}]];\ngaussianaverage[{number[f[1]], nc[f[AN, 2], f[AN, 1]], \
 nc[number[f[1]], number[f[3]]]}, M, {f[1], f[2], f[3]}, 1/2]", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Output", RowBox[{"{", RowBox[{"0.5000000000000001`", ",", 

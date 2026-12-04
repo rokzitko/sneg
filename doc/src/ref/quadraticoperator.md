@@ -12,7 +12,7 @@ see also: quadraticform, bogoliubov, bogoliubovrules, matrixhop, bdghamiltonian
 ## Details
 - `quadraticoperator` is the inverse of `quadraticform`: with `{M, E0} = quadraticform[H, modes]`, `quadraticoperator[M, modes, E0]` reconstructs $H$; the same holds for the hopping form returned with `"BdG" -> False`.
 - The form is chosen by the dimension of the matrix: $2n \times 2n$ gives the BdG form, $n \times n$ the hopping form. Other dimensions give the message `quadraticoperator::dim` and `$Failed`.
-- The modes are specified as in `quadraticform`: `c` or `c[j...]` (for fermions with spin, the spin index is added as the last index and varies fastest; spinless fermions get the index `0`), or `Function[t, expr]` giving the operator for `t = CR, AN`.
+- The modes are specified as in `quadraticform`: `c` or `c[j...]` (for fermions with spin, the spin index is added as the last index and varies fastest; spinless fermions have no spin index), or `Function[t, expr]` giving the operator for `t = CR, AN`.
 - In the BdG form, $\frac12 \Psi^\dagger M \Psi = \frac12 \sum_{pq} M_{pq} \Psi_p^\dagger \Psi_q$ is brought to normal order by `nc`. For a fermionic BdG matrix with the blocks $h$, $\Delta$, $\Delta^\dagger$, $-h^T$ this gives $\sum_{ij} h_{ij} a_i^\dagger a_j + \frac12 \sum_{ij} (\Delta_{ij} a_i^\dagger a_j^\dagger + \mathrm{h.c.}) - \frac12 \mathrm{Tr}\, h$; for a bosonic matrix with the blocks $A$, $B$, $B^*$, $A^*$, the constant is $+\frac12 \mathrm{Tr}\, A$.
 - The matrix is not checked for Hermiticity or for the BdG structure. A matrix without the BdG symmetry gives the operator $\frac12 \Psi^\dagger M \Psi$ as written; the symmetrized matrix is returned by `quadraticform`.
 - The result is expanded.
@@ -45,8 +45,8 @@ Modes given as functions; the hopping matrix in the basis of bonding and antibon
 ```wl
 snegspinlessfermionoperators[f];
 snegrealconstants[t];
-bond = Function[x, (f[x, 1, 0] + f[x, 2, 0])/Sqrt[2]];
-anti = Function[x, (f[x, 1, 0] - f[x, 2, 0])/Sqrt[2]];
+bond = Function[x, (f[x, 1] + f[x, 2])/Sqrt[2]];
+anti = Function[x, (f[x, 1] - f[x, 2])/Sqrt[2]];
 Expand[quadraticoperator[{{-t, 0}, {0, t}}, {bond, anti}] + t hop[f[1], f[2]]]
 ```
 
@@ -55,7 +55,7 @@ Round trip with `quadraticform` for a general BdG Hamiltonian of two spinless fe
 ```wl
 snegspinlessfermionoperators[f];
 snegrealconstants[e1, e2, t, Dl];
-H = e1 number[f[1]] + e2 number[f[2]] - t hop[f[1], f[2]] + Dl (nc[f[CR, 1, 0], f[CR, 2, 0]] + nc[f[AN, 2, 0], f[AN, 1, 0]]) + 1;
+H = e1 number[f[1]] + e2 number[f[2]] - t hop[f[1], f[2]] + Dl (nc[f[CR, 1], f[CR, 2]] + nc[f[AN, 2], f[AN, 1]]) + 1;
 {M, E0} = quadraticform[H, {f[1], f[2]}];
 Expand[quadraticoperator[M, {f[1], f[2]}, E0] - H]
 ```

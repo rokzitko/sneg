@@ -1,4 +1,4 @@
-<|"Source" -> "number.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "number.md", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "snegfermionoperators[c];\nnumber[c[]]", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Output", RowBox[
@@ -222,15 +222,14 @@ DO]}", "Reset" -> True, "InLabel" -> "In[1]:=",
    <|"Code" -> "snegspinlessfermionoperators[a];\nnumber[a[1]]", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Output", RowBox[
-        {TagBox[StyleBox[TemplateBox[{"a", RowBox[{"1", ""}], 
-             "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
-             SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
-           ScriptBaselineShifts -> {1, 1}], DisplayForm], 
-         StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
-         TagBox[StyleBox[TemplateBox[{"a", RowBox[{"1", ""}], "\"\""}, 
+        {TagBox[StyleBox[TemplateBox[{"a", RowBox[{"1"}], "\"\[Dagger]\""}, 
             "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
            ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> {1, 1}], 
-          DisplayForm]}], "Out[2]="}}|>, 
+          DisplayForm], StyleBox["\[CenterDot]", FontColor -> 
+           RGBColor[0, 1, 0]], TagBox[StyleBox[TemplateBox[
+            {"a", RowBox[{"1"}], "\"\""}, "Subsuperscript", 
+            SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+           ScriptBaselineShifts -> {1, 1}], DisplayForm]}], "Out[2]="}}|>, 
    <|"Code" -> "snegfermionoperators[c];\nbond = (c[#1, 1, #2] + c[#1, 2, \
 #2])/Sqrt[2] &;\nnumber[bond, UP]", "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Output", RowBox[{FractionBox["1", "2"], " ", 

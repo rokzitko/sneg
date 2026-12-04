@@ -31,7 +31,7 @@
 
 BeginPackage["Sneg`"];
 
-snegidstring = "sneg.m 2.2.1 Nov 2026";
+snegidstring = "sneg.m 2.2.2 Dec 2026";
 snegcopyright = "Copyright (C) 2002-2026 Rok Zitko";
 
 $SnegVersion = StringSplit[snegidstring][[2]];
@@ -921,6 +921,25 @@ lehmann::usage =
 <<A; B>>_z = Sum_j w_j/(z - omega_j), by exact diagonalization in the Fock
 space of the fermion modes.";
 
+(* Open systems: Lindblad master equation; see README_lindblad.md. *)
+lindbladadjoint::usage =
+"lindbladadjoint[A, H, {{g1, L1}, {g2, L2}, ...}] returns the time derivative
+of the operator A in the Heisenberg picture for the Lindblad master equation
+with Hamiltonian H, jump operators L_k and rates g_k:
+dA/dt = I [H, A] + Sum_k g_k (L_k^dag A L_k - 1/2 {L_k^dag L_k, A}).";
+lindbladclosure::usage =
+"lindbladclosure[A, H, {{g1, L1}, ...}] returns {{O_1, ...}, M, a}: the
+operator monomials generated from A = a . O by the Lindblad equation of
+motion, and the matrix M with dO_i/dt = Sum_j M_ij O_j, so that the
+expectation values obey d<O>/dt = M . <O>. The identity operator is the
+monomial 1. The option \"MaxOperators\" limits the number of operators.";
+lindbladmatrix::usage =
+"lindbladmatrix[H, {{g1, L1}, ...}, {c[1], ...}] returns the sparse matrix of
+the Lindblad superoperator in the Fock space of the fermion modes, acting on
+the density matrix flattened row by row: d Flatten[rho]/dt = Lv . Flatten[rho].
+lindbladmatrix[h, {{g1, l1}, ...}] takes the Hamiltonian and the jump
+operators as matrices.";
+
 (* Public symbols without usage messages: the developer interface, constants,
 and functions used in existing notebooks and in NRG Ljubljana. All other
 symbols defined below are in the private context Sneg`Private`. *)
@@ -941,10 +960,12 @@ symbols defined below are in the private context Sneg`Private`. *)
   orthogbasisvc, outofdiag02, outofdiag20, pairpattern, phononbasis,
   phononid, PrettyInput, PrettyOutput, Problem, PROJ0, PROJ02, PROJ1, PROJ2,
   PROJDO, projectorE, projectorEphi, projectorO, projectorOphi, PROJUP,
-  qbasis, qbasisvc, qscombinefnc, qsspincombinefnc, QSZaddspinket, quickDBL,
+  qbasis, qbasisvc, qsbasisBadOps, qscombinefnc, QSpseudospin,
+  qsspincombinefnc, QSZaddspinket, quickDBL,
   quickDBLSZ, quickISOSZbasis, quickSU2basis, remainder, remove1state,
   removestates, ruleAbs, ruleExpandUnderSum, ruleFullSimplifyUnderSum,
-  rulesimplifyscalar, rulestripscalar, rulesumDistribute, rulesumFactor,
+  rulesimplifyscalar, rulestripscalar, rulesumCollectKD, rulesumDistribute,
+  rulesumFactor,
   sbasis, sbasisvc, scalar, scalarproduct, SEA, showbzmat, snegaddop,
   snegcomplexfunctions, SnegFullSimplify, snegintegerconstants,
   sneglinearoperator, sneglinearoperatorFirst, snegnonopQ, snegorthog,
@@ -1074,8 +1095,6 @@ SnegPPoperator[x_, spin_:1/2] := Block[{},
               StyleForm["\[UpArrow]", FontColor -> Red],
            spin == 1/2 && sigma === DO,
               StyleForm["\[DownArrow]", FontColor -> Blue],
-           spin == 0 && sigma === 0,
-              "",
            True,
               sigma ];
 
@@ -1149,6 +1168,7 @@ snegaddop[{x_, spin_}] := Block[{},
   operatorQ[x] ^= True;
   fermionQ[x] ^= True;
   spinof[x] ^= spin;
+  snegspinlessQ[x] ^= False;
   SetAttributes[x, NHoldAll];
 
 (*  SnegTeXForm[x, spin]; *)
@@ -1164,9 +1184,12 @@ snegaddop[x_] := snegaddop[{x, 1/2}];
 (* Define which symbols denote fermionic operators *)
 snegfermionoperators[l__] := Scan[snegaddop, {l}];
 
-(* Spinless operators don't carry a spin index. This affects
-   their pretty printing. *)
-snegspinlessfermionoperators[l__] := Scan[snegaddop[{#, 0}]&, {l}];
+(* Spinless operators don't carry a spin index: f[CR, j] and f[AN, j].
+   Operators declared with spin 0, snegfermionoperators[{f, 0}], carry the
+   spin index 0 as the last index, f[CR, j, 0], as for any other spin. *)
+snegspinlessQ[_] := False;
+snegspinlessfermionoperators[l__] :=
+  Scan[(snegaddop[{#, 0}]; snegspinlessQ[#] ^= True)&, {l}];
 
 (* Define formatting rules for a bosonic operator. *)
 SnegPPbosonoperator[x_] := Block[{},
@@ -2180,8 +2203,11 @@ isnumericQ[sum[z_?isnumericQ, {__}]] := True;
 (* A scalar is a scalar... *)
 scalar[a_. scalar[b_]] := scalar[a b];
 
-(* scalar is greedy: it absorbs all non-operator quantities *)
-scalar /: a_ scalar[b_] /; isnumericQ[a] := scalar[a b];
+(* scalar is greedy: it absorbs all non-operator quantities. Symbolic sums
+   are not absorbed: they would be pulled out of scalar[] again by the rule
+   below, and for a summand that does not depend on the summation index,
+   sum[scalar[x], {q}] -> scalar[x] sum[1, {q}], this would never end. *)
+scalar /: a_ scalar[b_] /; isnumericQ[a] && FreeQ[a, sum] := scalar[a b];
 scalar /: scalar[a_] + scalar[b_] := scalar[a + b];
 scalar /: scalar[a_] scalar[b_] := scalar[a b];
 
@@ -2547,9 +2573,10 @@ direct[l1_List, l2_List] := Flatten @ outer[l1, l2];
 SetAttributes[number, Listable];
 
 number[op_?fermionQ[j___], sigma_] := op[CR, j, sigma] ~ nc ~ op[AN, j, sigma];
+number[op_?fermionQ[j___]] /; snegspinlessQ[op] := op[CR, j] ~ nc ~ op[AN, j];
 number[op_?fermionQ[j___]] /; spinof[op] == 1/2 :=
   number[op[j], UP] + number[op[j], DO];
-number[op_?fermionQ[j___]] /; spinof[op] != 1/2 := Module[{s},
+number[op_?fermionQ[j___]] /; spinof[op] != 1/2 && !snegspinlessQ[op] := Module[{s},
   Sum[number[op[j], s], {s, -spinof[op], +spinof[op]}]
 ];
 
@@ -2837,7 +2864,12 @@ hop[op1_?fermionQ[j1___], op2_?fermionQ[j2___]] /;
   hop[op1[j1], op2[j2], UP] + hop[op1[j1], op2[j2], DO];
 
 hop[op1_?fermionQ[j1___], op2_?fermionQ[j2___]] /;
-  (spinof[op1] == spinof[op2] != 1/2) := Module[{s},
+  (snegspinlessQ[op1] && snegspinlessQ[op2]) :=
+  op1[CR, j1] ~ nc ~ op2[AN, j2] + op2[CR, j2] ~ nc ~ op1[AN, j1];
+
+hop[op1_?fermionQ[j1___], op2_?fermionQ[j2___]] /;
+  (spinof[op1] == spinof[op2] != 1/2 &&
+    !snegspinlessQ[op1] && !snegspinlessQ[op2]) := Module[{s},
   Sum[ hop[op1[j1], op2[j2], s], {s, -spinof[op1], spinof[op1]} ]
 ];
 
@@ -3072,7 +3104,8 @@ S=1/2). *)
 SetAttributes[mbfunc, Listable];
 mbfunc[op_[j___]] /; spinof[op] == 1/2 :=
   { op[CR, j, UP], op[CR, j, DO] };
-mbfunc[op_[j___]] /; spinof[op] != 1/2 := Module[{s},
+mbfunc[op_[j___]] /; snegspinlessQ[op] := { op[CR, j] };
+mbfunc[op_[j___]] /; spinof[op] != 1/2 && !snegspinlessQ[op] := Module[{s},
   Table[ op[CR, j, s], {s, +spinof[op], -spinof[op], -1} ]
 ];
 
@@ -3412,6 +3445,7 @@ qszbasisvc[l_List] := Module[{b, n, a, qmask, szmask},
   a = Table[ IntegerDigits[i, 2, n], {i, 0, 2^n-1}];
   qmask = Table[1, {n}];
   szmask = b /. {
+    op_?fermionQ[CR, i___] /; snegspinlessQ[op] :> 0,
     op_?fermionQ[CR, i___, SP_] /; spinof[op] == 1/2 :>
       If[SP == UP, 1/2, -1/2],
     op_?fermionQ[CR, i___, SP_] /; spinof[op] != 1/2 :> SP
@@ -4724,6 +4758,8 @@ allsnegsimplifyrules = {Automatic, SnegSimplifyNumber, SnegSimplifySpin,
 SnegSimplifyNumber[expr_] :=
   expr //. {nc[op_[CR, j___], op_[AN, j___]] :>
               HoldForm[number[op[j]]] /; bosonQ[op],
+            nc[op_[CR, j___], op_[AN, j___]] :>
+              HoldForm[number[op[j]]] /; fermionQ[op] && snegspinlessQ[op],
             nc[op_[CR, j___, sigma_], op_[AN, j___, sigma_]] :>
               HoldForm[number[op[j], sigma]] /; fermionQ[op],
             Expand[z_. (HoldForm[number[i_, 1]] + HoldForm[number[i_, 0]]) ] :>
@@ -5538,7 +5574,7 @@ snegblochmodes[op_Symbol, q_, p_] := snegblochmodes[op[], q, p];
 snegblochmodes[op_Symbol[e___], q_, p_] /; TrueQ[fermionQ[op]] || TrueQ[bosonQ[op]] :=
   With[{pre = Take[{e}, Min[p - 1, Length[{e}]]],
         post = Drop[{e}, Min[p - 1, Length[{e}]]]},
-    If[TrueQ[fermionQ[op]],
+    If[TrueQ[fermionQ[op]] && !snegspinlessQ[op],
       Map[With[{sg = #}, Function[t, op[t, Sequence @@ pre, q, Sequence @@ post, sg]]] &,
         snegspinlabels[op]],
       {Function[t, op[t, Sequence @@ pre, q, Sequence @@ post]]}]];
@@ -5635,7 +5671,7 @@ Module[{p = OptionValue["IndexPosition"], d = Length[dims], twist, sites,
 clusterhop::dims = "The displacement `1` does not match the cluster dimensions `2`.";
 Options[clusterhop] = {"Twist" -> Automatic};
 snegclustermodes[op_Symbol[e___], n_] :=
-  If[TrueQ[fermionQ[op]],
+  If[TrueQ[fermionQ[op]] && !snegspinlessQ[op],
     Map[op[CR, n, e, #] &, snegspinlabels[op]],
     {op[CR, n, e]}];
 
@@ -5981,14 +6017,15 @@ for the sites in the given order; f is a spinless fermion. *)
 jordanwigner::spin = "The Jordan-Wigner transformation requires spin-1/2 operators.";
 jordanwigner::op = "`1` must be a spinless fermion operator.";
 jordanwigner[expr_, op_Symbol?spinQ -> f_Symbol, labels_List] := Module[
-  {sites, string, rules},
+  {sites, string, rules, s0},
   If[spinof[op] =!= 1/2, Message[jordanwigner::spin]; Return[$Failed]];
   If[!TrueQ[fermionQ[f]] || spinof[f] =!= 0, Message[jordanwigner::op, f]; Return[$Failed]];
+  s0 = If[snegspinlessQ[f], {}, {0}];
   sites = Map[Flatten[{#}] &, labels];
   string[k_] := nc @@ Table[1 - 2 number[f @@ sites[[l]]], {l, k - 1}];
   rules = Flatten[Table[
-    With[{j = sites[[k]], sp = Expand[nc[f[CR, Sequence @@ sites[[k]], 0], string[k]]],
-          sm = Expand[nc[string[k], f[AN, Sequence @@ sites[[k]], 0]]]},
+    With[{j = sites[[k]], sp = Expand[nc[f[CR, Sequence @@ sites[[k]], Sequence @@ s0], string[k]]],
+          sm = Expand[nc[string[k], f[AN, Sequence @@ sites[[k]], Sequence @@ s0]]]},
       {op[Sequence @@ j, 1] -> Expand[(sp + sm)/2],
        op[Sequence @@ j, 2] -> Expand[(sp - sm)/(2 I)],
        op[Sequence @@ j, 3] -> number[f @@ j] - 1/2,
@@ -6242,6 +6279,8 @@ snegquadmodes[specs_List] := Module[{m},
   m = Flatten[Map[snegquadmode, specs]];
   If[MemberQ[m, $Failed] || m === {}, $Failed, m]];
 snegquadmode[op_Symbol] := snegquadmode[op[]];
+snegquadmode[op_Symbol[e___]] /; TrueQ[fermionQ[op]] && snegspinlessQ[op] :=
+  {Function[t, op[t, e]]};
 snegquadmode[op_Symbol[e___]] /; TrueQ[fermionQ[op]] :=
   Map[With[{s = #}, Function[t, op[t, e, s]]] &, snegspinlabels[op]];
 snegquadmode[op_Symbol[e___]] /; TrueQ[bosonQ[op]] := {Function[t, op[t, e]]};
@@ -6591,6 +6630,7 @@ bogoliubovrules[T_?MatrixQ, specs_List, qp_] := Module[{s, modes, stat, n, gm},
   gm = Which[
     ListQ[qp], snegquadmodes[qp],
     TrueQ[bosonQ[qp]], Table[With[{m = m}, Function[t, qp[t, m]]], {m, n}],
+    TrueQ[fermionQ[qp]] && snegspinlessQ[qp], Table[With[{m = m}, Function[t, qp[t, m]]], {m, n}],
     TrueQ[fermionQ[qp]] && spinof[qp] == 0, Table[With[{m = m}, Function[t, qp[t, m, 0]]], {m, n}],
     True, $Failed];
   If[gm === $Failed || Length[gm] != n, Message[bogoliubovrules::qp, qp, n]; Return[$Failed]];
@@ -7457,24 +7497,31 @@ snegeommonomials[e_] := Map[Function[t, With[{l = snegtermops[t]},
 from A by repeated commutation with H and the matrix M with
 [O_i, H] = Sum_j M_ij O_j. Returns {{O_1, ...}, M, a} with A = a . O. *)
 Options[eomclosure] = {"MaxOperators" -> 100};
-eomclosure[a_, h_, opts:OptionsPattern[]] := Catch[Module[
-  {max = OptionValue["MaxOperators"], basis = {}, index = <||>, rows = <||>, queue, m, add, coef, i},
+eomclosure[a_, h_, opts:OptionsPattern[]] := Catch[Module[{},
   If[!FreeQ[{a, h}, sum], Message[eomclosure::sum]; Throw[$Failed, snegeom]];
   If[snegeomparity[a] === $Failed, Message[eomclosure::parity, a]; Throw[$Failed, snegeom]];
+  snegeomclose[a, komutator[#, h] &, OptionValue["MaxOperators"], eomclosure]
+], snegeom];
+
+(* Closure under the linear map rhs: the monomials O_i generated from A and
+the matrix M with rhs[O_i] = Sum_j M_ij O_j. Returns {{O_1, ...}, M, a} with
+A = a . O. Messages are issued for the symbol tag. *)
+snegeomclose[a_, rhs_, max_, tag_] := Module[
+  {basis = {}, index = <||>, rows = <||>, queue, m, add, coef},
   add[o_] := If[!KeyExistsQ[index, o],
-    If[Length[basis] >= max, Message[eomclosure::open, max]; Throw[$Failed, snegeom]];
+    If[Length[basis] >= max, Message[MessageName[tag, "open"], max]; Throw[$Failed, snegeom]];
     AppendTo[basis, o]; index[o] = Length[basis]; AppendTo[queue, o]];
   queue = {};
   coef = snegeommonomials[a];
   Scan[add[#[[2]]] &, coef];
   While[queue =!= {},
     m = First[queue]; queue = Rest[queue];
-    rows[m] = snegeommonomials[komutator[m, h]];
+    rows[m] = snegeommonomials[rhs[m]];
     Scan[add[#[[2]]] &, rows[m]]];
   {basis,
    Table[Total[Map[If[#[[2]] === basis[[j]], #[[1]], 0] &, rows[basis[[i]]]]], {i, Length[basis]}, {j, Length[basis]}],
    Table[Total[Map[If[#[[2]] === basis[[j]], #[[1]], 0] &, coef]], {j, Length[basis]}]}
-], snegeom];
+];
 
 (* G_AB(z) = a . (z - M)^-1 . N with N_i = <[O_i, B]_eta>. *)
 Options[greensfunction] = {"Average" -> avg, "MaxOperators" -> 100};
@@ -7497,8 +7544,8 @@ greensfunction[a_, b_, h_, z_, opts:OptionsPattern[]] := Module[
 
 (* Exact results for finite fermion systems: matrices in the Fock space of
 the modes (Jordan-Wigner order of the modes). *)
-snegeomfock[n_, k_] := snegeomfock[n, k] = SparseArray[KroneckerProduct @@ Table[
-  Which[j < k, {{1, 0}, {0, -1}}, j == k, {{0, 0}, {1, 0}}, True, IdentityMatrix[2]], {j, n}]];
+snegeomfock[n_, k_] := snegeomfock[n, k] = SparseArray[Fold[KroneckerProduct, Table[
+  Which[j < k, {{1, 0}, {0, -1}}, j == k, {{0, 0}, {1, 0}}, True, IdentityMatrix[2]], {j, n}]]];
 snegeommatrix[e_, modes_List] := Module[{n = Length[modes], idx},
   idx = Association[Flatten[Table[{modes[[i]][CR] -> {i, CR}, modes[[i]][AN] -> {i, AN}}, {i, n}]]];
   Total[Map[Function[t, With[{l = snegtermops[t]},
@@ -7551,6 +7598,57 @@ lehmann[a_, b_, h_, specs_List, temp_, opts:OptionsPattern[]] := Catch[Module[
   l = Select[Transpose[{Flatten[om], Flatten[w]}], Abs[#[[2]]] > tol &];
   l = Map[{Mean[#[[All, 1]]], Total[#[[All, 2]]]} &, Gather[SortBy[l, First], Abs[#1[[1]] - #2[[1]]] < tol &]];
   Chop[Select[l, Abs[#[[2]]] > tol &]]
+], snegeom];
+
+(**** Open systems: Lindblad master equation ****)
+
+(* d rho/dt = -I [H, rho] + Sum_k g_k (L_k rho L_k^dag - 1/2 {L_k^dag L_k, rho}).
+The jump operators are given as {{g1, L1}, {g2, L2}, ...}. *)
+lindbladadjoint::jump = "The jump operators must be given as a list {{g1, L1}, {g2, L2}, ...}.";
+lindbladclosure::jump = lindbladadjoint::jump;
+lindbladmatrix::jump = lindbladadjoint::jump;
+lindbladclosure::open = eomclosure::open;
+lindbladclosure::sum = eomclosure::sum;
+lindbladmatrix::mode = "Only fermion modes are supported in the operator form; `1` is not a fermion mode. Use lindbladmatrix[h, jumps] with matrices.";
+lindbladmatrix::dim = "The Hamiltonian and the jump operators must be square matrices of equal dimensions.";
+snegjumpsQ[j_] := MatchQ[j, {{_, _} ...}];
+
+(* Adjoint (Heisenberg-picture) generator. The expression holds for jump
+operators and observables of either fermion parity, since it follows from
+Tr[A L rho L^dag] = Tr[L^dag A L rho]. *)
+sneglindbladadjoint[a_, h_, jumps_] := snegeomsimp[I komutator[h, a] +
+  Total[Map[Function[j, With[{g = j[[1]], l = j[[2]], ld = conj[j[[2]]]},
+    g (nc[ld, a, l] - (nc[ld, l, a] + nc[a, ld, l])/2)]], jumps]]];
+lindbladadjoint[a_, h_, jumps_] := If[!snegjumpsQ[jumps],
+  Message[lindbladadjoint::jump]; $Failed,
+  sneglindbladadjoint[a, h, jumps]];
+
+(* Closed equations for expectation values, d<O_i>/dt = Sum_j M_ij <O_j>. *)
+Options[lindbladclosure] = {"MaxOperators" -> 100};
+lindbladclosure[a_, h_, jumps_, opts:OptionsPattern[]] := Catch[Module[{},
+  If[!snegjumpsQ[jumps], Message[lindbladclosure::jump]; Throw[$Failed, snegeom]];
+  If[!FreeQ[{a, h, jumps}, sum], Message[lindbladclosure::sum]; Throw[$Failed, snegeom]];
+  snegeomclose[a, sneglindbladadjoint[#, h, jumps] &, OptionValue["MaxOperators"], lindbladclosure]
+], snegeom];
+
+(* Superoperator matrix for the density matrix flattened row by row:
+Flatten[A . rho . B] = KroneckerProduct[A, Transpose[B]] . Flatten[rho]. *)
+lindbladmatrix[h_?MatrixQ, jumps_] := Module[{d = Length[h], id},
+  If[!snegjumpsQ[jumps], Message[lindbladmatrix::jump]; Return[$Failed]];
+  If[!AllTrue[Prepend[jumps[[All, 2]], h], MatrixQ[#] && Dimensions[#] === {d, d} &],
+    Message[lindbladmatrix::dim]; Return[$Failed]];
+  id = IdentityMatrix[d, SparseArray];
+  SparseArray[-I (KroneckerProduct[h, id] - KroneckerProduct[id, Transpose[h]]) +
+    Total[Map[Function[j, With[{g = j[[1]], l = SparseArray[j[[2]]]},
+      With[{n = ConjugateTranspose[l] . l},
+        g (KroneckerProduct[l, Conjugate[l]] -
+          (KroneckerProduct[n, id] + KroneckerProduct[id, Transpose[n]])/2)]]], jumps]]]];
+lindbladmatrix[h_, jumps_, specs_List] := Catch[Module[{s, modes},
+  If[!snegjumpsQ[jumps], Message[lindbladmatrix::jump]; Throw[$Failed, snegeom]];
+  s = snegquadsetup[specs];
+  If[s === $Failed || s[[2]] =!= "Fermion", Message[lindbladmatrix::mode, ToString[First[specs], InputForm]]; Throw[$Failed, snegeom]];
+  modes = First[s];
+  lindbladmatrix[snegeommatrix[h, modes], Map[{#[[1]], snegeommatrix[#[[2]], modes]} &, jumps]]
 ], snegeom];
 
 (**** LaTeX output ****)

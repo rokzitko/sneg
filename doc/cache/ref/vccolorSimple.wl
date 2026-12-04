@@ -1,4 +1,4 @@
-<|"Source" -> "vccolorSimple.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "vccolorSimple.md", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "vccolorSimple[{1, 0, 0, 1}]", "Reset" -> True, 
     "InLabel" -> "In[1]:=", "Cells" -> 
      {{"Output", RowBox[{"{", RowBox[{"\"\[FilledRectangle]\"", ",", 

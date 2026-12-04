@@ -9,7 +9,7 @@ see also: fourier, blochphase, blochphaseexp, bdghamiltonian, quadraticform, mat
 
 ## Details
 - *H* is a Hamiltonian written with momentum operators, typically the result of `fourier`, and *k* is a momentum index (`snegmomentumindexes`). The name of the summation index in *H* does not matter.
-- The orbitals are given as templates: `ck` or `ck[a, ...]`, where `a, ...` are orbital indexes. The momentum is inserted as the first index after `CR`/`AN` (option `"IndexPosition"`). For fermions, the spin index is appended as the last index and varies fastest: $\{\uparrow, \downarrow\}$ (`UP`, `DO`) for spin-1/2 operators, $S, S-1, \ldots, -S$ for operators of spin $S$ (0 for spinless fermions). Boson orbitals have no spin index. The rows and columns of $h$ are ordered accordingly, e.g. $(A\uparrow, A\downarrow, B\uparrow, B\downarrow)$.
+- The orbitals are given as templates: `ck` or `ck[a, ...]`, where `a, ...` are orbital indexes. The momentum is inserted as the first index after `CR`/`AN` (option `"IndexPosition"`). For fermions, the spin index is appended as the last index and varies fastest: $\{\uparrow, \downarrow\}$ (`UP`, `DO`) for spin-1/2 operators, $S, S-1, \ldots, -S$ for operators of spin $S$. Spinless fermion and boson orbitals have no spin index. The rows and columns of $h$ are ordered accordingly, e.g. $(A\uparrow, A\downarrow, B\uparrow, B\downarrow)$.
 - The matrix elements are computed as $h_{\alpha\beta}(k) = \{c_{k\alpha}, [H, c^\dagger_{k\beta}]\}$ for fermions and $[b_{k\alpha}, [H, b^\dagger_{k\beta}]]$ for bosons, and simplified with `sumExpand`, `sumCollect`, and `sumSimplifyKD`. Constant terms of *H* do not contribute.
 - With `"Check" -> True` (default), the matrix elements between different momenta $k \ne p$ are computed; if they do not vanish, *H* is not translation invariant for the chosen unit cell (for example a staggered potential without a doubled cell), the message `blochhamiltonian::transl` is issued, and `$Failed` is returned. A non-Hermitian $h(k)$ gives the message `blochhamiltonian::herm`, and the matrix is returned.
 - Terms that do not conserve the particle number (pairing or linear terms) are not described by $h(k)$; they give the message `blochhamiltonian::anom` and `$Failed`. Use `bdghamiltonian` for the Bogoliubov-de Gennes form. Interaction terms leave operators in the matrix elements and give `blochhamiltonian::rest`.
@@ -193,7 +193,7 @@ Non-Hermitian matrices are reported:
 ```wl
 snegspinlessfermionoperators[fk];
 snegmomentumindexes[{k}, Ns];
-blochhamiltonian[sum[I nc[fk[CR, k, "A", 0], fk[AN, k, "B", 0]], {k}], {fk["A"], fk["B"]}, k]
+blochhamiltonian[sum[I nc[fk[CR, k, "A"], fk[AN, k, "B"]], {k}], {fk["A"], fk["B"]}, k]
 ```
 ---
 *H* must be written with the momentum operators. A real-space Hamiltonian gives a zero matrix without a message:

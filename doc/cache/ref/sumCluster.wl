@@ -1,4 +1,4 @@
-<|"Source" -> "sumCluster.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "sumCluster.md", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "snegspinlessfermionoperators[f]; \
 sneglatticeindexes[{R}, Ns];\nring = sumCluster[sum[hop[f[R], f[R+1]], {R}], \
 {3}];\nExpand[ring - clusterhop[1, f, f, 1, {3}]]", "Reset" -> True, 

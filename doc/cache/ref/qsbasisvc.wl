@@ -1,4 +1,4 @@
-<|"Source" -> "qsbasisvc.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "qsbasisvc.md", "SnegVersion" -> "2.2.1", 
  "Results" -> 
   {<|"Code" -> "snegfermionoperators[d];\nqsbasisvc[{d[]}] // InputForm", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 

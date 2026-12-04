@@ -1,4 +1,4 @@
-<|"Source" -> "listfermionoperators.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "listfermionoperators.md", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "snegfermionoperators[c, \
 d];\nsnegspinlessfermionoperators[f];\nlistfermionoperators", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 

@@ -1,4 +1,4 @@
-<|"Source" -> "spinclustermatrices.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "spinclustermatrices.md", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "snegspinoperators[{S, \
 1/2}];\nsnegrealconstants[J];\nspinclustermatrices[J spinspin[S[1], S[2]], \
 {S[1], S[2]}]", "Reset" -> True, "InLabel" -> "In[1]:=", 

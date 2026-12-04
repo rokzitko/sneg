@@ -15,19 +15,19 @@ xi/E1)/2, T[[4, 1]]^2 - (1 - xi/E1)/2}]", "Reset" -> False,
     "InLabel" -> "In[6]:=", "Cells" -> 
      {{"Output", RowBox[{"{", RowBox[{"0", ",", "0"}], "}"}], "Out[7]="}}|>, 
    <|"Code" -> "snegspinlessfermionoperators[f];\nsnegrealconstants[t, mu, \
-Dl];\nH = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, j, 0], f[CR, j + 1, 0]] + \
-nc[f[AN, j + 1, 0], f[AN, j, 0]]), {j, 2}] - mu Sum[number[f[j]], {j, 3}];\nM \
-= First[quadraticform[H, {f[1], f[2], f[3]}]];\nFirst[bogoliubov[M /. {t -> \
-1, Dl -> 1, mu -> 0}, \"Fermion\"]]", "Reset" -> True, 
+Dl];\nH = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, j], f[CR, j + 1]] + \
+nc[f[AN, j + 1], f[AN, j]]), {j, 2}] - mu Sum[number[f[j]], {j, 3}];\nM = \
+First[quadraticform[H, {f[1], f[2], f[3]}]];\nFirst[bogoliubov[M /. {t -> 1, \
+Dl -> 1, mu -> 0}, \"Fermion\"]]", "Reset" -> True, "InLabel" -> "In[1]:=", 
+    "Cells" -> {{"Output", RowBox[{"{", RowBox[{"0.`", ",", "2.`", ",", 
+           "2.`"}], "}"}], "Out[5]="}}|>, 
+   <|"Code" -> "snegspinlessfermionoperators[f];\nsnegrealconstants[t, mu, \
+Dl];\nH = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, j], f[CR, j + 1]] + \
+nc[f[AN, j + 1], f[AN, j]]), {j, 2}] - mu Sum[number[f[j]], {j, 3}];\nM = \
+First[quadraticform[H, {f[1], f[2], f[3]}]] /. {t -> 1, Dl -> 1/2, mu -> \
+1/3};\n{eps, T} = bogoliubov[M, \"Fermion\"];\neps", "Reset" -> True, 
     "InLabel" -> "In[1]:=", "Cells" -> 
-     {{"Output", RowBox[{"{", RowBox[{"0.`", ",", "2.`", ",", "2.`"}], "}"}], 
-       "Out[5]="}}|>, <|"Code" -> "snegspinlessfermionoperators[f];\nsnegreal\
-constants[t, mu, Dl];\nH = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, j, 0], \
-f[CR, j + 1, 0]] + nc[f[AN, j + 1, 0], f[AN, j, 0]]), {j, 2}] - mu \
-Sum[number[f[j]], {j, 3}];\nM = First[quadraticform[H, {f[1], f[2], f[3]}]] \
-/. {t -> 1, Dl -> 1/2, mu -> 1/3};\n{eps, T} = bogoliubov[M, \
-\"Fermion\"];\neps", "Reset" -> True, "InLabel" -> "In[1]:=", 
-    "Cells" -> {{"Output", RowBox[{"{", RowBox[{"0.18401397475970294`", ",", 
+     {{"Output", RowBox[{"{", RowBox[{"0.18401397475970294`", ",", 
            "1.3484430299299297`", ",", "1.8657903380229675`"}], "}"}], 
        "Out[6]="}}|>, <|"Code" -> "Chop[{ConjugateTranspose[T] . T - \
 IdentityMatrix[6], ConjugateTranspose[T] . M . T - DiagonalMatrix[Join[eps, \
@@ -107,13 +107,13 @@ First[bogoliubov[{{10^-6, 0}, {0, -10^-6}}, \"Fermion\", \"Tolerance\" -> \
         {"{", RowBox[{RowBox[{"{", "1.`*^-6", "}"}], ",", 
            RowBox[{"{", "0.`", "}"}]}], "}"}], "Out[1]="}}|>, 
    <|"Code" -> "snegspinlessfermionoperators[f];\nsnegrealconstants[t, mu, \
-Dl];\nL = 8;\nH = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, j, 0], f[CR, j + \
-1, 0]] + nc[f[AN, j + 1, 0], f[AN, j, 0]]), {j, L - 1}] - mu \
-Sum[number[f[j]], {j, L}];\nM = First[quadraticform[H, Table[f[j], {j, \
-L}]]];\n{eps, T} = bogoliubov[M /. {t -> 1, Dl -> 1, mu -> 1/2}, \
-\"Fermion\"];\neps", "Reset" -> True, "InLabel" -> "In[1]:=", 
-    "Cells" -> {{"Output", RowBox[{"{", RowBox[{"0.000028610229541446884`", 
-           ",", "1.5539452804547689`", ",", "1.695416190611353`", ",", 
+Dl];\nL = 8;\nH = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, j], f[CR, j + 1]] \
++ nc[f[AN, j + 1], f[AN, j]]), {j, L - 1}] - mu Sum[number[f[j]], {j, L}];\nM \
+= First[quadraticform[H, Table[f[j], {j, L}]]];\n{eps, T} = bogoliubov[M /. \
+{t -> 1, Dl -> 1, mu -> 1/2}, \"Fermion\"];\neps", "Reset" -> True, 
+    "InLabel" -> "In[1]:=", "Cells" -> 
+     {{"Output", RowBox[{"{", RowBox[{"0.000028610229541446884`", ",", 
+           "1.5539452804547689`", ",", "1.695416190611353`", ",", 
            "1.8822859828963001`", ",", "2.076238114994449`", ",", 
            "2.249965118443107`", ",", "2.385327548011508`", ",", 
            "2.4708140820526765`"}], "}"}], "Out[7]="}}|>, 
@@ -162,10 +162,10 @@ T, Egs} = bogoliubov[hb /. hs -> 1/10, Table[b[i], {i, 4}]];\n{eps, Egs}",
     "Cells" -> {{"Output", RowBox[{"{", RowBox[{"0.458257569495584`", ",", 
            "1.1`", ",", "1.1`", ",", "0.458257569495584`"}], "}"}], 
        "Out[9]="}}|>, <|"Code" -> "snegspinlessfermionoperators[f];\nH = \
-Sum[-hop[f[j], f[j + 1]] + 1/2 (nc[f[CR, j, 0], f[CR, j + 1, 0]] + nc[f[AN, j \
-+ 1, 0], f[AN, j, 0]]), {j, 3}] - 1/3 Sum[number[f[j]], {j, 4}];\nmodes = \
-Table[f[j], {j, 4}];\n{eps, T, Egs} = bogoliubov[H, modes];\n{Egs, \
-thermalaverage[H, H, modes, 0]}", "Reset" -> True, "InLabel" -> "In[1]:=", 
+Sum[-hop[f[j], f[j + 1]] + 1/2 (nc[f[CR, j], f[CR, j + 1]] + nc[f[AN, j + 1], \
+f[AN, j]]), {j, 3}] - 1/3 Sum[number[f[j]], {j, 4}];\nmodes = Table[f[j], {j, \
+4}];\n{eps, T, Egs} = bogoliubov[H, modes];\n{Egs, thermalaverage[H, H, \
+modes, 0]}", "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Output", RowBox[
         {"{", RowBox[{RowBox[{"-", "3.1049695431527033`"}], ",", 
            RowBox[{"-", "3.1049695431527033`"}]}], "}"}], "Out[5]="}}|>, 
@@ -178,21 +178,21 @@ e2];\nquadraticoperator[DiagonalMatrix[{e1, e2, -e1, -e2}], {g[1], g[2]}]",
     "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Output", RowBox[{RowBox[{"-", FractionBox["e1", "2"]}], 
          "-", FractionBox["e2", "2"], "+", RowBox[{"e1", " ", 
-           RowBox[{TagBox[StyleBox[TemplateBox[{"g", RowBox[{"1", ""}], 
+           RowBox[{TagBox[StyleBox[TemplateBox[{"g", RowBox[{"1"}], 
                  "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
                  SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
                ScriptBaselineShifts -> {1, 1}], DisplayForm], 
              StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
-             TagBox[StyleBox[TemplateBox[{"g", RowBox[{"1", ""}], "\"\""}, 
+             TagBox[StyleBox[TemplateBox[{"g", RowBox[{"1"}], "\"\""}, 
                 "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
                ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> {1, 1}], 
               DisplayForm]}]}], "+", RowBox[{"e2", " ", 
-           RowBox[{TagBox[StyleBox[TemplateBox[{"g", RowBox[{"2", ""}], 
+           RowBox[{TagBox[StyleBox[TemplateBox[{"g", RowBox[{"2"}], 
                  "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
                  SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
                ScriptBaselineShifts -> {1, 1}], DisplayForm], 
              StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
-             TagBox[StyleBox[TemplateBox[{"g", RowBox[{"2", ""}], "\"\""}, 
+             TagBox[StyleBox[TemplateBox[{"g", RowBox[{"2"}], "\"\""}, 
                 "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
                ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> {1, 1}], 
               DisplayForm]}]}]}], "Out[3]="}}|>, 
@@ -211,8 +211,8 @@ not positive definite (dynamical instability or zero modes)."},
 bosonic BdG matrix is not positive definite (dynamical instability or zero \
 modes)."}, {"Output", "$Failed", "Out[3]="}}|>, 
    <|"Code" -> "snegspinlessfermionoperators[f];\nsnegrealconstants[t, mu, \
-Dl];\nH = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, j, 0], f[CR, j + 1, 0]] + \
-nc[f[AN, j + 1, 0], f[AN, j, 0]]), {j, 2}] - mu Sum[number[f[j]], {j, \
+Dl];\nH = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, j], f[CR, j + 1]] + \
+nc[f[AN, j + 1], f[AN, j]]), {j, 2}] - mu Sum[number[f[j]], {j, \
 3}];\nbogoliubov[First[quadraticform[H, {f[1], f[2], f[3]}]], \"Fermion\"]", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Message", "bogoliubov::symbolic: Symbolic BdG matrices are \
@@ -232,7 +232,7 @@ liubov[e number[f[1]], {f[1]}]", "Reset" -> True, "InLabel" -> "In[1]:=",
                  "}"}]}], "}"}], ",", RowBox[{"-", "1.`"}]}], "}"}], 
        "Out[4]="}}|>, <|"Code" -> "snegspinlessfermionoperators[f];\nsnegreal\
 constants[t, mu, Dl];\nL = 5;\nH = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, \
-j, 0], f[CR, j + 1, 0]] + nc[f[AN, j + 1, 0], f[AN, j, 0]]), {j, L - 1}] - mu \
+j], f[CR, j + 1]] + nc[f[AN, j + 1], f[AN, j]]), {j, L - 1}] - mu \
 Sum[number[f[j]], {j, L}];\nM = First[quadraticform[H, Table[f[j], {j, \
 L}]]];\nbogoliubov[M /. {t -> 1, Dl -> 1, mu -> 0}, \"Fermion\"]", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 

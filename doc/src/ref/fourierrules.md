@@ -26,7 +26,7 @@ the finite-cluster version of the convention of `fourier`, with $k_m\cdot n = \s
 A site operator of a three-site ring:
 ```wl
 snegspinlessfermionoperators[f, fk];
-f[AN, 1, 0] /. fourierrules[f -> fk, {3}]
+f[AN, 1] /. fourierrules[f -> fk, {3}]
 ```
 The hopping on the ring becomes diagonal with the energies $-2t\cos(2\pi m/3)$:
 ```wl
@@ -38,7 +38,7 @@ Simplify[ExpToTrig[Expand[clusterhop[-t, f, f, 1, {3}] /. fourierrules[f -> fk, 
 Two-dimensional clusters; site and momentum labels are integer vectors:
 ```wl
 snegspinlessfermionoperators[f, fk];
-f[AN, {1, 0}, 0] /. fourierrules[f -> fk, {2, 2}]
+f[AN, {1, 0}] /. fourierrules[f -> fk, {2, 2}]
 ```
 ---
 Spin-1/2 fermions; the spin index is kept:
@@ -51,13 +51,13 @@ c[CR, 1, UP] /. fourierrules[c -> ck, {2}]
 #### IndexPosition
 ```wl
 snegspinlessfermionoperators[f, fk];
-f[AN, "x", 1, 0] /. fourierrules[f -> fk, {2}, "IndexPosition" -> 2]
+f[AN, "x", 1] /. fourierrules[f -> fk, {2}, "IndexPosition" -> 2]
 ```
 #### Twist
 Antiperiodic boundary conditions, $\theta = \pi$:
 ```wl
 snegspinlessfermionoperators[f, fk];
-f[AN, 1, 0] /. fourierrules[f -> fk, {3}, "Twist" -> Pi]
+f[AN, 1] /. fourierrules[f -> fk, {3}, "Twist" -> Pi]
 ```
 
 ### Applications
@@ -84,5 +84,5 @@ Expand[(HR /. fourierrules[c -> ck, {4}]) - HK]
 Site labels outside the cluster are not transformed:
 ```wl
 snegspinlessfermionoperators[f, fk];
-f[AN, 3, 0] /. fourierrules[f -> fk, {3}]
+f[AN, 3] /. fourierrules[f -> fk, {3}]
 ```

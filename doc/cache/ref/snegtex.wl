@@ -1,4 +1,4 @@
-<|"Source" -> "snegtex.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "snegtex.md", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "snegfermionoperators[c];\nsnegrealconstants[t, \
 U];\nsnegtex[-t hop[c[1], c[2]] + U (hubbard[c[1]] + hubbard[c[2]])]", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 

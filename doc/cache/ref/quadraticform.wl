@@ -1,8 +1,8 @@
-<|"Source" -> "quadraticform.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "quadraticform.md", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "snegspinlessfermionoperators[f];\nsnegrealconstan\
-ts[t, mu, Dl];\nH = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, j, 0], f[CR, j \
-+ 1, 0]] + nc[f[AN, j + 1, 0], f[AN, j, 0]]), {j, 2}] - mu Sum[number[f[j]], \
-{j, 3}];\n{M, E0} = quadraticform[H, {f[1], f[2], f[3]}];\nMatrixForm[M]", 
+ts[t, mu, Dl];\nH = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, j], f[CR, j + \
+1]] + nc[f[AN, j + 1], f[AN, j]]), {j, 2}] - mu Sum[number[f[j]], {j, \
+3}];\n{M, E0} = quadraticform[H, {f[1], f[2], f[3]}];\nMatrixForm[M]", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Output", TagBox[RowBox[{"(", "\[NoBreak]", 
           GridBox[{{RowBox[{"-", "mu"}], RowBox[{"-", "t"}], "0", "0", "Dl", 
@@ -64,9 +64,9 @@ UP]]);\n{M, E0} = quadraticform[HS, {c[1]}];\n{MatrixForm[M], E0}",
                 Baseline, ColumnAlignments -> Center], "\[NoBreak]", ")"}], 
             Function[BoxForm`e$, MatrixForm[BoxForm`e$]]], ",", "xi"}], 
          "}"}], "Out[5]="}}|>, <|"Code" -> "snegspinlessfermionoperators[f];\
-\nsnegrealconstants[t];\nbond = Function[x, (f[x, 1, 0] + f[x, 2, \
-0])/Sqrt[2]];\nanti = Function[x, (f[x, 1, 0] - f[x, 2, \
-0])/Sqrt[2]];\nquadraticform[-t hop[f[1], f[2]], {bond, anti}, \"BdG\" -> \
+\nsnegrealconstants[t];\nbond = Function[x, (f[x, 1] + f[x, \
+2])/Sqrt[2]];\nanti = Function[x, (f[x, 1] - f[x, \
+2])/Sqrt[2]];\nquadraticform[-t hop[f[1], f[2]], {bond, anti}, \"BdG\" -> \
 False]", "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Output", RowBox[
         {"{", RowBox[{RowBox[{"{", RowBox[{RowBox[{"{", RowBox[
@@ -108,8 +108,8 @@ True]", "Reset" -> True, "InLabel" -> "In[1]:=",
     "Cells" -> {{"Message", "quadraticform::linear: The Hamiltonian contains \
 terms linear in the boson operators; use \"Linear\" -> True."}, 
       {"Output", "$Failed", "Out[4]="}}|>, 
-   <|"Code" -> "snegspinlessfermionoperators[f];\nquadraticform[nc[f[CR, 1, \
-0], f[AN, 2, 0]], {f[1], f[2]}, \"BdG\" -> False]", "Reset" -> True, 
+   <|"Code" -> "snegspinlessfermionoperators[f];\nquadraticform[nc[f[CR, 1], \
+f[AN, 2]], {f[1], f[2]}, \"BdG\" -> False]", "Reset" -> True, 
     "InLabel" -> "In[1]:=", "Cells" -> 
      {{"Message", 
        "quadraticform::herm: The quadratic form is not Hermitian."}, 
@@ -117,17 +117,16 @@ terms linear in the boson operators; use \"Linear\" -> True."},
           {RowBox[{"{", RowBox[{RowBox[{"{", RowBox[{"0", ",", "1"}], "}"}], 
                ",", RowBox[{"{", RowBox[{"0", ",", "0"}], "}"}]}], "}"}], 
            ",", "0"}], "}"}], "Out[2]="}}|>, 
-   <|"Code" -> "quadraticform[nc[f[CR, 1, 0], f[AN, 2, 0]], {f[1], f[2]}, \
-\"BdG\" -> False, \"Check\" -> False]", "Reset" -> False, 
-    "InLabel" -> "In[3]:=", "Cells" -> 
-     {{"Output", RowBox[{"{", RowBox[
-          {RowBox[{"{", RowBox[{RowBox[{"{", RowBox[{"0", ",", "1"}], "}"}], 
-               ",", RowBox[{"{", RowBox[{"0", ",", "0"}], "}"}]}], "}"}], 
-           ",", "0"}], "}"}], "Out[3]="}}|>, 
+   <|"Code" -> "quadraticform[nc[f[CR, 1], f[AN, 2]], {f[1], f[2]}, \"BdG\" \
+-> False, \"Check\" -> False]", "Reset" -> False, "InLabel" -> "In[3]:=", 
+    "Cells" -> {{"Output", RowBox[
+        {"{", RowBox[{RowBox[{"{", RowBox[{RowBox[{"{", RowBox[{"0", ",", 
+                   "1"}], "}"}], ",", RowBox[{"{", RowBox[{"0", ",", "0"}], 
+                 "}"}]}], "}"}], ",", "0"}], "}"}], "Out[3]="}}|>, 
    <|"Code" -> "snegspinlessfermionoperators[f];\nsnegrealconstants[t, mu, \
-Dl];\nL = 4;\nH = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, j, 0], f[CR, j + \
-1, 0]] + nc[f[AN, j + 1, 0], f[AN, j, 0]]), {j, L - 1}] - mu \
-Sum[number[f[j]], {j, L}];\n{M, E0} = quadraticform[H, Table[f[j], {j, \
+Dl];\nL = 4;\nH = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, j], f[CR, j + 1]] \
++ nc[f[AN, j + 1], f[AN, j]]), {j, L - 1}] - mu Sum[number[f[j]], {j, \
+L}];\n{M, E0} = quadraticform[H, Table[f[j], {j, \
 L}]];\nChop[First[bogoliubov[M /. {t -> 1, Dl -> 1, mu -> 0}, \"Fermion\"]]]"\
 , "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Output", RowBox[{"{", RowBox[{"0", ",", 
@@ -286,9 +285,9 @@ alconstants[w, lam];\n{M, fl, E0} = quadraticform[w number[b[]] + lam (b[CR] \
     "Cells" -> {{"Output", RowBox[{"-", FractionBox[SuperscriptBox["lam", 
            "2"], "w"]}], "Out[4]="}}|>, 
    <|"Code" -> "snegspinlessfermionoperators[f];\nsnegrealconstants[t, mu, \
-Dl];\nH = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, j, 0], f[CR, j + 1, 0]] + \
-nc[f[AN, j + 1, 0], f[AN, j, 0]]), {j, 2}] - mu Sum[number[f[j]], {j, 3}];\nM \
-= First[quadraticform[H, {f[1], f[2], f[3]}]];\ntaux = ArrayFlatten[{{0, \
+Dl];\nH = Sum[-t hop[f[j], f[j + 1]] + Dl (nc[f[CR, j], f[CR, j + 1]] + \
+nc[f[AN, j + 1], f[AN, j]]), {j, 2}] - mu Sum[number[f[j]], {j, 3}];\nM = \
+First[quadraticform[H, {f[1], f[2], f[3]}]];\ntaux = ArrayFlatten[{{0, \
 IdentityMatrix[3]}, {IdentityMatrix[3], 0}}];\n{M === ConjugateTranspose[M], \
 Expand[taux . Conjugate[M] . taux + M] === ConstantArray[0, {6, 6}]}", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 
@@ -302,10 +301,10 @@ Expand[taux . Conjugate[M] . taux + M] === ConstantArray[0, {6, 6}]}",
            RowBox[{"-", "0.1840139747597042`"}], ",", "0.1840139747597042`", 
            ",", "1.3484430299299297`", ",", "1.8657903380229675`"}], "}"}], 
        "Out[7]="}}|>, <|"Code" -> "snegspinlessfermionoperators[f];\nsnegreal\
-constants[Dl];\nquadraticform[Dl (nc[f[CR, 1, 0], f[CR, 2, 0]] + nc[f[AN, 2, \
-0], f[AN, 1, 0]]), {f[1], f[2]}] === quadraticform[-Dl (nc[f[CR, 2, 0], f[CR, \
-1, 0]] + nc[f[AN, 1, 0], f[AN, 2, 0]]), {f[1], f[2]}]", "Reset" -> True, 
-    "InLabel" -> "In[1]:=", "Cells" -> {{"Output", "True", "Out[3]="}}|>, 
+constants[Dl];\nquadraticform[Dl (nc[f[CR, 1], f[CR, 2]] + nc[f[AN, 2], f[AN, \
+1]]), {f[1], f[2]}] === quadraticform[-Dl (nc[f[CR, 2], f[CR, 1]] + nc[f[AN, \
+1], f[AN, 2]]), {f[1], f[2]}]", "Reset" -> True, "InLabel" -> "In[1]:=", 
+    "Cells" -> {{"Output", "True", "Out[3]="}}|>, 
    <|"Code" -> "snegspinlessfermionoperators[f];\nsnegrealconstants[t, \
 mu];\nH = -t hop[f[1], f[2]] - mu (number[f[1]] + number[f[2]]) + 1;\n{{M, \
 E0}, {h, C0}} = {quadraticform[H, {f[1], f[2]}], quadraticform[H, {f[1], \
@@ -315,19 +314,18 @@ f[2]}, \"BdG\" -> False]};\nE0 == C0 + Tr[h]/2", "Reset" -> True,
 f[2]], {f[1], f[2]}]", "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Message", "quadraticform::order: The Hamiltonian contains \
 terms that are not quadratic in the modes (higher-order terms or products \
-with other operators): -(g nc[f[0, 1, 0], f[1, 2, 0]]) - g nc[f[0, 2, 0], \
-f[1, 1, 0]] + nc[f[0, 1, 0], f[1, 1, 0], g nc[f[0, 1, 0], f[1, 2, 0]]] + \
-nc[f[0, 1, 0], f[1, 1, 0], g nc[f[0, 2, 0], f[1, 1, 0]]] - nc[f[0, 1, 0], g \
-nc[f[0, 1, 0], f[1, 2, 0]], f[1, 1, 0]] - nc[f[0, 1, 0], g nc[f[0, 2, 0], \
-f[1, 1, 0]], f[1, 1, 0]] + nc[f[1, 1, 0], g nc[f[0, 1, 0], f[1, 2, 0]], f[0, \
-1, 0]] + nc[f[1, 1, 0], g nc[f[0, 2, 0], f[1, 1, 0]], f[0, 1, 0]] + nc[g \
-nc[f[0, 1, 0], f[1, 2, 0]], f[0, 1, 0], f[1, 1, 0]] + nc[g nc[f[0, 2, 0], \
-f[1, 1, 0]], f[0, 1, 0], f[1, 1, 0]]."}, {"Output", "$Failed", "Out[2]="}}|>, 
+with other operators): -(g nc[f[0, 1], f[1, 2]]) - g nc[f[0, 2], f[1, 1]] + \
+nc[f[0, 1], f[1, 1], g nc[f[0, 1], f[1, 2]]] + nc[f[0, 1], f[1, 1], g nc[f[0, \
+2], f[1, 1]]] - nc[f[0, 1], g nc[f[0, 1], f[1, 2]], f[1, 1]] - nc[f[0, 1], g \
+nc[f[0, 2], f[1, 1]], f[1, 1]] + nc[f[1, 1], g nc[f[0, 1], f[1, 2]], f[0, 1]] \
++ nc[f[1, 1], g nc[f[0, 2], f[1, 1]], f[0, 1]] + nc[g nc[f[0, 1], f[1, 2]], \
+f[0, 1], f[1, 1]] + nc[g nc[f[0, 2], f[1, 1]], f[0, 1], f[1, 1]]."}, 
+      {"Output", "$Failed", "Out[2]="}}|>, 
    <|"Code" -> "snegspinlessfermionoperators[f];\nsnegrealconstants[t];\nquad\
 raticform[-t hop[f[1], f[2]], {f[1]}]", "Reset" -> True, 
     "InLabel" -> "In[1]:=", "Cells" -> {{"Message", "quadraticform::rest: The \
 Hamiltonian contains terms that are not quadratic forms of the given modes: \
--(t nc[f[0, 1, 0], f[1, 2, 0]]) - t nc[f[0, 2, 0], f[1, 1, 0]]."}, 
+-(t nc[f[0, 1], f[1, 2]]) - t nc[f[0, 2], f[1, 1]]."}, 
       {"Output", "$Failed", "Out[3]="}}|>, 
    <|"Code" -> "snegfermionoperators[c];\nsnegrealconstants[U];\nquadraticfor\
 m[U hubbard[c[1]], {c[1]}]", "Reset" -> True, "InLabel" -> "In[1]:=", 

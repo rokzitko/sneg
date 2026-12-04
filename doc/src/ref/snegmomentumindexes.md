@@ -12,7 +12,7 @@ see also: sneglatticeindexes, sneglatticevectors, latticesize, momentumindexQ, f
 - Symbolic momenta are abstract labels; in more than one dimension they stand for vectors. Explicit components are substituted only when Bloch phases are evaluated with `blochphaseexp`, and integer labels on finite clusters are used by `sumCluster`.
 - The declaration makes each index a free index (`snegfreeindexes`) and a real quantity, sets `latticeindextype[k]` to `"Momentum"` and `latticesize[k]` to *Ns*, and appends the index to `listmomentumindexes`. *Ns* is a positive integer or an expression built from symbols, as for `sneglatticeindexes`; invalid sizes give the message `sneglatticeindexes::size`.
 - `sum[1, {k}]` is *Ns*. Indexes created by the automatic renaming of dummy indexes (`k1`, `k2`, ...) inherit the declaration.
-- The momentum label is the first index after `CR`/`AN` of an operator: `ck[CR, k, UP]`, `fk[AN, k, "A", 0]`.
+- The momentum label is the first index after `CR`/`AN` of an operator: `ck[CR, k, UP]`, `fk[AN, k, "A"]` for a spinless fermion.
 - Deltas whose arguments mix momenta and lattice quantities are not solved. The rules also leave deltas with summation-index coefficients other than $\pm 1$ unevaluated. On a finite grid, $2k=q$ can have zero, one, or several solutions, depending on the grid and $q$.
 
 ## Examples

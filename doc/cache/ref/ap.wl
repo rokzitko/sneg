@@ -1,4 +1,4 @@
-<|"Source" -> "ap.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "ap.md", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "snegfermionoperators[c];\nmakebasis[{c[1], \
 c[2]}];\nvac = vacuum[];\nap[c[CR, 1, UP], vac] // InputForm", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 
@@ -153,27 +153,15 @@ e];\nmakebasis[{c[1]}];\nap[e[CR, UP], vacuum[]]", "Reset" -> True,
    <|"Code" -> "snegspinlessfermionoperators[f];\nmakebasis[{f[1]}]", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Output", RowBox[{"{", TagBox[StyleBox[
-           TemplateBox[{"f", RowBox[{"1", ""}], "\"\[Dagger]\""}, 
+           TemplateBox[{"f", RowBox[{"1"}], "\"\[Dagger]\""}, 
             "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
            ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> {1, 1}], 
           DisplayForm], "}"}], "Out[2]="}}|>, 
-   <|"Code" -> "{ap[f[CR, 1], vacuum[]], ap[f[CR, 1, 0], vacuum[]]}", 
-    "Reset" -> False, "InLabel" -> "In[3]:=", 
-    "Cells" -> {{"Output", RowBox[
-        {"{", RowBox[{RowBox[{"ap", "[", RowBox[{TagBox[StyleBox[TemplateBox[
-                  {"f", RowBox[{"1"}], "\"\[Dagger]\""}, "Subsuperscript", 
-                  SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 
-                  1, ScriptBaselineShifts -> {1, 1}], DisplayForm], ",", 
-               TagBox[RowBox[{TagBox[StyleBox[
-                    "\"\[LeftDoubleBracketingBar]\"", FontColor -> RGBColor[
-                      0, 1, 0]], StyleForm[#1, FontColor -> RGBColor[0, 1, 
-                       0]] & ], "0", TagBox[StyleBox[
-                    "\"\[RightAngleBracket]\"", FontColor -> RGBColor[0, 1, 
-                      0]], StyleForm[#1, FontColor -> RGBColor[0, 1, 
-                       0]] & ]}], DisplayForm]}], "]"}], ",", 
-           TagBox[RowBox[{TagBox[StyleBox["\"\[LeftDoubleBracketingBar]\"", 
-                FontColor -> RGBColor[0, 1, 0]], StyleForm[#1, FontColor -> 
-                  RGBColor[0, 1, 0]] & ], "1", TagBox[StyleBox[
-                "\"\[RightAngleBracket]\"", FontColor -> RGBColor[0, 1, 0]], 
-               StyleForm[#1, FontColor -> RGBColor[0, 1, 0]] & ]}], 
-            DisplayForm]}], "}"}], "Out[3]="}}|>}|>
+   <|"Code" -> "ap[f[CR, 1], vacuum[]]", "Reset" -> False, 
+    "InLabel" -> "In[3]:=", "Cells" -> 
+     {{"Output", TagBox[RowBox[{TagBox[StyleBox[
+            "\"\[LeftDoubleBracketingBar]\"", FontColor -> RGBColor[0, 1, 
+              0]], StyleForm[#1, FontColor -> RGBColor[0, 1, 0]] & ], "1", 
+          TagBox[StyleBox["\"\[RightAngleBracket]\"", FontColor -> 
+             RGBColor[0, 1, 0]], StyleForm[#1, FontColor -> RGBColor[0, 1, 
+               0]] & ]}], DisplayForm], "Out[3]="}}|>}|>

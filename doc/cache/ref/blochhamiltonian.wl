@@ -1,4 +1,4 @@
-<|"Source" -> "blochhamiltonian.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "blochhamiltonian.md", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "snegfermionoperators[c, \
 ck];\nsnegrealconstants[t];\nsneglatticeindexes[{R}, \
 Ns];\nsnegmomentumindexes[{k}, Ns];\nHk = fourier[-t sum[hop[c[R], c[R + 1]], \
@@ -229,8 +229,8 @@ terms that do not conserve the particle number (anomalous or linear terms), \
 which are not described by h(k); use bdghamiltonian."}, 
       {"Output", "$Failed", "Out[5]="}}|>, 
    <|"Code" -> "snegspinlessfermionoperators[fk];\nsnegmomentumindexes[{k}, \
-Ns];\nblochhamiltonian[sum[I nc[fk[CR, k, \"A\", 0], fk[AN, k, \"B\", 0]], \
-{k}], {fk[\"A\"], fk[\"B\"]}, k]", "Reset" -> True, "InLabel" -> "In[1]:=", 
+Ns];\nblochhamiltonian[sum[I nc[fk[CR, k, \"A\"], fk[AN, k, \"B\"]], {k}], \
+{fk[\"A\"], fk[\"B\"]}, k]", "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Message", 
        "blochhamiltonian::herm: The Bloch Hamiltonian is not Hermitian."}, 
       {"Output", RowBox[{"{", RowBox[

@@ -1,4 +1,4 @@
-<|"Source" -> "matrixhop.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "matrixhop.md", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "snegfermionoperators[c];\nsnegrealconstants[alpha\
 ];\nmatrixhop[I alpha PauliY, c[1], c[2]]", "Reset" -> True, 
     "InLabel" -> "In[1]:=", "Cells" -> 

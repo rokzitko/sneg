@@ -10,7 +10,7 @@ related links: [J. Bardeen, L. N. Cooper, and J. R. Schrieffer, Phys. Rev. 108, 
 
 ## Details
 - *H* is a symbolic sum over the momentum index *k* (declared with `snegmomentumindexes`), typically obtained with `fourier` from a lattice Hamiltonian. It may contain anomalous terms $c_k^\dagger c_{-k}^\dagger$, $c_{-k} c_k$ (fermions) or $b_k^\dagger b_{-k}^\dagger$, $b_{-k} b_k$ (bosons), which `blochhamiltonian` does not describe.
-- The orbitals are given as templates, as in `blochhamiltonian`: `ck` or `ck[a...]`. The momentum is inserted at the position given by `"IndexPosition"` (by default as the first index after `CR`/`AN`); for fermions with spin, the spin index is added as the last index and varies fastest ($\uparrow, \downarrow$ for spin 1/2, `0` for spinless fermions). For example, `{ck}` with spin-1/2 fermions gives $\Psi_k = (c_{k\uparrow}, c_{k\downarrow}, c_{-k\uparrow}^\dagger, c_{-k\downarrow}^\dagger)$.
+- The orbitals are given as templates, as in `blochhamiltonian`: `ck` or `ck[a...]`. The momentum is inserted at the position given by `"IndexPosition"` (by default as the first index after `CR`/`AN`); for fermions with spin, the spin index is added as the last index and varies fastest ($\uparrow, \downarrow$ for spin 1/2; spinless fermions have no spin index). For example, `{ck}` with spin-1/2 fermions gives $\Psi_k = (c_{k\uparrow}, c_{k\downarrow}, c_{-k\uparrow}^\dagger, c_{-k\downarrow}^\dagger)$.
 - For $n$ orbital components, $H(k)$ is a $2n \times 2n$ matrix. For fermions, its blocks are $h(k)$ (upper left), $\Delta(k)$ (upper right), $\Delta(k)^\dagger$ (lower left), and $-h(-k)^T$ (lower right), where $h(k)$ is the Bloch Hamiltonian of the normal part. For bosons, the lower right block is $+h(-k)^T$.
 - The matrix elements are $H_{pq}(k) = \eta_p \eta_q [\Psi_{k,p}, [H, \Psi_{k,q}^\dagger]]_\mp$ (anticommutator for fermions, commutator for bosons, $\eta = 1$ for fermions and $\eta = (1, \ldots, 1, -1, \ldots, -1)$ for bosons), evaluated with the lattice sums performed by `sumSimplifyKD`.
 - The constant is $E_0 = C + \frac12 \sum_k \mathrm{Tr}\, h(k)$ for fermions and $E_0 = C - \frac12 \sum_k \mathrm{Tr}\, h(k)$ for bosons, where $C$ is the c-number part of the normal-ordered *H*. Since $\Psi_k$ and $\Psi_{-k}$ contain the same operators, every mode appears twice in the sum over $k$, which accounts for the factor $\frac12$.
@@ -32,7 +32,7 @@ snegspinlessfermionoperators[f, fk];
 snegrealconstants[t, mu, Dl];
 sneglatticeindexes[{R}, Ns];
 snegmomentumindexes[{k}, Ns];
-H = sum[-t hop[f[R], f[R + 1]] - mu number[f[R]] + Dl (nc[f[CR, R, 0], f[CR, R + 1, 0]] + nc[f[AN, R + 1, 0], f[AN, R, 0]]), {R}];
+H = sum[-t hop[f[R], f[R + 1]] - mu number[f[R]] + Dl (nc[f[CR, R], f[CR, R + 1]] + nc[f[AN, R + 1], f[AN, R]]), {R}];
 Hk = fourier[H, f -> fk, R -> k];
 {hk, E0} = bdghamiltonian[Hk, {fk}, k]
 ```
@@ -68,7 +68,7 @@ snegspinlessfermionoperators[f, fk];
 snegrealconstants[t, m, Dl];
 sneglatticeindexes[{R}, Ns];
 snegmomentumindexes[{k}, Ns];
-H = sum[-t (hop[f[R, "A"], f[R, "B"]] + hop[f[R, "B"], f[R + 1, "A"]]) + m (number[f[R, "A"]] - number[f[R, "B"]]) + Dl (nc[f[CR, R, "A", 0], f[CR, R + 1, "A", 0]] + nc[f[AN, R + 1, "A", 0], f[AN, R, "A", 0]]), {R}];
+H = sum[-t (hop[f[R, "A"], f[R, "B"]] + hop[f[R, "B"], f[R + 1, "A"]]) + m (number[f[R, "A"]] - number[f[R, "B"]]) + Dl (nc[f[CR, R, "A"], f[CR, R + 1, "A"]] + nc[f[AN, R + 1, "A"], f[AN, R, "A"]]), {R}];
 {hk, E0} = bdghamiltonian[fourier[H, f -> fk, R -> k], {fk["A"], fk["B"]}, k];
 MatrixForm[hk]
 ```
@@ -99,18 +99,18 @@ With `"IndexPosition" -> 2`, the momentum is the second index after `CR`/`AN`, a
 snegspinlessfermionoperators[fk];
 snegrealconstants[t];
 snegmomentumindexes[{k}, Ns];
-bdghamiltonian[sum[-2 t Cos[k] nc[fk[CR, "x", k, 0], fk[AN, "x", k, 0]], {k}], {fk["x"]}, k, "IndexPosition" -> 2]
+bdghamiltonian[sum[-2 t Cos[k] nc[fk[CR, "x", k], fk[AN, "x", k]], {k}], {fk["x"]}, k, "IndexPosition" -> 2]
 ```
 #### Check
 Terms that do not conserve momentum are detected:
 ```wl
 snegspinlessfermionoperators[fk];
 snegmomentumindexes[{k}, Ns];
-bdghamiltonian[sum[nc[fk[CR, k, 0], fk[AN, -k, 0]], {k}], {fk}, k]
+bdghamiltonian[sum[nc[fk[CR, k], fk[AN, -k]], {k}], {fk}, k]
 ```
 With `"Check" -> False`, no message is given and the result is meaningless:
 ```wl
-bdghamiltonian[sum[nc[fk[CR, k, 0], fk[AN, -k, 0]], {k}], {fk}, k, "Check" -> False]
+bdghamiltonian[sum[nc[fk[CR, k], fk[AN, -k]], {k}], {fk}, k, "Check" -> False]
 ```
 
 ### Applications
@@ -121,7 +121,7 @@ snegspinlessfermionoperators[f, fk];
 snegrealconstants[t, mu, Dl];
 sneglatticeindexes[{R}, Ns];
 snegmomentumindexes[{k}, Ns];
-H = sum[-t hop[f[R], f[R + 1]] - mu number[f[R]] + Dl (nc[f[CR, R, 0], f[CR, R + 1, 0]] + nc[f[AN, R + 1, 0], f[AN, R, 0]]), {R}];
+H = sum[-t hop[f[R], f[R + 1]] - mu number[f[R]] + Dl (nc[f[CR, R], f[CR, R + 1]] + nc[f[AN, R + 1], f[AN, R]]), {R}];
 hk = First[bdghamiltonian[fourier[H, f -> fk, R -> k], {fk}, k]];
 e2 = Simplify[ExpToTrig[blochphaseexp[Max[Eigenvalues[hk]]^2, {k -> q}]]];
 Factor[{e2 /. q -> 0, e2 /. q -> Pi}]
@@ -145,7 +145,7 @@ snegspinlessfermionoperators[f, fk];
 snegrealconstants[t, t2];
 sneglatticeindexes[{R}, Ns];
 snegmomentumindexes[{k}, Ns];
-Hk = fourier[sum[-t hop[f[R], f[R + 1]] + I t2 (nc[f[CR, R + 2, 0], f[AN, R, 0]] - nc[f[CR, R, 0], f[AN, R + 2, 0]]), {R}], f -> fk, R -> k];
+Hk = fourier[sum[-t hop[f[R], f[R + 1]] + I t2 (nc[f[CR, R + 2], f[AN, R]] - nc[f[CR, R], f[AN, R + 2]]), {R}], f -> fk, R -> k];
 {First[bdghamiltonian[Hk, {fk}, k]], blochhamiltonian[Hk, {fk}, k]}
 ```
 ---
@@ -158,7 +158,7 @@ snegspinlessfermionoperators[f, fk];
 snegrealconstants[t, mu, Dl];
 sneglatticeindexes[{R}, Ns];
 snegmomentumindexes[{k}, Ns];
-H = sum[-t hop[f[R], f[R + 1]] - mu number[f[R]] + Dl (nc[f[CR, R, 0], f[CR, R + 1, 0]] + nc[f[AN, R + 1, 0], f[AN, R, 0]]), {R}];
+H = sum[-t hop[f[R], f[R + 1]] - mu number[f[R]] + Dl (nc[f[CR, R], f[CR, R + 1]] + nc[f[AN, R + 1], f[AN, R]]), {R}];
 hk = First[bdghamiltonian[fourier[H, f -> fk, R -> k], {fk}, k]];
 num = blochphaseexp[hk /. {t -> 1, Dl -> 3/5, mu -> 3/10}, {k -> 9/10}];
 bogoliubov[num, "Fermion"]

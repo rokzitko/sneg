@@ -1,4 +1,4 @@
-<|"Source" -> "snegmomentumindexes.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "snegmomentumindexes.md", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "snegmomentumindexes[{k, p, q}, \
 Ns];\n{momentumindexQ[k], latticesize[k], sum[1, {k}]}", "Reset" -> True, 
     "InLabel" -> "In[1]:=", "Cells" -> 

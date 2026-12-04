@@ -1,4 +1,4 @@
-<|"Source" -> "spinof.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "spinof.md", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "snegfermionoperators[c, {f, \
 3/2}];\nsnegspinlessfermionoperators[g];\n{spinof[c], spinof[f], spinof[g]}", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 

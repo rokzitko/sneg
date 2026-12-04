@@ -1,6 +1,6 @@
-<|"Source" -> "fermionQ.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "fermionQ.md", "SnegVersion" -> "2.2.1", 
  "Results" -> {<|"Code" -> "snegfermionoperators[c];\nsnegspinlessfermionoper\
-ators[f];\n{fermionQ[c], fermionQ[c[CR, 1, UP]], fermionQ[f[AN, 1, 0]]}", 
+ators[f];\n{fermionQ[c], fermionQ[c[CR, 1, UP]], fermionQ[f[AN, 1]]}", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Output", RowBox[{"{", RowBox[{"True", ",", "True", ",", 
            "True"}], "}"}], "Out[3]="}}|>, 
