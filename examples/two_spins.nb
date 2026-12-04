@@ -624,8 +624,9 @@ spin among the quantum numbers of ", Cell[BoxData[StyleBox["ket", "TI"]],
      Cell[BoxData[FormBox[RowBox[{"-", "3", "/", "4"}], TraditionalForm]], 
       "InlineFormula"], " for the singlet. The field ", 
      Cell[BoxData[FormBox["B", TraditionalForm]], "InlineFormula"], " must be \
-declared as a constant, as above, for its terms to be included in the matrix \
-elements:"}], "Text"], 
+declared as a constant, as above; the matrix elements with an undeclared ", 
+     Cell[BoxData[FormBox["B", TraditionalForm]], "InlineFormula"], 
+     " are left unevaluated:"}], "Text"], 
   Cell[CellGroupData[
     {Cell[BoxData[{RowBox[{"mats", " ", "=", " ", 
           RowBox[{RowBox[{RowBox[{"matrixrepresentationop", "[", 

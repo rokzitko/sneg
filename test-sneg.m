@@ -1778,6 +1778,31 @@ H = t^2/U number[c[]]
 bas = {1, c[CR,UP]};
 test[ matrixrepresentationop[H, bas, bas], {{0, 0}, {0, t^2/U}} ];
 
+(* A symbol that has not been declared as a constant is not factored out by
+nc[]. The terms that contain it are left unevaluated, not dropped, and
+evaluate correctly after the symbol is replaced by a number. *)
+Module[{h, bs, m},
+  h = mroUndeclared (number[c[], UP] - number[c[], DO]) + 1/4;
+  bs = {c[CR, UP], c[CR, DO]};
+  m = matrixrepresentationop[h, bs];
+  test[ FreeQ[m, vevwick], False ];
+  test[ m /. mroUndeclared -> 2, {{9/4, 0}, {0, -7/4}} ];
+  test[ m /. mroUndeclared -> 1 + 2 I, {{5/4 + 2 I, 0}, {0, -3/4 - 2 I}} ];
+  test[ m /. mroUndeclared -> 0, {{1/4, 0}, {0, 1/4}} ];
+  test[ m /. mroUndeclared -> 2,
+    matrixrepresentationop[h /. mroUndeclared -> 2, bs] ];
+  test[ matrixrepresentationop[h, {mroUndeclared c[CR, UP]}] /.
+    mroUndeclared -> 2, {{9}} ];
+  test[ matrixrepresentationop[h, bs, {c[CR, UP]}] /. mroUndeclared -> 2,
+    {{9/4}, {0}} ];
+  test[ Head[vevwick[nc[c[AN, UP], mroUndeclared, c[CR, UP]]]], vevwick ];
+  test[ vevwick[nc[c[AN, UP], mroUndeclared, c[CR, UP]]] /.
+    mroUndeclared -> 3, 3 ];
+  (* The vacuum is annihilated irrespective of the unresolved factor. *)
+  test[ vevwick[nc[c[AN, UP], mroUndeclared, c[AN, UP]]], 0 ];
+  test[ vevwick[nc[c[CR, UP], mroUndeclared, c[CR, UP]]], 0 ];
+];
+
 test[ (Clear[Sneg`tot];
        mambpair[{{0}, {a}}, {{1}, {b}}, op,
          Function[{oparg, vecs1, vecs2}, {{1}}]];

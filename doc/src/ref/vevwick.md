@@ -17,6 +17,7 @@ where $(-1)^P$ is the sign of the permutation that brings the paired fermion ope
 - `vevwick` acts on the product after the automatic reordering by `nc`. It is linear: sums are expanded, constants are taken out, and `vevwick[sum[a, {k}]]` is `sum[vevwick[a], {k}]`. Single operators, products of an odd number of fermion operators, and normal-ordered products `dd[...]` give 0.
 - The result contains `KroneckerDelta` and `UnitStep` factors. `SimplifyKD` simplifies products of them, and `sumSimplifyKD` performs sums over Kronecker deltas. `SimplifyKD` replaces $1 - \theta(-k)$ by $\theta(k)$, which is valid for $k \ne 0$; the level $k = 0$ counts as occupied ($\theta(0) = 1$) in `vev` and `vevwick`.
 - For the empty vacuum, `nc` already brings products to normal order, and `vevwick` gives the same result as `vev`. `vevwick` is needed for the Fermi sea, for products of operators with `ordering[c] = NONE`, and for products that `vev` does not reduce.
+- A product with a factor that is not an operator, e.g. a symbol that has not been declared as a constant and is therefore not taken out of `nc`, is left unevaluated, unless its first or last operator annihilates the vacuum.
 - The number of complete pairings of $n$ creation and $n$ annihilation operators is $n!$. Products of six operators take about 0.01 s, products of eight operators about 0.1 s.
 - `vevwick` is `Listable`.
 

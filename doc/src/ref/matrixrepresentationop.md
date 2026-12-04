@@ -14,6 +14,7 @@ see also: matrixrepresentationvc, makematricesbzop, makeallmatricesbzop, scalarp
 - The states may also be (or end with) kets, `ket[...]`, for spins, phonons, or other degrees of freedom; operators on them are written with `ket` and `bra`, e.g. `spinketbraP`, `phononplus`. Their overlaps are given by `braketrule`.
 - Unlike `matrixrepresentationvc`, no global `BASIS` is needed. The calculation is much slower than in the occupation number representation; convert large bases with `bzop2bzvc`.
 - The states do not need to be orthonormal; the result is then the matrix of matrix elements.
+- Parameters in *op* and in the states must be numbers or declared constants (`snegrealconstants`, `snegcomplexconstants`). `nc` does not factor a symbol of unknown type out of a product of operators, and the matrix elements that contain such a symbol are returned unevaluated, as `vevwick[...]`. They evaluate when the symbol is replaced by a number.
 
 ## Examples
 ### Basic Examples
@@ -62,4 +63,11 @@ States with and without an explicit `VACUUM` must not be mixed; their overlaps a
 ```wl
 snegfermionoperators[c];
 matrixrepresentationop[1, {nc[c[CR, 1, UP], VACUUM], c[CR, 1, UP]}]
+```
+---
+A parameter that is not declared as a constant, here the field $B$ in $H = B\, n_\uparrow + 1/4$, is not factored out, and its term is left unevaluated. It evaluates after $B$ is replaced by a number; declare the parameter with `snegrealconstants[B]` to obtain the symbolic result $B + 1/4$:
+```wl
+snegfermionoperators[c];
+m = matrixrepresentationop[B number[c[], UP] + 1/4, {c[CR, UP]}];
+{m, m /. B -> 2}
 ```

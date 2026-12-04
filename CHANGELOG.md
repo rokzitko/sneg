@@ -24,6 +24,13 @@ before 2015 are listed in [`ChangeLog.OLD`](ChangeLog.OLD).
 - `sum[scalar[x], {q}]` with a summand that does not depend on the summation
   index gives `scalar[x] sum[1, {q}]`; in 2.0.24 to 2.2.1 the evaluation
   ended at `$IterationLimit`.
+- `vevwick` leaves a product unevaluated if it contains a factor that is
+  not an operator, such as a symbol that has not been declared as a
+  constant; before, the factor was dropped and the product gave 0. As a
+  consequence, `matrixrepresentationop` and `scalarproductop` no longer
+  omit the terms of an operator whose coefficient is an undeclared symbol;
+  the matrix elements are returned unevaluated and evaluate when the
+  symbol is replaced by a number.
 - `rulesumCollectKD` (introduced in 2.1), `QSpseudospin`, and
   `qsbasisBadOps` are public symbols again; they became private in 2.2.0.
   `qsbasisBadOps` is called by the QSZTZ basis of NRG Ljubljana.

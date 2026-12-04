@@ -4597,7 +4597,17 @@ normal ordered terms. 2) vev is taken. 3) All terms but the last one
 we do the same calculation as wick[] does, but calling wickorder[]
 for a single argument. *)
 
-vevwick[HoldPattern[x : nc[l__]]] := wickorder[maxcran[x], x] /. {dd[_]->0};
+(* The uncontracted remainder is a normal ordered product, whose vev is
+zero, only if all factors are operators. A factor that nc[] could not
+resolve, such as a symbol that has not been declared as a constant, would
+be dropped together with the operators that multiply it. Such strings are
+therefore left unevaluated. *)
+
+wickoperandQ[c_[__]] := TrueQ[operatorQ[c]];
+wickoperandQ[_] := False;
+
+vevwick[HoldPattern[x : nc[l__]]] /; (And @@ (wickoperandQ /@ {l})) :=
+  wickorder[maxcran[x], x] /. {dd[_]->0};
 vevwick[] := 1;
 
 (* vevwick2[] is a more efficient implementation of vevwick[]: it

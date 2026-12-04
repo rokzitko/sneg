@@ -35,7 +35,7 @@ H = J S1S2 + B (s1z~nc~id2 + s2z~nc~id1) // Expand
 bz = spinbasis[{S1, S2}]
 ```
 
-Matrices of $H$ in the subspaces $S_z = -1, 0, 1$. The eigenvalues are $1/4 - B$, $1/4$, and $1/4 + B$ for the triplet and $-3/4$ for the singlet. The field $B$ must be declared as a constant, as above, for its terms to be included in the matrix elements:
+Matrices of $H$ in the subspaces $S_z = -1, 0, 1$. The eigenvalues are $1/4 - B$, $1/4$, and $1/4 + B$ for the triplet and $-3/4$ for the singlet. The field $B$ must be declared as a constant, as above; the matrix elements with an undeclared $B$ are left unevaluated:
 
 ```wl
 mats = matrixrepresentationop[H, Last[#]] & /@ bz
