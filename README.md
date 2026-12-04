@@ -67,6 +67,9 @@ and error-prone.
 * Equations of motion, closed Green's functions, spectral moments (sum
   rules), and Lehmann representations of finite systems.
 
+* Open systems: Lindblad equations of motion of operators, closed moment
+  equations, and the superoperator matrix of finite systems.
+
 * Dirac bra-ket notation that can be combined with second-quantization
   operator expressions.
 
@@ -89,6 +92,7 @@ for numerical renormalization group calculations for quantum impurity
 problems such as Kondo and Anderson impurity models. It has also been
 used for exact diagonalization of Hubbard clusters, high-order
 perturbation theory, and commutators of complex operator expressions.
+[`PUBLICATIONS.md`](PUBLICATIONS.md) lists published work that used SNEG.
 
 The package is also suitable for teaching second-quantization methods:
 it exposes the algebra while automating lengthy sign-sensitive steps.
@@ -121,6 +125,25 @@ The canonical capitalization ``Needs["Sneg`"]`` is also supported.
 
 Remove the installed paclet with `PacletUninstall["SNEG"]`.
 
+SNEG is also in the Wolfram Paclet Repository under the name
+`RokZitko/SNEG` (checked with Mathematica 14.0). Paclets from this
+repository are loaded through the context of the publisher:
+
+```wl
+PacletInstall["RokZitko/SNEG"]
+```
+
+```wl
+Needs["RokZitko`SNEG`"]
+```
+
+The SNEG functions are then in the context ``RokZitko`SNEG` `` instead of
+``Sneg` ``, and ``Needs["sneg`"]`` does not load this paclet. The two
+paclets are independent; load only one of them in a kernel session. The
+Paclet Repository may hold an older version than the latest GitHub
+release; `$SnegVersion` gives the loaded version. Remove this paclet with
+`PacletUninstall["RokZitko/SNEG"]`.
+
 The [sneg.m](sneg.m) file is a standalone package. Copy it to any directory
 and load it by path in Mathematica 7 or newer.
 
@@ -152,14 +175,14 @@ The output is `doc/manual/sneg-manual.pdf`.
 
 **Additional material**
 
-* Example notebooks and scripts in [`examples`](examples/). If a notebook
-  opens with `` << sneg`sneg` ``, replace that input with
-  ``Needs["sneg`"]`` before evaluating it.
+* Example notebooks and scripts in [`examples`](examples/), with an
+  [index](examples/README.md).
 * [Momentum space and lattices](README_momentum.md),
   [spin algebras](README_spin.md),
   [quadratic forms and mean-field theory](README_quadratic.md),
   [Schrieffer-Wolff transformation](README_schriefferwolff.md),
-  [equations of motion and Green's functions](README_greens.md), and
+  [equations of motion and Green's functions](README_greens.md),
+  [Lindblad equations of motion](README_lindblad.md), and
   [matrix-valued hopping](README_matrixhop.md).
 * The bundled preprint of the
   [Computer Physics Communications article](docs/CPC_paper/paper.pdf).
@@ -168,17 +191,39 @@ The output is `doc/manual/sneg-manual.pdf`.
   these notebooks directly in Mathematica, including the archived
   [`quickstart.nb`](docs/Documentation/English/quickstart.nb).
 
-For a reproducible software citation, select the release you used from the
-versions listed in the [Zenodo archive](https://doi.org/10.5281/zenodo.6470647)
-and cite that release’s DOI. The archive link is the concept DOI for SNEG
-across releases. Machine-readable software citation metadata is in
-[`CITATION.cff`](CITATION.cff).
+## Related software
 
-When publishing work that uses SNEG, please also cite Rok Zitko, "SNEG -
-Mathematica package for symbolic calculations with
-second-quantization-operator expressions," *Computer Physics
-Communications* **182** (2011), 2259-2264,
-[doi:10.1016/j.cpc.2011.05.013](https://doi.org/10.1016/j.cpc.2011.05.013).
+SNEG combines automatic canonical ordering of fermionic, bosonic, Majorana,
+and spin operators with Wick's theorem, symbolic sums, and matrix
+representations in symmetry-adapted bases. Other packages with overlapping
+scope, described following their documentation as of December 2026:
+
+* [NCAlgebra](https://github.com/NCAlgebra/NC) (Mathematica): general
+  noncommutative algebra with noncommutative multiplication, polynomials,
+  and Gröbner bases.
+* [`sympy.physics.secondquant`](https://docs.sympy.org/latest/modules/physics/secondquant.html)
+  (Python): bosonic and fermionic operators and states, normal ordering,
+  Wick's theorem, and commutators.
+* [OpenFermion](https://github.com/quantumlib/OpenFermion) (Python):
+  fermionic, bosonic, Majorana, and qubit operators, normal ordering, sparse
+  matrices, and Jordan-Wigner and Bravyi-Kitaev transformations, for
+  quantum algorithms that simulate fermionic systems.
+* [QuantumAlgebra.jl](https://github.com/jfeist/QuantumAlgebra.jl) (Julia):
+  bosonic, fermionic, two-level, and spin operators, normal ordering,
+  commutators, vacuum expectation values, sums over indexes, and Heisenberg
+  equations of motion.
+* [QuSpin](https://quspin.github.io/QuSpin/) (Python): numerical exact
+  diagonalization and quantum dynamics of boson, fermion, and spin systems.
+
+## Citation
+
+When publishing work that uses SNEG, please cite both R. Žitko, *Comput.
+Phys. Commun.* **182**, 2259–2264 (2011),
+[doi:10.1016/j.cpc.2011.05.013](https://doi.org/10.1016/j.cpc.2011.05.013),
+and the Zenodo record of the SNEG release you used (all versions:
+[doi:10.5281/zenodo.6470647](https://doi.org/10.5281/zenodo.6470647)).
+
+Machine-readable citation metadata is in [`CITATION.cff`](CITATION.cff).
 
 ## License
 
@@ -205,11 +250,34 @@ The exact-diagonalization example has a separate regression suite:
 wolframscript -file examples/test-diagonalize.m
 ```
 
+The example notebooks and the notebooks in `tests` are generated from
+Markdown sources; see [`examples/README.md`](examples/README.md). Check
+them against their stored outputs with:
+
+```sh
+wolframscript -file examples/build-examples.wl check
+wolframscript -file examples/build-examples.wl tests check
+```
+
+To run both suites and the check of the `tests` notebooks automatically
+before every `git push` (about five minutes), enable the versioned hook once
+per clone:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+`git push --no-verify` skips the hook for a single push.
+
 Build the release paclet with:
 
 ```sh
 wolframscript -file build-paclet.m
 ```
+
+The build runs both regression suites first and stops if one fails. Add
+`notests` to skip them for a documentation-only rebuild. Changes are
+recorded in [`CHANGELOG.md`](CHANGELOG.md).
 
 When preparing a release, update the version and pinned reference links in
 `QUICKREF.md` and `llms.txt`. Check the recipes against the release paclet

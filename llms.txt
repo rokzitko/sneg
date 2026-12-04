@@ -2,7 +2,7 @@
 
 > SNEG is an open-source Wolfram Language package for symbolic second quantization and many-body physics in Mathematica. These references cover the GitHub release SNEG 2.2.1.
 
-Load the GitHub paclet with ``Needs["sneg`"]`` and evaluate `$SnegVersion` in a subsequent cell. Start with the quick reference for runnable examples of fermionic operator algebra, Wick’s theorem, Hubbard model exact diagonalization, and Green’s functions.
+Load the GitHub paclet with ``Needs["sneg`"]`` and evaluate `$SnegVersion` in a subsequent cell. Start with the quick reference for runnable examples of fermionic operator algebra, Wick’s theorem, Hubbard model exact diagonalization, and Green’s functions. SNEG is also in the Wolfram Paclet Repository: `PacletInstall["RokZitko/SNEG"]`, loaded with ``Needs["RokZitko`SNEG`"]``; the functions are then in the context ``RokZitko`SNEG` ``.
 
 ## Start here
 
@@ -30,4 +30,8 @@ Load the GitHub paclet with ``Needs["sneg`"]`` and evaluate `$SnegVersion` in a 
 
 ## Citation
 
-- [R. Žitko, Comput. Phys. Commun. 182, 2259–2264 (2011)](https://doi.org/10.1016/j.cpc.2011.05.013): The software citation for published work.
+When publishing work that uses SNEG, please cite both R. Žitko, Comput. Phys. Commun. 182, 2259–2264 (2011), doi:10.1016/j.cpc.2011.05.013, and the Zenodo record of the SNEG release you used (all versions: doi:10.5281/zenodo.6470647).
+
+- [R. Žitko, Comput. Phys. Commun. 182, 2259–2264 (2011)](https://doi.org/10.1016/j.cpc.2011.05.013): The SNEG article.
+- [Zenodo archive of SNEG releases](https://doi.org/10.5281/zenodo.6470647): Records and DOIs of the individual releases.
+- [Publications using SNEG](https://github.com/rokzitko/sneg/blob/main/PUBLICATIONS.md): Published work that used SNEG, grouped by subject.

@@ -1,7 +1,9 @@
 cff-version: "1.2.0"
 message: >-
-  If you use SNEG, cite the Zenodo record for the release you used.
-  The DOI below identifies SNEG across releases.
+  When publishing work that uses SNEG, please cite both R. Žitko,
+  Comput. Phys. Commun. 182, 2259–2264 (2011),
+  doi:10.1016/j.cpc.2011.05.013, and the Zenodo record of the SNEG
+  release you used (all versions: doi:10.5281/zenodo.6470647).
 title: "SNEG"
 type: software
 abstract: >-

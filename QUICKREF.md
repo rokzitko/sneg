@@ -22,6 +22,8 @@ $SnegVersion
 
 The version check returns `"2.2.1"`. With Mathematica 14.0 or newer, open `paclet:SNEG/guide/SNEG` for the integrated help. For source installation and older Mathematica versions, see the [installation guide](https://github.com/rokzitko/sneg/blob/v2.2.1/README.md#installation).
 
+SNEG is also in the Wolfram Paclet Repository: evaluate `PacletInstall["RokZitko/SNEG"]` and load it with ``Needs["RokZitko`SNEG`"]`` in place of ``Needs["sneg`"]``. The functions are then in the context ``RokZitko`SNEG` ``. Load only one of the two paclets in a kernel session.
+
 ## Operator notation
 
 - Declare an operator family with `snegfermionoperators[c]`. For a spinful level, `c[CR, i, UP]` creates an up-spin electron at level `i` and `c[AN, i, DO]` annihilates a down-spin electron. `c[i]` designates the level in constructors such as `number[c[i]]`.
@@ -95,6 +97,6 @@ The result is `0`. Here `eps` is the level energy relative to the chemical poten
 
 See the [worked examples](https://nrgljubljana.ijs.si/sneg/examples/) and the [SNEG manual](https://nrgljubljana.ijs.si/sneg/sneg-manual.pdf) for full calculations. Report documentation issues with the package version and a minimal Wolfram Language example. [GitHub Issues](https://github.com/rokzitko/sneg/issues)
 
-For published work, cite R. Žitko, *Computer Physics Communications* **182**, 2259–2264 (2011). [SNEG paper](https://doi.org/10.1016/j.cpc.2011.05.013)
+When publishing work that uses SNEG, please cite both R. Žitko, *Comput. Phys. Commun.* **182**, 2259–2264 (2011), [doi:10.1016/j.cpc.2011.05.013](https://doi.org/10.1016/j.cpc.2011.05.013), and the Zenodo record of the SNEG release you used (all versions: [doi:10.5281/zenodo.6470647](https://doi.org/10.5281/zenodo.6470647)).
 
 SNEG documentation project · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

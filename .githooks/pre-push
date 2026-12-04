@@ -1,0 +1,46 @@
+#!/bin/sh
+# Run the SNEG regression suites before a push (about 5 minutes).
+#
+# Enable once per clone:    git config core.hooksPath .githooks
+# Skip for a single push:   git push --no-verify
+#
+# The suites are run on the working tree, which is what a release is built
+# from; commit or stash unrelated changes before pushing.
+
+root=$(git rev-parse --show-toplevel) || exit 1
+cd "$root" || exit 1
+
+if ! command -v wolframscript >/dev/null 2>&1; then
+  echo "pre-push: wolframscript not found; tests not run, push aborted." >&2
+  echo "pre-push: use 'git push --no-verify' to push without testing." >&2
+  exit 1
+fi
+
+for suite in test-sneg.m examples/test-diagonalize.m; do
+  echo "pre-push: running $suite"
+  log=$(mktemp) || exit 1
+  # Git passes the pushed refs on standard input; keep them away from the kernel.
+  if wolframscript -file "$suite" >"$log" 2>&1 </dev/null; then
+    grep '^Passed:' "$log" | tail -n 1
+    rm -f "$log"
+  else
+    tail -n 40 "$log"
+    rm -f "$log"
+    echo "pre-push: $suite failed; push aborted." >&2
+    exit 1
+  fi
+done
+
+# Notebooks of comparisons in tests/, each evaluated in a fresh kernel and
+# compared with its stored outputs.
+echo "pre-push: checking the notebooks in tests"
+log=$(mktemp) || exit 1
+if wolframscript -file examples/build-examples.wl tests check >"$log" 2>&1 </dev/null; then
+  tail -n 1 "$log"
+  rm -f "$log"
+else
+  tail -n 40 "$log"
+  rm -f "$log"
+  echo "pre-push: check of the tests notebooks failed; push aborted." >&2
+  exit 1
+fi

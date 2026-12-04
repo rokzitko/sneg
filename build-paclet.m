@@ -6,10 +6,12 @@ fail[message_] := (
   Exit[1]
 );
 
-publisher = Replace[Rest[$ScriptCommandLine], {
+(* "notests" skips the regression suites, e.g. for a documentation-only rebuild. *)
+runTests = !MemberQ[Rest[$ScriptCommandLine], "notests"];
+publisher = Replace[DeleteCases[Rest[$ScriptCommandLine], "notests"], {
   {} -> None,
   {"publisher", id_String} /; StringMatchQ[id, RegularExpression["[A-Za-z][A-Za-z0-9]*"]] :> id,
-  _ :> fail["Usage: wolframscript -file build-paclet.m [publisher PublisherID]"]
+  _ :> fail["Usage: wolframscript -file build-paclet.m [notests] [publisher PublisherID]"]
 }];
 repositoryBuild = StringQ[publisher];
 outputDirectory = If[repositoryBuild, FileNameJoin[{buildDirectory, "wolfram", publisher}], buildDirectory];
@@ -35,6 +37,23 @@ If[pacletVersion =!= packageVersion,
     "Paclet version " <> pacletVersion <>
     " does not match package version " <> packageVersion
   ]
+];
+
+(* Regression suites. A paclet is not built from a tree with failing tests.
+   Both suites load sneg.m relative to the repository root. *)
+If[runTests,
+  Scan[Function[suite,
+    Print["Running ", suite, " ..."];
+    tests = RunProcess[{"wolframscript", "-file", suite}, ProcessDirectory -> repoRoot];
+    If[tests["ExitCode"] =!= 0,
+      Print[tests["StandardOutput"]];
+      Print[tests["StandardError"]];
+      fail["Regression suite " <> suite <> " failed"]
+    ];
+    Print[StringRiffle[StringCases[tests["StandardOutput"],
+      RegularExpression["(?m)^Passed: .*$"]], "\n"]]],
+    {"test-sneg.m", FileNameJoin[{"examples", "test-diagonalize.m"}]}],
+  Print["Regression suites skipped (notests)."]
 ];
 
 (* Documentation source notebooks from doc/src (examples cached in doc/cache). *)
