@@ -1,285 +1,140 @@
-(* Content-type: application/vnd.wolfram.mathematica *)
-
-(*** Wolfram Notebook File ***)
-(* http://www.wolfram.com/nb *)
-
-(* CreatedBy='Mathematica 8.0' *)
-
-(*CacheID: 234*)
-(* Internal cache information:
-NotebookFileLineBreakTest
-NotebookFileLineBreakTest
-NotebookDataPosition[       157,          7]
-NotebookDataLength[      9324,        277]
-NotebookOptionsPosition[      8312,        241]
-NotebookOutlinePosition[      8749,        258]
-CellTagsIndexPosition[      8706,        255]
-WindowFrame->Normal*)
-
-(* Beginning of Notebook Content *)
-Notebook[{
-
-Cell[CellGroupData[{
-Cell[BoxData[
- RowBox[{
-  RowBox[{"<<", "sneg`"}], ";"}]], "Input",
- CellChangeTimes->{{3.6665034472145023`*^9, 3.666503451167548*^9}}],
-
-Cell[BoxData["\<\"sneg 1.244 Copyright (C) 2015 Rok Zitko\"\>"], "Print",
- CellChangeTimes->{3.666503451660288*^9, 3.666504345035215*^9, 
-  3.666504438325584*^9, 3.666504846933547*^9, 3.6665049271786957`*^9}]
-}, Open  ]],
-
-Cell[BoxData[{
- RowBox[{
-  RowBox[{
-   RowBox[{"paraQ", "[", 
-    RowBox[{"op_", "/;", 
-     RowBox[{"IntegerQ", "[", 
-      RowBox[{"paraN", "[", "op", "]"}], "]"}]}], "]"}], ":=", "True"}], 
-  ";"}], "\[IndentingNewLine]", 
- RowBox[{
-  RowBox[{
-   RowBox[{"paraQ", "[", "_", "]"}], "=", "False"}], ";"}]}], "Input",
- CellChangeTimes->{{3.666503918968845*^9, 3.666503995523404*^9}}],
-
-Cell[BoxData[{
- RowBox[{
-  RowBox[{
-   RowBox[{
-    RowBox[{"snegOrderedQ", "[", 
-     RowBox[{
-      RowBox[{"x1", ":", 
-       RowBox[{"op_", "[", "___", "]"}]}], ",", 
-      RowBox[{"x2", ":", 
-       RowBox[{"op_", "[", "___", "]"}]}]}], "]"}], "/;", 
-    RowBox[{"paraQ", "[", "op", "]"}]}], ":=", 
-   RowBox[{"OrderedQ", "[", 
-    RowBox[{"{", 
-     RowBox[{"x1", ",", "x2"}], "}"}], "]"}]}], 
-  ";"}], "\[IndentingNewLine]", 
- RowBox[{
-  RowBox[{
-   RowBox[{
-    RowBox[{"nc", "[", 
-     RowBox[{"a___", ",", 
-      RowBox[{"x1", ":", 
-       RowBox[{"op_", "[", "k1__", "]"}]}], ",", 
-      RowBox[{"x2", ":", 
-       RowBox[{"op_", "[", "k2__", "]"}]}], ",", "b___"}], "]"}], "/;", 
-    RowBox[{"(", 
-     RowBox[{
-      RowBox[{"paraQ", "[", "op", "]"}], "&&", 
-      RowBox[{"!", 
-       RowBox[{"snegOrderedQ", "[", 
-        RowBox[{"x1", ",", "x2"}], "]"}]}]}], ")"}]}], ":=", 
-   RowBox[{
-    RowBox[{"-", 
-     RowBox[{"Exp", "[", 
-      RowBox[{"2", "\[Pi]", " ", 
-       RowBox[{"I", "/", 
-        RowBox[{"paraN", "[", "op", "]"}]}]}], "]"}]}], 
-    RowBox[{"nc", "[", 
-     RowBox[{"a", ",", "x2", ",", "x1", ",", "b"}], "]"}]}]}], 
-  ";"}], "\[IndentingNewLine]", 
- RowBox[{
-  RowBox[{
-   RowBox[{
-    RowBox[{"nc", "[", 
-     RowBox[{"a___", ",", 
-      RowBox[{"x", ":", 
-       RowBox[{"Longest", "[", 
-        RowBox[{
-         RowBox[{"(", 
-          RowBox[{"w", ":", 
-           RowBox[{"op_", "[", "c___", "]"}]}], ")"}], ".."}], "]"}]}], ",", 
-      "b___"}], "]"}], "/;", 
-    RowBox[{
-     RowBox[{"paraQ", "[", "op", "]"}], "&&", 
-     RowBox[{
-      RowBox[{"Length", "[", 
-       RowBox[{"{", "x", "}"}], "]"}], "\[GreaterEqual]", 
-      RowBox[{"paraN", "[", "op", "]"}]}]}]}], ":=", 
-   RowBox[{"nc", "[", 
-    RowBox[{"a", ",", 
-     RowBox[{"pow", "[", 
-      RowBox[{"w", ",", 
-       RowBox[{
-        RowBox[{"Length", "[", 
-         RowBox[{"{", "x", "}"}], "]"}], "-", 
-        RowBox[{"paraN", "[", "op", "]"}]}], ",", "b"}], "]"}]}], "]"}]}], 
-  ";"}]}], "Input",
- CellChangeTimes->{{3.666503457171666*^9, 3.666503542019327*^9}, {
-  3.666503904385948*^9, 3.666503913977146*^9}, {3.6665040087404346`*^9, 
-  3.6665040215180817`*^9}, {3.666504177989682*^9, 3.6665042245081*^9}, {
-  3.666504282632886*^9, 3.666504335120056*^9}, {3.6665043667941236`*^9, 
-  3.666504368897497*^9}, {3.666504428365135*^9, 3.666504429883795*^9}, {
-  3.666504820038278*^9, 3.6665048309220247`*^9}, {3.666504884774001*^9, 
-  3.666504885644331*^9}}],
-
-Cell[BoxData[
- RowBox[{
-  RowBox[{
-   RowBox[{"paraN", "[", "a", "]"}], "=", "3"}], ";"}]], "Input",
- CellChangeTimes->{{3.6665040317337427`*^9, 3.6665040457654953`*^9}}],
-
-Cell[CellGroupData[{
-
-Cell[BoxData[{
- RowBox[{"nc", "[", 
-  RowBox[{
-   RowBox[{"a", "[", "1", "]"}], ",", 
-   RowBox[{"a", "[", "2", "]"}]}], "]"}], "\[IndentingNewLine]", 
- RowBox[{"nc", "[", 
-  RowBox[{
-   RowBox[{"a", "[", "2", "]"}], ",", 
-   RowBox[{"a", "[", "1", "]"}]}], "]"}]}], "Input",
- CellChangeTimes->{{3.6665040478801947`*^9, 3.66650405418158*^9}}],
-
-Cell[BoxData[
- RowBox[{
-  RowBox[{"a", "[", "1", "]"}], 
-  StyleBox["\[CenterDot]",
-   FontColor->RGBColor[0, 1, 0]], 
-  RowBox[{"a", "[", "2", "]"}]}]], "Output",
- CellChangeTimes->{{3.666504050046063*^9, 3.666504054381734*^9}, 
-   3.666504227907896*^9, 3.666504312877899*^9, {3.666504347898066*^9, 
-   3.666504371732997*^9}, 3.666504441108745*^9, 3.666504851604129*^9, 
-   3.666504887621931*^9, 3.6665049279531393`*^9}],
-
-Cell[BoxData[
- RowBox[{
-  RowBox[{"-", 
-   SuperscriptBox["\[ExponentialE]", 
-    FractionBox[
-     RowBox[{"2", " ", "\[ImaginaryI]", " ", "\[Pi]"}], "3"]]}], " ", 
-  RowBox[{
-   RowBox[{"a", "[", "1", "]"}], 
-   StyleBox["\[CenterDot]",
-    FontColor->RGBColor[0, 1, 0]], 
-   RowBox[{"a", "[", "2", "]"}]}]}]], "Output",
- CellChangeTimes->{{3.666504050046063*^9, 3.666504054381734*^9}, 
-   3.666504227907896*^9, 3.666504312877899*^9, {3.666504347898066*^9, 
-   3.666504371732997*^9}, 3.666504441108745*^9, 3.666504851604129*^9, 
-   3.666504887621931*^9, 3.666504927962679*^9}]
-}, Open  ]],
-
-Cell[CellGroupData[{
-
-Cell[BoxData[{
- RowBox[{"pow", "[", 
-  RowBox[{
-   RowBox[{"a", "[", "1", "]"}], ",", "0"}], "]"}], "\[IndentingNewLine]", 
- RowBox[{"pow", "[", 
-  RowBox[{
-   RowBox[{"a", "[", "1", "]"}], ",", "1"}], "]"}], "\[IndentingNewLine]", 
- RowBox[{"pow", "[", 
-  RowBox[{
-   RowBox[{"a", "[", "1", "]"}], ",", "2"}], "]"}], "\[IndentingNewLine]", 
- RowBox[{"pow", "[", 
-  RowBox[{
-   RowBox[{"a", "[", "1", "]"}], ",", "3"}], "]"}], "\[IndentingNewLine]", 
- RowBox[{"pow", "[", 
-  RowBox[{
-   RowBox[{"a", "[", "1", "]"}], ",", "4"}], "]"}], "\[IndentingNewLine]", 
- RowBox[{"pow", "[", 
-  RowBox[{
-   RowBox[{"a", "[", "1", "]"}], ",", "5"}], "]"}], "\[IndentingNewLine]", 
- RowBox[{"pow", "[", 
-  RowBox[{
-   RowBox[{"a", "[", "1", "]"}], ",", "6"}], "]"}]}], "Input",
- CellChangeTimes->{{3.6665042288725367`*^9, 3.6665042417247133`*^9}, {
-  3.666504893935708*^9, 3.6665049124289007`*^9}}],
-
-Cell[BoxData["1"], "Output",
- CellChangeTimes->{{3.66650423204394*^9, 3.666504242096745*^9}, {
-   3.666504350298737*^9, 3.666504372428111*^9}, 3.6665044415917187`*^9, 
-   3.666504852652349*^9, {3.6665048882328243`*^9, 3.6665049280088787`*^9}}],
-
-Cell[BoxData[
- RowBox[{"a", "[", "1", "]"}]], "Output",
- CellChangeTimes->{{3.66650423204394*^9, 3.666504242096745*^9}, {
-   3.666504350298737*^9, 3.666504372428111*^9}, 3.6665044415917187`*^9, 
-   3.666504852652349*^9, {3.6665048882328243`*^9, 3.6665049280149107`*^9}}],
-
-Cell[BoxData[
- RowBox[{
-  RowBox[{"a", "[", "1", "]"}], 
-  StyleBox["\[CenterDot]",
-   FontColor->RGBColor[0, 1, 0]], 
-  RowBox[{"a", "[", "1", "]"}]}]], "Output",
- CellChangeTimes->{{3.66650423204394*^9, 3.666504242096745*^9}, {
-   3.666504350298737*^9, 3.666504372428111*^9}, 3.6665044415917187`*^9, 
-   3.666504852652349*^9, {3.6665048882328243`*^9, 3.666504928018297*^9}}],
-
-Cell[BoxData["1"], "Output",
- CellChangeTimes->{{3.66650423204394*^9, 3.666504242096745*^9}, {
-   3.666504350298737*^9, 3.666504372428111*^9}, 3.6665044415917187`*^9, 
-   3.666504852652349*^9, {3.6665048882328243`*^9, 3.666504928021785*^9}}],
-
-Cell[BoxData[
- RowBox[{"a", "[", "1", "]"}]], "Output",
- CellChangeTimes->{{3.66650423204394*^9, 3.666504242096745*^9}, {
-   3.666504350298737*^9, 3.666504372428111*^9}, 3.6665044415917187`*^9, 
-   3.666504852652349*^9, {3.6665048882328243`*^9, 3.666504928025433*^9}}],
-
-Cell[BoxData[
- RowBox[{
-  RowBox[{"a", "[", "1", "]"}], 
-  StyleBox["\[CenterDot]",
-   FontColor->RGBColor[0, 1, 0]], 
-  RowBox[{"a", "[", "1", "]"}]}]], "Output",
- CellChangeTimes->{{3.66650423204394*^9, 3.666504242096745*^9}, {
-   3.666504350298737*^9, 3.666504372428111*^9}, 3.6665044415917187`*^9, 
-   3.666504852652349*^9, {3.6665048882328243`*^9, 3.666504928029108*^9}}],
-
-Cell[BoxData["1"], "Output",
- CellChangeTimes->{{3.66650423204394*^9, 3.666504242096745*^9}, {
-   3.666504350298737*^9, 3.666504372428111*^9}, 3.6665044415917187`*^9, 
-   3.666504852652349*^9, {3.6665048882328243`*^9, 3.6665049280327044`*^9}}]
-}, Open  ]]
-},
-WindowSize->{740, 862},
-WindowMargins->{{209, Automatic}, {Automatic, 43}},
-PrivateNotebookOptions->{"VersionedStylesheet"->{"Default.nb"[8.] -> False}},
-FrontEndVersion->"10.4 for Mac OS X x86 (32-bit, 64-bit Kernel) (February 25, \
-2016)",
-StyleDefinitions->"Default.nb"
-]
-(* End of Notebook Content *)
-
-(* Internal cache information *)
-(*CellTagsOutline
-CellTagsIndex->{}
-*)
-(*CellTagsIndex
-CellTagsIndex->{}
-*)
-(*NotebookFileOutline
-Notebook[{
-Cell[CellGroupData[{
-Cell[579, 22, 135, 3, 28, "Input"],
-Cell[717, 27, 208, 2, 22, "Print"]
-}, Open  ]],
-Cell[940, 32, 383, 11, 46, "Input"],
-Cell[1326, 45, 2465, 72, 97, "Input"],
-Cell[3794, 119, 170, 4, 28, "Input"],
-Cell[CellGroupData[{
-Cell[3989, 127, 342, 9, 46, "Input"],
-Cell[4334, 138, 421, 9, 28, "Output"],
-Cell[4758, 149, 578, 14, 39, "Output"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[5373, 168, 885, 23, 131, "Input"],
-Cell[6261, 193, 243, 3, 28, "Output"],
-Cell[6507, 198, 270, 4, 28, "Output"],
-Cell[6780, 204, 376, 8, 28, "Output"],
-Cell[7159, 214, 241, 3, 28, "Output"],
-Cell[7403, 219, 268, 4, 28, "Output"],
-Cell[7674, 225, 376, 8, 28, "Output"],
-Cell[8053, 235, 243, 3, 28, "Output"]
-}, Open  ]]
-}
-]
-*)
-
+Notebook[{Cell["A parafermion algebra defined by transformation rules", 
+   "Title"], Cell["Start a fresh Mathematica kernel with SNEG installed. \
+Evaluate the cells in order.", "Text"], 
+  Cell[BoxData[RowBox[{"Needs", "[", "\"sneg`\"", "]"}]], "Input"], 
+  Cell[TextData[{"Operator algebras that are not built into SNEG can be \
+defined by rules for ", Cell[BoxData[StyleBox["nc", "TI"]], "InlineFormula"], 
+     ". This example defines ", Cell[BoxData[FormBox[SubscriptBox["Z", "N"], 
+        TraditionalForm]], "InlineFormula"], " parafermion operators ", 
+     Cell[BoxData[FormBox[SubscriptBox["a", "j"], TraditionalForm]], 
+      "InlineFormula"], " with"}], "Text"], 
+  Cell[TextData[{Cell[BoxData[FormBox[RowBox[{SubscriptBox["a", "j"], 
+          SubscriptBox["a", "k"], "=", "\[Omega]", "\[ThinSpace]", 
+          SubscriptBox["a", "k"], SubscriptBox["a", "j"], 
+          "\[MediumSpace]\[MediumSpace]", "(", "j", "<", "k", ")", ",", 
+          "\[MediumSpace]\[MediumSpace]\[MediumSpace]\[MediumSpace]", 
+          SubsuperscriptBox["a", "j", "N"], "=", "1", ",", 
+          "\[MediumSpace]\[MediumSpace]\[MediumSpace]\[MediumSpace]", 
+          "\[Omega]", "=", SuperscriptBox["e", 
+           RowBox[{"2", StyleBox["\[Pi]i", FontSlant -> "Italic"], "/", 
+             "N"}]], "."}], TraditionalForm]], "InlineFormula"]}], "Text", 
+   TextAlignment -> Center], 
+  Cell[TextData[{"A symbol ", Cell[BoxData[StyleBox["op", "TI"]], 
+      "InlineFormula"], " is a parafermion operator if ", 
+     Cell[BoxData[RowBox[{StyleBox["paraN", "TI"], "[", StyleBox["op", "TI"], 
+         "]"}]], "InlineFormula"], " is an integer ", 
+     Cell[BoxData[FormBox["N", TraditionalForm]], "InlineFormula"], ":"}], 
+   "Text"], 
+  Cell[BoxData[
+    {RowBox[{RowBox[{RowBox[{"paraQ", "[", RowBox[{"op_", " ", "/;", " ", 
+             RowBox[{"IntegerQ", "[", RowBox[{"paraN", "[", "op", "]"}], 
+               "]"}]}], "]"}], " ", ":=", " ", "True"}], ";"}], "\n", 
+     RowBox[{RowBox[{RowBox[{"paraQ", "[", "_", "]"}], " ", "=", " ", 
+         "False"}], ";"}]}], "Input", CellLabel -> "In[1]:="], 
+  Cell[TextData[{"The first rule brings the operators into the order of their \
+indexes, the second removes ", Cell[BoxData[FormBox["N", TraditionalForm]], 
+      "InlineFormula"], " equal adjacent operators:"}], "Text"], 
+  Cell[BoxData[
+    {RowBox[{RowBox[{RowBox[{RowBox[{"snegOrderedQ", "[", 
+             RowBox[{RowBox[{"x1", " ", ":", " ", RowBox[{"op_", "[", "___", 
+                   "]"}]}], ",", " ", RowBox[{"x2", " ", ":", " ", 
+                 RowBox[{"op_", "[", "___", "]"}]}]}], "]"}], " ", "/;", " ", 
+           RowBox[{"paraQ", "[", "op", "]"}]}], " ", ":=", " ", 
+         RowBox[{"OrderedQ", "[", RowBox[{"{", RowBox[{"x1", ",", " ", 
+               "x2"}], "}"}], "]"}]}], ";"}], "\n", 
+     RowBox[{RowBox[{RowBox[{RowBox[{"nc", "[", RowBox[{"a___", ",", " ", 
+               RowBox[{"x1", " ", ":", " ", RowBox[{"op_", "[", "k1__", 
+                   "]"}]}], ",", " ", RowBox[{"x2", " ", ":", " ", 
+                 RowBox[{"op_", "[", "k2__", "]"}]}], ",", " ", "b___"}], 
+             "]"}], " ", "/;", " ", RowBox[{"(", RowBox[{RowBox[{"paraQ", 
+                 "[", "op", "]"}], " ", "&&", " ", RowBox[{"!", " ", 
+                 RowBox[{"snegOrderedQ", "[", RowBox[{"x1", ",", " ", "x2"}], 
+                   "]"}]}]}], ")"}]}], " ", ":=", "\n", "  ", 
+         RowBox[{RowBox[{"Exp", "[", RowBox[{RowBox[{"-", "2"}], " ", "Pi", 
+               " ", RowBox[{"I", "/", RowBox[{"paraN", "[", "op", "]"}]}]}], 
+             "]"}], " ", RowBox[{"nc", "[", RowBox[{"a", ",", " ", "x2", ",", 
+               " ", "x1", ",", " ", "b"}], "]"}]}]}], ";"}], "\n", 
+     RowBox[{RowBox[{RowBox[{RowBox[{"nc", "[", RowBox[{"a___", ",", " ", 
+               RowBox[{"x", " ", ":", " ", RowBox[{"Longest", "[", 
+                   RowBox[{RowBox[{"(", RowBox[{"w", " ", ":", " ", RowBox[
+                          {"op_", "[", "c___", "]"}]}], ")"}], " ", ".."}], 
+                   "]"}]}], ",", " ", "b___"}], "]"}], " ", "/;", " ", 
+           RowBox[{RowBox[{"paraQ", "[", "op", "]"}], " ", "&&", " ", 
+             RowBox[{RowBox[{"Length", "[", RowBox[{"{", "x", "}"}], "]"}], 
+               " ", ">=", " ", RowBox[{"paraN", "[", "op", "]"}]}]}]}], " ", 
+         ":=", "\n", "  ", RowBox[{"nc", "[", RowBox[{"a", ",", " ", 
+             RowBox[{"pow", "[", RowBox[{"w", ",", " ", RowBox[
+                  {RowBox[{"Length", "[", RowBox[{"{", "x", "}"}], "]"}], 
+                   " ", "-", " ", RowBox[{"paraN", "[", "op", "]"}]}]}], 
+               "]"}], ",", " ", "b"}], "]"}]}], ";"}]}], "Input", 
+   CellLabel -> "In[3]:="], 
+  Cell[TextData[{"For ", Cell[BoxData[FormBox[RowBox[{"N", "=", "3"}], 
+        TraditionalForm]], "InlineFormula"], ":"}], "Text"], 
+  Cell[CellGroupData[
+    {Cell[BoxData[{RowBox[{RowBox[{RowBox[{"paraN", "[", "a", "]"}], " ", 
+            "=", " ", "3"}], ";"}], "\n", RowBox[{"nc", "[", 
+          RowBox[{RowBox[{"a", "[", "1", "]"}], ",", " ", 
+            RowBox[{"a", "[", "2", "]"}]}], "]"}], "\n", 
+        RowBox[{"nc", "[", RowBox[{RowBox[{"a", "[", "2", "]"}], ",", " ", 
+            RowBox[{"a", "[", "1", "]"}]}], "]"}]}], "Input", 
+      CellLabel -> "In[6]:="], 
+     Cell[BoxData[RowBox[{RowBox[{"a", "[", "1", "]"}], 
+         StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
+         RowBox[{"a", "[", "2", "]"}]}]], "Output", CellLabel -> "Out[7]="], 
+     Cell[BoxData[RowBox[{SuperscriptBox["\[ExponentialE]", 
+          RowBox[{"-", FractionBox[RowBox[{"2", " ", "\[ImaginaryI]", " ", 
+               "\[Pi]"}], "3"]}]], " ", RowBox[{RowBox[{"a", "[", "1", "]"}], 
+           StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
+           RowBox[{"a", "[", "2", "]"}]}]}]], "Output", 
+      CellLabel -> "Out[8]="]}, Open]], 
+  Cell[TextData[{"Powers of an operator are periodic with the period ", 
+     Cell[BoxData[FormBox["N", TraditionalForm]], "InlineFormula"], ":"}], 
+   "Text"], Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{"Table", "[", RowBox[
+          {RowBox[{"pow", "[", RowBox[{RowBox[{"a", "[", "1", "]"}], ",", 
+               " ", "n"}], "]"}], ",", " ", RowBox[
+            {"{", RowBox[{"n", ",", " ", "0", ",", " ", "6"}], "}"}]}], 
+         "]"}]], "Input", CellLabel -> "In[9]:="], 
+     Cell[BoxData[RowBox[{"{", RowBox[{"1", ",", RowBox[{"a", "[", "1", 
+             "]"}], ",", RowBox[{RowBox[{"a", "[", "1", "]"}], 
+             StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
+             RowBox[{"a", "[", "1", "]"}]}], ",", "1", ",", 
+           RowBox[{"a", "[", "1", "]"}], ",", RowBox[
+            {RowBox[{"a", "[", "1", "]"}], StyleBox["\[CenterDot]", 
+              FontColor -> RGBColor[0, 1, 0]], RowBox[{"a", "[", "1", 
+               "]"}]}], ",", "1"}], "}"}]], "Output", 
+      CellLabel -> "Out[9]="]}, Open]], 
+  Cell[TextData[{"Since ", 
+     Cell[BoxData[FormBox[RowBox[{SubsuperscriptBox["a", "1", "3"], "=", 
+          "1"}], TraditionalForm]], "InlineFormula"], ", it commutes with ", 
+     Cell[BoxData[FormBox[SubscriptBox["a", "2"], TraditionalForm]], 
+      "InlineFormula"], ":"}], "Text"], 
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{"{", RowBox[{RowBox[{"nc", "[", 
+             RowBox[{RowBox[{"a", "[", "1", "]"}], ",", " ", RowBox[
+                {"a", "[", "1", "]"}], ",", " ", RowBox[{"a", "[", "1", 
+                 "]"}], ",", " ", RowBox[{"a", "[", "2", "]"}]}], "]"}], ",", 
+           " ", RowBox[{"nc", "[", RowBox[{RowBox[{"a", "[", "2", "]"}], ",", 
+               " ", RowBox[{"a", "[", "1", "]"}], ",", " ", RowBox[
+                {"a", "[", "1", "]"}], ",", " ", RowBox[{"a", "[", "1", 
+                 "]"}]}], "]"}]}], "}"}]], "Input", CellLabel -> "In[10]:="], 
+     Cell[BoxData[RowBox[{"{", RowBox[{RowBox[{"a", "[", "2", "]"}], ",", 
+           RowBox[{"a", "[", "2", "]"}]}], "}"}]], "Output", 
+      CellLabel -> "Out[10]="]}, Open]], 
+  Cell[TextData[{"For ", Cell[BoxData[FormBox[RowBox[{"N", "=", "2"}], 
+        TraditionalForm]], "InlineFormula"], 
+     " the rules give anticommuting operators with unit square:"}], "Text"], 
+  Cell[CellGroupData[
+    {Cell[BoxData[{RowBox[{RowBox[{RowBox[{"paraN", "[", "m", "]"}], " ", 
+            "=", " ", "2"}], ";"}], "\n", 
+        RowBox[{"{", RowBox[{RowBox[{RowBox[{"nc", "[", RowBox[
+                 {RowBox[{"m", "[", "2", "]"}], ",", " ", RowBox[{"m", "[", 
+                    "1", "]"}]}], "]"}], " ", "+", " ", RowBox[{"nc", "[", 
+                RowBox[{RowBox[{"m", "[", "1", "]"}], ",", " ", RowBox[
+                   {"m", "[", "2", "]"}]}], "]"}]}], ",", " ", 
+            RowBox[{"nc", "[", RowBox[{RowBox[{"m", "[", "1", "]"}], ",", 
+                " ", RowBox[{"m", "[", "1", "]"}]}], "]"}]}], "}"}]}], 
+      "Input", CellLabel -> "In[11]:="], 
+     Cell[BoxData[RowBox[{"{", RowBox[{"0", ",", "1"}], "}"}]], "Output", 
+      CellLabel -> "Out[12]="]}, Open]]}, StyleDefinitions -> "Default.nb", 
+ WindowTitle -> "A parafermion algebra defined by transformation rules"]

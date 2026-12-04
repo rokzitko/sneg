@@ -20,6 +20,7 @@ ReferenceNotebook::usage = "ReferenceNotebook[doc, cache] gives the source noteb
 GuideNotebook::usage = "GuideNotebook[doc] gives the source notebook of a guide page.";
 TechNoteNotebook::usage = "TechNoteNotebook[doc, cache] gives the source notebook of a tech note.";
 StudyNotebook::usage = "StudyNotebook[doc, cache, chapter] builds a stand-alone notebook from a chapter case study and its cached results.";
+ExampleNotebook::usage = "ExampleNotebook[doc, cache] builds a stand-alone notebook for the examples directory from a Markdown source and its cached results.";
 TeXExampleBlocks::usage = "TeXExampleBlocks[text] gives the code blocks \\begin{wl} ... \\end{wl} of a manual chapter as {code, reset} pairs; the lines are numbered continuously.";
 RunExamples::usage = "RunExamples[{<|\"Name\" -> name, \"File\" -> source, \"Cache\" -> cache|>, ...}] evaluates the examples of the pages with run-examples.wl in parallel kernels and gives True if all succeeded.";
 $DocPages::usage = "$DocPages is an association of the documented pages, e.g. \"nc\" -> \"paclet:SNEG/ref/nc\".";
@@ -602,6 +603,16 @@ StudyNotebook[doc_, cache_, chapter_String] := Block[{$cache = cache}, Module[{c
     Cell["Start a fresh Mathematica kernel with SNEG installed. Evaluate the cells in order.", "Text"],
     Cell[BoxData[codeBoxes["Needs[\"sneg`\"]"]], "Input"]}, cells,
     {Cell["Source: Second Quantization with SNEG, SNEG documentation project. Licensed under Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/).", "Text"]}],
+    StyleDefinitions -> "Default.nb", WindowTitle -> doc["Title"]]]];
+
+(* Notebooks in examples/, built by examples/build-examples.wl. The source
+   has a title line and a body without "## " sections. *)
+ExampleNotebook[doc_, cache_] := Block[{$cache = cache}, Module[{cells},
+  cells = techCells[doc["Intro"]];
+  If[$cache =!= {}, fail["unused outputs in ", doc["Title"]]];
+  Notebook[Join[{Cell[doc["Title"], "Title"],
+    Cell["Start a fresh Mathematica kernel with SNEG installed. Evaluate the cells in order.", "Text"],
+    Cell[BoxData[codeBoxes["Needs[\"sneg`\"]"]], "Input"]}, cells],
     StyleDefinitions -> "Default.nb", WindowTitle -> doc["Title"]]]];
 
 (* ::Section:: *)

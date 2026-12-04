@@ -1,0 +1,851 @@
+Notebook[{Cell["Formatted output of operator expressions", "Title"], 
+  Cell["Start a fresh Mathematica kernel with SNEG installed. Evaluate the \
+cells in order.", "Text"], 
+  Cell[BoxData[RowBox[{"Needs", "[", "\"sneg`\"", "]"}]], "Input"], 
+  Cell[TextData[{"Original notebook: Rok Zitko, Mar 2007."}], "Text"], 
+  Cell[BoxData[RowBox[{"snegfermionoperators", "[", 
+      RowBox[{"c", ",", " ", "f"}], "]"}]], "Input", CellLabel -> "In[1]:="], 
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{"nc", "[", RowBox[{"a", ",", " ", "b"}], "]"}]], 
+      "Input", CellLabel -> "In[2]:="], 
+     Cell[BoxData[RowBox[{"a", StyleBox["\[CenterDot]", 
+          FontColor -> RGBColor[0, 1, 0]], "b"}]], "Output", 
+      CellLabel -> "Out[2]="]}, Open]], 
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{"c", "[", RowBox[{"CR", ",", " ", "UP"}], "]"}]], 
+      "Input", CellLabel -> "In[3]:="], 
+     Cell[BoxData[TagBox[StyleBox[TemplateBox[
+          {"c", RowBox[{TagBox[StyleBox["\"\[UpArrow]\"", FontColor -> 
+                RGBColor[1, 0, 0]], StyleForm[#1, FontColor -> RGBColor[1, 0, 
+                  0]] & ]}], "\"\[Dagger]\""}, "Subsuperscript", 
+          SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+         ScriptBaselineShifts -> {1, 1}], DisplayForm]], "Output", 
+      CellLabel -> "Out[3]="]}, Open]], 
+  Cell[CellGroupData[
+    {Cell[BoxData[{RowBox[{"c", "[", RowBox[{"CR", ",", " ", "UP"}], "]"}], 
+        "\n", RowBox[{"c", "[", RowBox[{"CR", ",", " ", "DO"}], "]"}], "\n", 
+        RowBox[{"c", "[", RowBox[{"AN", ",", " ", "UP"}], "]"}], "\n", 
+        RowBox[{"c", "[", RowBox[{"AN", ",", " ", "DO"}], "]"}], "\n", 
+        RowBox[{"c", "[", RowBox[{"x", ",", " ", "y"}], "]"}], "\n", 
+        RowBox[{"c", "[", RowBox[{"x", ",", " ", "1", ",", " ", "y"}], "]"}], 
+        "\n", RowBox[{"c", "[", RowBox[{"CR", ",", " ", "y"}], "]"}], "\n", 
+        RowBox[{"c", "[", RowBox[{"AN", ",", " ", "y"}], "]"}]}], "Input", 
+      CellLabel -> "In[4]:="], 
+     Cell[BoxData[TagBox[StyleBox[TemplateBox[
+          {"c", RowBox[{TagBox[StyleBox["\"\[UpArrow]\"", FontColor -> 
+                RGBColor[1, 0, 0]], StyleForm[#1, FontColor -> RGBColor[1, 0, 
+                  0]] & ]}], "\"\[Dagger]\""}, "Subsuperscript", 
+          SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+         ScriptBaselineShifts -> {1, 1}], DisplayForm]], "Output", 
+      CellLabel -> "Out[4]="], 
+     Cell[BoxData[TagBox[StyleBox[TemplateBox[
+          {"c", RowBox[{TagBox[StyleBox["\"\[DownArrow]\"", FontColor -> 
+                RGBColor[0, 0, 1]], StyleForm[#1, FontColor -> RGBColor[0, 0, 
+                  1]] & ]}], "\"\[Dagger]\""}, "Subsuperscript", 
+          SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+         ScriptBaselineShifts -> {1, 1}], DisplayForm]], "Output", 
+      CellLabel -> "Out[5]="], 
+     Cell[BoxData[TagBox[StyleBox[TemplateBox[
+          {"c", RowBox[{TagBox[StyleBox["\"\[UpArrow]\"", FontColor -> 
+                RGBColor[1, 0, 0]], StyleForm[#1, FontColor -> RGBColor[1, 0, 
+                  0]] & ]}], "\"\""}, "Subsuperscript", 
+          SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+         ScriptBaselineShifts -> {1, 1}], DisplayForm]], "Output", 
+      CellLabel -> "Out[6]="], 
+     Cell[BoxData[TagBox[StyleBox[TemplateBox[
+          {"c", RowBox[{TagBox[StyleBox["\"\[DownArrow]\"", FontColor -> 
+                RGBColor[0, 0, 1]], StyleForm[#1, FontColor -> RGBColor[0, 0, 
+                  1]] & ]}], "\"\""}, "Subsuperscript", 
+          SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+         ScriptBaselineShifts -> {1, 1}], DisplayForm]], "Output", 
+      CellLabel -> "Out[7]="], 
+     Cell[BoxData[TagBox[RowBox[{"c", "[", RowBox[{"x", "y"}], "]"}], 
+        DisplayForm]], "Output", CellLabel -> "Out[8]="], 
+     Cell[BoxData[TagBox[RowBox[{"c", "[", RowBox[{"x", "1", "y"}], "]"}], 
+        DisplayForm]], "Output", CellLabel -> "Out[9]="], 
+     Cell[BoxData[TagBox[StyleBox[TemplateBox[{"c", RowBox[{"y"}], 
+           "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
+           SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+         ScriptBaselineShifts -> {1, 1}], DisplayForm]], "Output", 
+      CellLabel -> "Out[10]="], 
+     Cell[BoxData[TagBox[StyleBox[TemplateBox[{"c", RowBox[{"y"}], "\"\""}, 
+          "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
+         ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> {1, 1}], 
+        DisplayForm]], "Output", CellLabel -> "Out[11]="]}, Open]], 
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{"2", " ", RowBox[{"c", "[", 
+           RowBox[{"CR", ",", " ", "UP"}], "]"}]}]], "Input", 
+      CellLabel -> "In[12]:="], 
+     Cell[BoxData[RowBox[{"2", " ", TagBox[StyleBox[TemplateBox[
+            {"c", RowBox[{TagBox[StyleBox["\"\[UpArrow]\"", FontColor -> 
+                  RGBColor[1, 0, 0]], StyleForm[#1, FontColor -> RGBColor[1, 
+                    0, 0]] & ]}], "\"\[Dagger]\""}, "Subsuperscript", 
+            SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+           ScriptBaselineShifts -> {1, 1}], DisplayForm]}]], "Output", 
+      CellLabel -> "Out[12]="]}, Open]], 
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{RowBox[{"-", "2"}], " ", 
+         RowBox[{"nc", "[", RowBox[{RowBox[{"c", "[", RowBox[{"CR", ",", " ", 
+                 "UP"}], "]"}], ",", " ", RowBox[{"c", "[", RowBox[
+                {"CR", ",", " ", "DO"}], "]"}]}], "]"}]}]], "Input", 
+      CellLabel -> "In[13]:="], 
+     Cell[BoxData[RowBox[{"2", " ", RowBox[
+          {TagBox[StyleBox[TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                   "\"\[DownArrow]\"", FontColor -> RGBColor[0, 0, 1]], 
+                  StyleForm[#1, FontColor -> RGBColor[0, 0, 1]] & ]}], 
+               "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
+               SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+             ScriptBaselineShifts -> {1, 1}], DisplayForm], 
+           StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
+           TagBox[StyleBox[TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                   "\"\[UpArrow]\"", FontColor -> RGBColor[1, 0, 0]], 
+                  StyleForm[#1, FontColor -> RGBColor[1, 0, 0]] & ]}], 
+               "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
+               SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+             ScriptBaselineShifts -> {1, 1}], DisplayForm]}]}]], "Output", 
+      CellLabel -> "Out[13]="]}, Open]], 
+  Cell[CellGroupData[
+    {Cell[BoxData[{RowBox[{"-", RowBox[{"nc", "[", 
+            RowBox[{RowBox[{"c", "[", RowBox[{"CR", ",", " ", "UP"}], "]"}], 
+              ",", " ", RowBox[{"c", "[", RowBox[{"CR", ",", " ", "DO"}], 
+                "]"}]}], "]"}]}], "\n", 
+        RowBox[{RowBox[{"-", RowBox[{"(", RowBox[{"x", " ", "+", " ", "y"}], 
+              ")"}]}], " ", RowBox[{"nc", "[", RowBox[
+             {RowBox[{"c", "[", RowBox[{"CR", ",", " ", "UP"}], "]"}], ",", 
+              " ", RowBox[{"c", "[", RowBox[{"CR", ",", " ", "DO"}], "]"}]}], 
+            "]"}]}], "\n", RowBox[{"%", " ", "//", " ", "Simplify"}], "\n", 
+        RowBox[{RowBox[{"(", RowBox[{"x", " ", "+", " ", "y"}], ")"}], " ", 
+          RowBox[{"nc", "[", RowBox[{RowBox[{"c", "[", RowBox[{"CR", ",", 
+                  " ", "DO"}], "]"}], ",", " ", RowBox[{"c", "[", 
+                RowBox[{"CR", ",", " ", "UP"}], "]"}]}], "]"}]}]}], "Input", 
+      CellLabel -> "In[14]:="], 
+     Cell[BoxData[RowBox[{TagBox[StyleBox[TemplateBox[
+            {"c", RowBox[{TagBox[StyleBox["\"\[DownArrow]\"", FontColor -> 
+                  RGBColor[0, 0, 1]], StyleForm[#1, FontColor -> RGBColor[0, 
+                    0, 1]] & ]}], "\"\[Dagger]\""}, "Subsuperscript", 
+            SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+           ScriptBaselineShifts -> {1, 1}], DisplayForm], 
+         StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
+         TagBox[StyleBox[TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                 "\"\[UpArrow]\"", FontColor -> RGBColor[1, 0, 0]], 
+                StyleForm[#1, FontColor -> RGBColor[1, 0, 0]] & ]}], 
+             "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
+             SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+           ScriptBaselineShifts -> {1, 1}], DisplayForm]}]], "Output", 
+      CellLabel -> "Out[14]="], 
+     Cell[BoxData[RowBox[{"-", RowBox[{"(", RowBox[
+            {RowBox[{"(", RowBox[{RowBox[{"-", "x"}], "-", "y"}], ")"}], " ", 
+             RowBox[{TagBox[StyleBox[TemplateBox[{"c", RowBox[
+                    {TagBox[StyleBox["\"\[DownArrow]\"", FontColor -> 
+                        RGBColor[0, 0, 1]], StyleForm[#1, FontColor -> 
+                         RGBColor[0, 0, 1]] & ]}], "\"\[Dagger]\""}, 
+                  "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
+                 ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> {1, 1}], 
+                DisplayForm], StyleBox["\[CenterDot]", FontColor -> 
+                 RGBColor[0, 1, 0]], TagBox[StyleBox[TemplateBox[
+                  {"c", RowBox[{TagBox[StyleBox["\"\[UpArrow]\"", 
+                       FontColor -> RGBColor[1, 0, 0]], StyleForm[#1, 
+                        FontColor -> RGBColor[1, 0, 0]] & ]}], 
+                   "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
+                   SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                 ScriptBaselineShifts -> {1, 1}], DisplayForm]}]}], ")"}]}]], 
+      "Output", CellLabel -> "Out[15]="], 
+     Cell[BoxData[RowBox[{RowBox[{"(", RowBox[{"x", "+", "y"}], ")"}], " ", 
+         RowBox[{TagBox[StyleBox[TemplateBox[{"c", RowBox[
+                {TagBox[StyleBox["\"\[DownArrow]\"", FontColor -> RGBColor[0, 
+                     0, 1]], StyleForm[#1, FontColor -> RGBColor[0, 0, 
+                      1]] & ]}], "\"\[Dagger]\""}, "Subsuperscript", 
+              SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+             ScriptBaselineShifts -> {1, 1}], DisplayForm], 
+           StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
+           TagBox[StyleBox[TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                   "\"\[UpArrow]\"", FontColor -> RGBColor[1, 0, 0]], 
+                  StyleForm[#1, FontColor -> RGBColor[1, 0, 0]] & ]}], 
+               "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
+               SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+             ScriptBaselineShifts -> {1, 1}], DisplayForm]}]}]], "Output", 
+      CellLabel -> "Out[16]="], 
+     Cell[BoxData[RowBox[{RowBox[{"(", RowBox[{"x", "+", "y"}], ")"}], " ", 
+         RowBox[{TagBox[StyleBox[TemplateBox[{"c", RowBox[
+                {TagBox[StyleBox["\"\[DownArrow]\"", FontColor -> RGBColor[0, 
+                     0, 1]], StyleForm[#1, FontColor -> RGBColor[0, 0, 
+                      1]] & ]}], "\"\[Dagger]\""}, "Subsuperscript", 
+              SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+             ScriptBaselineShifts -> {1, 1}], DisplayForm], 
+           StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
+           TagBox[StyleBox[TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                   "\"\[UpArrow]\"", FontColor -> RGBColor[1, 0, 0]], 
+                  StyleForm[#1, FontColor -> RGBColor[1, 0, 0]] & ]}], 
+               "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
+               SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+             ScriptBaselineShifts -> {1, 1}], DisplayForm]}]}]], "Output", 
+      CellLabel -> "Out[17]="]}, Open]], 
+  Cell[CellGroupData[
+    {Cell[BoxData[{RowBox[{RowBox[{"(", RowBox[{"2", " ", "-", " ", "x"}], 
+            ")"}], " ", RowBox[{"nc", "[", RowBox[{RowBox[{"c", "[", 
+                RowBox[{"CR", ",", " ", "DO"}], "]"}], ",", " ", 
+              RowBox[{"c", "[", RowBox[{"CR", ",", " ", "UP"}], "]"}]}], 
+            "]"}]}], "\n", RowBox[
+         {RowBox[{"(", RowBox[{"x", " ", "-", " ", "2"}], ")"}], " ", 
+          RowBox[{"nc", "[", RowBox[{RowBox[{"c", "[", RowBox[{"CR", ",", 
+                  " ", "DO"}], "]"}], ",", " ", RowBox[{"c", "[", 
+                RowBox[{"CR", ",", " ", "UP"}], "]"}]}], "]"}]}], "\n", 
+        RowBox[{RowBox[{"%", " ", "+", " ", "%%"}], " ", "//", " ", 
+          "Expand"}]}], "Input", CellLabel -> "In[18]:="], 
+     Cell[BoxData[RowBox[{RowBox[{"(", RowBox[{"2", "-", "x"}], ")"}], " ", 
+         RowBox[{TagBox[StyleBox[TemplateBox[{"c", RowBox[
+                {TagBox[StyleBox["\"\[DownArrow]\"", FontColor -> RGBColor[0, 
+                     0, 1]], StyleForm[#1, FontColor -> RGBColor[0, 0, 
+                      1]] & ]}], "\"\[Dagger]\""}, "Subsuperscript", 
+              SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+             ScriptBaselineShifts -> {1, 1}], DisplayForm], 
+           StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
+           TagBox[StyleBox[TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                   "\"\[UpArrow]\"", FontColor -> RGBColor[1, 0, 0]], 
+                  StyleForm[#1, FontColor -> RGBColor[1, 0, 0]] & ]}], 
+               "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
+               SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+             ScriptBaselineShifts -> {1, 1}], DisplayForm]}]}]], "Output", 
+      CellLabel -> "Out[18]="], 
+     Cell[BoxData[RowBox[{RowBox[{"(", RowBox[{RowBox[{"-", "2"}], "+", 
+             "x"}], ")"}], " ", RowBox[
+          {TagBox[StyleBox[TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                   "\"\[DownArrow]\"", FontColor -> RGBColor[0, 0, 1]], 
+                  StyleForm[#1, FontColor -> RGBColor[0, 0, 1]] & ]}], 
+               "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
+               SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+             ScriptBaselineShifts -> {1, 1}], DisplayForm], 
+           StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
+           TagBox[StyleBox[TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                   "\"\[UpArrow]\"", FontColor -> RGBColor[1, 0, 0]], 
+                  StyleForm[#1, FontColor -> RGBColor[1, 0, 0]] & ]}], 
+               "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
+               SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+             ScriptBaselineShifts -> {1, 1}], DisplayForm]}]}]], "Output", 
+      CellLabel -> "Out[19]="], Cell[BoxData["0"], "Output", 
+      CellLabel -> "Out[20]="]}, Open]], 
+  Cell[CellGroupData[
+    {Cell[BoxData[{RowBox[{"c", "[", RowBox[{"CR", ",", " ", "k", ",", " ", 
+            "UP"}], "]"}], "\n", RowBox[{"c", "[", 
+          RowBox[{"CR", ",", " ", "k", ",", " ", "DO"}], "]"}], "\n", 
+        RowBox[{"c", "[", RowBox[{"AN", ",", " ", "k", ",", " ", "UP"}], 
+          "]"}], "\n", RowBox[{"c", "[", RowBox[{"AN", ",", " ", "k", ",", 
+            " ", "DO"}], "]"}], "\n", RowBox[{"c", "[", 
+          RowBox[{"CR", ",", " ", "k", ",", " ", "x"}], "]"}], "\n", 
+        RowBox[{"c", "[", RowBox[{"AN", ",", " ", "k", ",", " ", "x"}], 
+          "]"}]}], "Input", CellLabel -> "In[21]:="], 
+     Cell[BoxData[TagBox[StyleBox[TemplateBox[
+          {"c", RowBox[{"k", TagBox[StyleBox["\"\[UpArrow]\"", FontColor -> 
+                RGBColor[1, 0, 0]], StyleForm[#1, FontColor -> RGBColor[1, 0, 
+                  0]] & ]}], "\"\[Dagger]\""}, "Subsuperscript", 
+          SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+         ScriptBaselineShifts -> {1, 1}], DisplayForm]], "Output", 
+      CellLabel -> "Out[21]="], 
+     Cell[BoxData[TagBox[StyleBox[TemplateBox[
+          {"c", RowBox[{"k", TagBox[StyleBox["\"\[DownArrow]\"", FontColor -> 
+                RGBColor[0, 0, 1]], StyleForm[#1, FontColor -> RGBColor[0, 0, 
+                  1]] & ]}], "\"\[Dagger]\""}, "Subsuperscript", 
+          SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+         ScriptBaselineShifts -> {1, 1}], DisplayForm]], "Output", 
+      CellLabel -> "Out[22]="], 
+     Cell[BoxData[TagBox[StyleBox[TemplateBox[
+          {"c", RowBox[{"k", TagBox[StyleBox["\"\[UpArrow]\"", FontColor -> 
+                RGBColor[1, 0, 0]], StyleForm[#1, FontColor -> RGBColor[1, 0, 
+                  0]] & ]}], "\"\""}, "Subsuperscript", 
+          SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+         ScriptBaselineShifts -> {1, 1}], DisplayForm]], "Output", 
+      CellLabel -> "Out[23]="], 
+     Cell[BoxData[TagBox[StyleBox[TemplateBox[
+          {"c", RowBox[{"k", TagBox[StyleBox["\"\[DownArrow]\"", FontColor -> 
+                RGBColor[0, 0, 1]], StyleForm[#1, FontColor -> RGBColor[0, 0, 
+                  1]] & ]}], "\"\""}, "Subsuperscript", 
+          SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+         ScriptBaselineShifts -> {1, 1}], DisplayForm]], "Output", 
+      CellLabel -> "Out[24]="], 
+     Cell[BoxData[TagBox[StyleBox[TemplateBox[{"c", RowBox[{"k", "x"}], 
+           "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
+           SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+         ScriptBaselineShifts -> {1, 1}], DisplayForm]], "Output", 
+      CellLabel -> "Out[25]="], 
+     Cell[BoxData[TagBox[StyleBox[TemplateBox[{"c", RowBox[{"k", "x"}], 
+           "\"\""}, "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
+         ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> {1, 1}], 
+        DisplayForm]], "Output", CellLabel -> "Out[26]="]}, Open]], 
+  Cell[CellGroupData[
+    {Cell[BoxData[{RowBox[{"c", "[", RowBox[{"CR", ",", " ", "k", ",", " ", 
+            "l", ",", " ", "UP"}], "]"}], "\n", 
+        RowBox[{"c", "[", RowBox[{"CR", ",", " ", "k", ",", " ", "l", ",", 
+            " ", "DO"}], "]"}], "\n", RowBox[{"c", "[", 
+          RowBox[{"AN", ",", " ", "k", ",", " ", "l", ",", " ", "UP"}], 
+          "]"}], "\n", RowBox[{"c", "[", RowBox[{"AN", ",", " ", "k", ",", 
+            " ", "l", ",", " ", "DO"}], "]"}]}], "Input", 
+      CellLabel -> "In[27]:="], 
+     Cell[BoxData[TagBox[StyleBox[TemplateBox[
+          {"c", RowBox[{"k", "l", TagBox[StyleBox["\"\[UpArrow]\"", 
+               FontColor -> RGBColor[1, 0, 0]], StyleForm[#1, FontColor -> 
+                 RGBColor[1, 0, 0]] & ]}], "\"\[Dagger]\""}, 
+          "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
+         ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> {1, 1}], 
+        DisplayForm]], "Output", CellLabel -> "Out[27]="], 
+     Cell[BoxData[TagBox[StyleBox[TemplateBox[
+          {"c", RowBox[{"k", "l", TagBox[StyleBox["\"\[DownArrow]\"", 
+               FontColor -> RGBColor[0, 0, 1]], StyleForm[#1, FontColor -> 
+                 RGBColor[0, 0, 1]] & ]}], "\"\[Dagger]\""}, 
+          "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
+         ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> {1, 1}], 
+        DisplayForm]], "Output", CellLabel -> "Out[28]="], 
+     Cell[BoxData[TagBox[StyleBox[TemplateBox[
+          {"c", RowBox[{"k", "l", TagBox[StyleBox["\"\[UpArrow]\"", 
+               FontColor -> RGBColor[1, 0, 0]], StyleForm[#1, FontColor -> 
+                 RGBColor[1, 0, 0]] & ]}], "\"\""}, "Subsuperscript", 
+          SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+         ScriptBaselineShifts -> {1, 1}], DisplayForm]], "Output", 
+      CellLabel -> "Out[29]="], 
+     Cell[BoxData[TagBox[StyleBox[TemplateBox[
+          {"c", RowBox[{"k", "l", TagBox[StyleBox["\"\[DownArrow]\"", 
+               FontColor -> RGBColor[0, 0, 1]], StyleForm[#1, FontColor -> 
+                 RGBColor[0, 0, 1]] & ]}], "\"\""}, "Subsuperscript", 
+          SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+         ScriptBaselineShifts -> {1, 1}], DisplayForm]], "Output", 
+      CellLabel -> "Out[30]="]}, Open]], 
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{"spinspin", "[", RowBox[{RowBox[{"c", "[", "]"}], 
+           ",", " ", RowBox[{"f", "[", "]"}]}], "]"}]], "Input", 
+      CellLabel -> "In[31]:="], 
+     Cell[BoxData[RowBox[{FractionBox["1", "4"], " ", 
+         RowBox[{"(", RowBox[{RowBox[{"-", RowBox[{"(", RowBox[
+                  {TagBox[StyleBox[TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                          "\"\[DownArrow]\"", FontColor -> RGBColor[0, 0, 
+                          1]], StyleForm[#1, FontColor -> RGBColor[0, 0, 
+                          1]] & ]}], "\"\[Dagger]\""}, "Subsuperscript", 
+                      SyntaxForm -> SubsuperscriptBox], 
+                     ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> 
+                      {1, 1}], DisplayForm], StyleBox["\[CenterDot]", 
+                    FontColor -> RGBColor[0, 1, 0]], TagBox[StyleBox[
+                     TemplateBox[{"f", RowBox[{TagBox[StyleBox[
+                          "\"\[DownArrow]\"", FontColor -> RGBColor[0, 0, 
+                          1]], StyleForm[#1, FontColor -> RGBColor[0, 0, 
+                          1]] & ]}], "\"\[Dagger]\""}, "Subsuperscript", 
+                      SyntaxForm -> SubsuperscriptBox], 
+                     ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> 
+                      {1, 1}], DisplayForm], StyleBox["\[CenterDot]", 
+                    FontColor -> RGBColor[0, 1, 0]], TagBox[StyleBox[
+                     TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                          "\"\[DownArrow]\"", FontColor -> RGBColor[0, 0, 
+                          1]], StyleForm[#1, FontColor -> RGBColor[0, 0, 
+                          1]] & ]}], "\"\""}, "Subsuperscript", SyntaxForm -> 
+                       SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                     ScriptBaselineShifts -> {1, 1}], DisplayForm], 
+                   StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
+                   TagBox[StyleBox[TemplateBox[{"f", RowBox[{TagBox[StyleBox[
+                          "\"\[DownArrow]\"", FontColor -> RGBColor[0, 0, 
+                          1]], StyleForm[#1, FontColor -> RGBColor[0, 0, 
+                          1]] & ]}], "\"\""}, "Subsuperscript", SyntaxForm -> 
+                       SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                     ScriptBaselineShifts -> {1, 1}], DisplayForm]}], 
+                 ")"}]}], "+", RowBox[{TagBox[StyleBox[TemplateBox[
+                  {"c", RowBox[{TagBox[StyleBox["\"\[DownArrow]\"", 
+                       FontColor -> RGBColor[0, 0, 1]], StyleForm[#1, 
+                        FontColor -> RGBColor[0, 0, 1]] & ]}], 
+                   "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
+                   SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                 ScriptBaselineShifts -> {1, 1}], DisplayForm], StyleBox[
+                "\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], TagBox[
+                StyleBox[TemplateBox[{"f", RowBox[{TagBox[StyleBox[
+                       "\"\[UpArrow]\"", FontColor -> RGBColor[1, 0, 0]], 
+                      StyleForm[#1, FontColor -> RGBColor[1, 0, 0]] & ]}], 
+                   "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
+                   SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                 ScriptBaselineShifts -> {1, 1}], DisplayForm], StyleBox[
+                "\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], TagBox[
+                StyleBox[TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                       "\"\[DownArrow]\"", FontColor -> RGBColor[0, 0, 1]], 
+                      StyleForm[#1, FontColor -> RGBColor[0, 0, 1]] & ]}], 
+                   "\"\""}, "Subsuperscript", SyntaxForm -> 
+                   SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                 ScriptBaselineShifts -> {1, 1}], DisplayForm], StyleBox[
+                "\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], TagBox[
+                StyleBox[TemplateBox[{"f", RowBox[{TagBox[StyleBox[
+                       "\"\[UpArrow]\"", FontColor -> RGBColor[1, 0, 0]], 
+                      StyleForm[#1, FontColor -> RGBColor[1, 0, 0]] & ]}], 
+                   "\"\""}, "Subsuperscript", SyntaxForm -> 
+                   SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                 ScriptBaselineShifts -> {1, 1}], DisplayForm]}], "-", 
+             RowBox[{"2", " ", RowBox[{TagBox[StyleBox[TemplateBox[
+                    {"c", RowBox[{TagBox[StyleBox["\"\[DownArrow]\"", 
+                         FontColor -> RGBColor[0, 0, 1]], StyleForm[#1, 
+                          FontColor -> RGBColor[0, 0, 1]] & ]}], 
+                     "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
+                     SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                   ScriptBaselineShifts -> {1, 1}], DisplayForm], 
+                 StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
+                 TagBox[StyleBox[TemplateBox[{"f", RowBox[{TagBox[StyleBox[
+                         "\"\[UpArrow]\"", FontColor -> RGBColor[1, 0, 0]], 
+                        StyleForm[#1, FontColor -> RGBColor[1, 0, 0]] & ]}], 
+                     "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
+                     SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                   ScriptBaselineShifts -> {1, 1}], DisplayForm], 
+                 StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
+                 TagBox[StyleBox[TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                         "\"\[UpArrow]\"", FontColor -> RGBColor[1, 0, 0]], 
+                        StyleForm[#1, FontColor -> RGBColor[1, 0, 0]] & ]}], 
+                     "\"\""}, "Subsuperscript", SyntaxForm -> 
+                     SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                   ScriptBaselineShifts -> {1, 1}], DisplayForm], 
+                 StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
+                 TagBox[StyleBox[TemplateBox[{"f", RowBox[{TagBox[StyleBox[
+                         "\"\[DownArrow]\"", FontColor -> RGBColor[0, 0, 1]], 
+                        StyleForm[#1, FontColor -> RGBColor[0, 0, 1]] & ]}], 
+                     "\"\""}, "Subsuperscript", SyntaxForm -> 
+                     SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                   ScriptBaselineShifts -> {1, 1}], DisplayForm]}]}], "-", 
+             RowBox[{"2", " ", RowBox[{TagBox[StyleBox[TemplateBox[
+                    {"c", RowBox[{TagBox[StyleBox["\"\[UpArrow]\"", 
+                         FontColor -> RGBColor[1, 0, 0]], StyleForm[#1, 
+                          FontColor -> RGBColor[1, 0, 0]] & ]}], 
+                     "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
+                     SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                   ScriptBaselineShifts -> {1, 1}], DisplayForm], 
+                 StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
+                 TagBox[StyleBox[TemplateBox[{"f", RowBox[{TagBox[StyleBox[
+                         "\"\[DownArrow]\"", FontColor -> RGBColor[0, 0, 1]], 
+                        StyleForm[#1, FontColor -> RGBColor[0, 0, 1]] & ]}], 
+                     "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
+                     SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                   ScriptBaselineShifts -> {1, 1}], DisplayForm], 
+                 StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
+                 TagBox[StyleBox[TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                         "\"\[DownArrow]\"", FontColor -> RGBColor[0, 0, 1]], 
+                        StyleForm[#1, FontColor -> RGBColor[0, 0, 1]] & ]}], 
+                     "\"\""}, "Subsuperscript", SyntaxForm -> 
+                     SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                   ScriptBaselineShifts -> {1, 1}], DisplayForm], 
+                 StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
+                 TagBox[StyleBox[TemplateBox[{"f", RowBox[{TagBox[StyleBox[
+                         "\"\[UpArrow]\"", FontColor -> RGBColor[1, 0, 0]], 
+                        StyleForm[#1, FontColor -> RGBColor[1, 0, 0]] & ]}], 
+                     "\"\""}, "Subsuperscript", SyntaxForm -> 
+                     SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                   ScriptBaselineShifts -> {1, 1}], DisplayForm]}]}], "+", 
+             RowBox[{TagBox[StyleBox[TemplateBox[{"c", RowBox[
+                    {TagBox[StyleBox["\"\[UpArrow]\"", FontColor -> RGBColor[
+                         1, 0, 0]], StyleForm[#1, FontColor -> RGBColor[1, 0, 
+                          0]] & ]}], "\"\[Dagger]\""}, "Subsuperscript", 
+                  SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 
+                  1, ScriptBaselineShifts -> {1, 1}], DisplayForm], StyleBox[
+                "\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], TagBox[
+                StyleBox[TemplateBox[{"f", RowBox[{TagBox[StyleBox[
+                       "\"\[DownArrow]\"", FontColor -> RGBColor[0, 0, 1]], 
+                      StyleForm[#1, FontColor -> RGBColor[0, 0, 1]] & ]}], 
+                   "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
+                   SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                 ScriptBaselineShifts -> {1, 1}], DisplayForm], StyleBox[
+                "\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], TagBox[
+                StyleBox[TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                       "\"\[UpArrow]\"", FontColor -> RGBColor[1, 0, 0]], 
+                      StyleForm[#1, FontColor -> RGBColor[1, 0, 0]] & ]}], 
+                   "\"\""}, "Subsuperscript", SyntaxForm -> 
+                   SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                 ScriptBaselineShifts -> {1, 1}], DisplayForm], StyleBox[
+                "\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], TagBox[
+                StyleBox[TemplateBox[{"f", RowBox[{TagBox[StyleBox[
+                       "\"\[DownArrow]\"", FontColor -> RGBColor[0, 0, 1]], 
+                      StyleForm[#1, FontColor -> RGBColor[0, 0, 1]] & ]}], 
+                   "\"\""}, "Subsuperscript", SyntaxForm -> 
+                   SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                 ScriptBaselineShifts -> {1, 1}], DisplayForm]}], "-", 
+             RowBox[{TagBox[StyleBox[TemplateBox[{"c", RowBox[
+                    {TagBox[StyleBox["\"\[UpArrow]\"", FontColor -> RGBColor[
+                         1, 0, 0]], StyleForm[#1, FontColor -> RGBColor[1, 0, 
+                          0]] & ]}], "\"\[Dagger]\""}, "Subsuperscript", 
+                  SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 
+                  1, ScriptBaselineShifts -> {1, 1}], DisplayForm], StyleBox[
+                "\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], TagBox[
+                StyleBox[TemplateBox[{"f", RowBox[{TagBox[StyleBox[
+                       "\"\[UpArrow]\"", FontColor -> RGBColor[1, 0, 0]], 
+                      StyleForm[#1, FontColor -> RGBColor[1, 0, 0]] & ]}], 
+                   "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
+                   SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                 ScriptBaselineShifts -> {1, 1}], DisplayForm], StyleBox[
+                "\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], TagBox[
+                StyleBox[TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                       "\"\[UpArrow]\"", FontColor -> RGBColor[1, 0, 0]], 
+                      StyleForm[#1, FontColor -> RGBColor[1, 0, 0]] & ]}], 
+                   "\"\""}, "Subsuperscript", SyntaxForm -> 
+                   SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                 ScriptBaselineShifts -> {1, 1}], DisplayForm], StyleBox[
+                "\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], TagBox[
+                StyleBox[TemplateBox[{"f", RowBox[{TagBox[StyleBox[
+                       "\"\[UpArrow]\"", FontColor -> RGBColor[1, 0, 0]], 
+                      StyleForm[#1, FontColor -> RGBColor[1, 0, 0]] & ]}], 
+                   "\"\""}, "Subsuperscript", SyntaxForm -> 
+                   SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                 ScriptBaselineShifts -> {1, 1}], DisplayForm]}]}], ")"}]}]], 
+      "Output", CellLabel -> "Out[31]="]}, Open]], 
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{"H", " ", "=", " ", 
+         RowBox[{RowBox[{"\[Delta]", " ", RowBox[{"number", "[", RowBox[
+                {"c", "[", "]"}], "]"}]}], " ", "+", " ", 
+           RowBox[{RowBox[{"U", "/", "2"}], " ", RowBox[{"pow", "[", RowBox[
+                {RowBox[{RowBox[{"number", "[", RowBox[{"c", "[", "]"}], 
+                     "]"}], " ", "-", " ", "1"}], ",", " ", "2"}], 
+               "]"}]}]}]}]], "Input", CellLabel -> "In[32]:="], 
+     Cell[BoxData[RowBox[{RowBox[{"\[Delta]", " ", 
+           RowBox[{"(", RowBox[{RowBox[{TagBox[StyleBox[TemplateBox[
+                    {"c", RowBox[{TagBox[StyleBox["\"\[DownArrow]\"", 
+                         FontColor -> RGBColor[0, 0, 1]], StyleForm[#1, 
+                          FontColor -> RGBColor[0, 0, 1]] & ]}], 
+                     "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
+                     SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                   ScriptBaselineShifts -> {1, 1}], DisplayForm], 
+                 StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
+                 TagBox[StyleBox[TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                         "\"\[DownArrow]\"", FontColor -> RGBColor[0, 0, 1]], 
+                        StyleForm[#1, FontColor -> RGBColor[0, 0, 1]] & ]}], 
+                     "\"\""}, "Subsuperscript", SyntaxForm -> 
+                     SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                   ScriptBaselineShifts -> {1, 1}], DisplayForm]}], "+", 
+               RowBox[{TagBox[StyleBox[TemplateBox[{"c", RowBox[
+                      {TagBox[StyleBox["\"\[UpArrow]\"", FontColor -> 
+                          RGBColor[1, 0, 0]], StyleForm[#1, FontColor -> 
+                          RGBColor[1, 0, 0]] & ]}], "\"\[Dagger]\""}, 
+                    "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
+                   ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> 
+                    {1, 1}], DisplayForm], StyleBox["\[CenterDot]", 
+                  FontColor -> RGBColor[0, 1, 0]], TagBox[StyleBox[
+                   TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                         "\"\[UpArrow]\"", FontColor -> RGBColor[1, 0, 0]], 
+                        StyleForm[#1, FontColor -> RGBColor[1, 0, 0]] & ]}], 
+                     "\"\""}, "Subsuperscript", SyntaxForm -> 
+                     SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                   ScriptBaselineShifts -> {1, 1}], DisplayForm]}]}], 
+             ")"}]}], "+", RowBox[{FractionBox["1", "2"], " ", "U", " ", 
+           RowBox[{"(", RowBox[{"1", "-", RowBox[{TagBox[StyleBox[TemplateBox[
+                    {"c", RowBox[{TagBox[StyleBox["\"\[DownArrow]\"", 
+                         FontColor -> RGBColor[0, 0, 1]], StyleForm[#1, 
+                          FontColor -> RGBColor[0, 0, 1]] & ]}], 
+                     "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
+                     SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                   ScriptBaselineShifts -> {1, 1}], DisplayForm], 
+                 StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
+                 TagBox[StyleBox[TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                         "\"\[DownArrow]\"", FontColor -> RGBColor[0, 0, 1]], 
+                        StyleForm[#1, FontColor -> RGBColor[0, 0, 1]] & ]}], 
+                     "\"\""}, "Subsuperscript", SyntaxForm -> 
+                     SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                   ScriptBaselineShifts -> {1, 1}], DisplayForm]}], "-", 
+               RowBox[{TagBox[StyleBox[TemplateBox[{"c", RowBox[
+                      {TagBox[StyleBox["\"\[UpArrow]\"", FontColor -> 
+                          RGBColor[1, 0, 0]], StyleForm[#1, FontColor -> 
+                          RGBColor[1, 0, 0]] & ]}], "\"\[Dagger]\""}, 
+                    "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
+                   ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> 
+                    {1, 1}], DisplayForm], StyleBox["\[CenterDot]", 
+                  FontColor -> RGBColor[0, 1, 0]], TagBox[StyleBox[
+                   TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                         "\"\[UpArrow]\"", FontColor -> RGBColor[1, 0, 0]], 
+                        StyleForm[#1, FontColor -> RGBColor[1, 0, 0]] & ]}], 
+                     "\"\""}, "Subsuperscript", SyntaxForm -> 
+                     SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                   ScriptBaselineShifts -> {1, 1}], DisplayForm]}], "-", 
+               RowBox[{"2", " ", RowBox[{TagBox[StyleBox[TemplateBox[
+                      {"c", RowBox[{TagBox[StyleBox["\"\[DownArrow]\"", 
+                          FontColor -> RGBColor[0, 0, 1]], StyleForm[#1, 
+                          FontColor -> RGBColor[0, 0, 1]] & ]}], 
+                       "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
+                       SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                     ScriptBaselineShifts -> {1, 1}], DisplayForm], 
+                   StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
+                   TagBox[StyleBox[TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                          "\"\[UpArrow]\"", FontColor -> RGBColor[1, 0, 0]], 
+                          StyleForm[#1, FontColor -> RGBColor[1, 0, 
+                          0]] & ]}], "\"\[Dagger]\""}, "Subsuperscript", 
+                      SyntaxForm -> SubsuperscriptBox], 
+                     ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> 
+                      {1, 1}], DisplayForm], StyleBox["\[CenterDot]", 
+                    FontColor -> RGBColor[0, 1, 0]], TagBox[StyleBox[
+                     TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                          "\"\[DownArrow]\"", FontColor -> RGBColor[0, 0, 
+                          1]], StyleForm[#1, FontColor -> RGBColor[0, 0, 
+                          1]] & ]}], "\"\""}, "Subsuperscript", SyntaxForm -> 
+                       SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                     ScriptBaselineShifts -> {1, 1}], DisplayForm], 
+                   StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
+                   TagBox[StyleBox[TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                          "\"\[UpArrow]\"", FontColor -> RGBColor[1, 0, 0]], 
+                          StyleForm[#1, FontColor -> RGBColor[1, 0, 
+                          0]] & ]}], "\"\""}, "Subsuperscript", SyntaxForm -> 
+                       SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                     ScriptBaselineShifts -> {1, 1}], DisplayForm]}]}]}], 
+             ")"}]}]}]], "Output", CellLabel -> "Out[32]="]}, Open]], 
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{"2", " ", RowBox[{"vc", "[", 
+           RowBox[{"0", ",", " ", "0"}], "]"}]}]], "Input", 
+      CellLabel -> "In[33]:="], Cell[BoxData[InterpretationBox[
+        RowBox[{"2", TagBox[RowBox[{TagBox[StyleBox[
+               "\"\[LeftDoubleBracketingBar]\"", FontColor -> RGBColor[0, 1, 
+                 0]], StyleForm[#1, FontColor -> RGBColor[0, 1, 0]] & ], 
+             TagBox[StyleBox["\"\[EmptyRectangle]\"", FontColor -> 
+                RGBColor[1, 0, 0]], StyleForm[#1, FontColor -> RGBColor[1, 0, 
+                  0]] & ], TagBox[StyleBox["\"\[EmptyRectangle]\"", 
+               FontColor -> RGBColor[0, 0, 1]], StyleForm[#1, FontColor -> 
+                 RGBColor[0, 0, 1]] & ], TagBox[StyleBox[
+               "\"\[RightAngleBracket]\"", FontColor -> RGBColor[0, 1, 0]], 
+              StyleForm[#1, FontColor -> RGBColor[0, 1, 0]] & ]}], 
+           DisplayForm]}], 2*Sneg`vc[0, 0]]], "Output", 
+      CellLabel -> "Out[33]="]}, Open]], 
+  Cell[CellGroupData[
+    {Cell[BoxData[{RowBox[{"1", " ", "-", " ", RowBox[{"number", "[", 
+            RowBox[{"c", "[", "]"}], "]"}]}], "\n", 
+        RowBox[{"1", " ", "-", " ", RowBox[{"2", " ", 
+            RowBox[{"number", "[", RowBox[{"c", "[", "]"}], "]"}]}]}]}], 
+      "Input", CellLabel -> "In[34]:="], 
+     Cell[BoxData[RowBox[{"1", "-", RowBox[
+          {TagBox[StyleBox[TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                   "\"\[DownArrow]\"", FontColor -> RGBColor[0, 0, 1]], 
+                  StyleForm[#1, FontColor -> RGBColor[0, 0, 1]] & ]}], 
+               "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
+               SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+             ScriptBaselineShifts -> {1, 1}], DisplayForm], 
+           StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
+           TagBox[StyleBox[TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                   "\"\[DownArrow]\"", FontColor -> RGBColor[0, 0, 1]], 
+                  StyleForm[#1, FontColor -> RGBColor[0, 0, 1]] & ]}], 
+               "\"\""}, "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
+             ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> {1, 1}], 
+            DisplayForm]}], "-", RowBox[
+          {TagBox[StyleBox[TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                   "\"\[UpArrow]\"", FontColor -> RGBColor[1, 0, 0]], 
+                  StyleForm[#1, FontColor -> RGBColor[1, 0, 0]] & ]}], 
+               "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
+               SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+             ScriptBaselineShifts -> {1, 1}], DisplayForm], 
+           StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
+           TagBox[StyleBox[TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                   "\"\[UpArrow]\"", FontColor -> RGBColor[1, 0, 0]], 
+                  StyleForm[#1, FontColor -> RGBColor[1, 0, 0]] & ]}], 
+               "\"\""}, "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
+             ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> {1, 1}], 
+            DisplayForm]}]}]], "Output", CellLabel -> "Out[34]="], 
+     Cell[BoxData[RowBox[{"1", "-", RowBox[{"2", " ", 
+           RowBox[{"(", RowBox[{RowBox[{TagBox[StyleBox[TemplateBox[
+                    {"c", RowBox[{TagBox[StyleBox["\"\[DownArrow]\"", 
+                         FontColor -> RGBColor[0, 0, 1]], StyleForm[#1, 
+                          FontColor -> RGBColor[0, 0, 1]] & ]}], 
+                     "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
+                     SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                   ScriptBaselineShifts -> {1, 1}], DisplayForm], 
+                 StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
+                 TagBox[StyleBox[TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                         "\"\[DownArrow]\"", FontColor -> RGBColor[0, 0, 1]], 
+                        StyleForm[#1, FontColor -> RGBColor[0, 0, 1]] & ]}], 
+                     "\"\""}, "Subsuperscript", SyntaxForm -> 
+                     SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                   ScriptBaselineShifts -> {1, 1}], DisplayForm]}], "+", 
+               RowBox[{TagBox[StyleBox[TemplateBox[{"c", RowBox[
+                      {TagBox[StyleBox["\"\[UpArrow]\"", FontColor -> 
+                          RGBColor[1, 0, 0]], StyleForm[#1, FontColor -> 
+                          RGBColor[1, 0, 0]] & ]}], "\"\[Dagger]\""}, 
+                    "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
+                   ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> 
+                    {1, 1}], DisplayForm], StyleBox["\[CenterDot]", 
+                  FontColor -> RGBColor[0, 1, 0]], TagBox[StyleBox[
+                   TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                         "\"\[UpArrow]\"", FontColor -> RGBColor[1, 0, 0]], 
+                        StyleForm[#1, FontColor -> RGBColor[1, 0, 0]] & ]}], 
+                     "\"\""}, "Subsuperscript", SyntaxForm -> 
+                     SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                   ScriptBaselineShifts -> {1, 1}], DisplayForm]}]}], 
+             ")"}]}]}]], "Output", CellLabel -> "Out[35]="]}, Open]], 
+  Cell[CellGroupData[
+    {Cell[BoxData[{RowBox[{"x", " ", "-", " ", 
+          RowBox[{"y", " ", RowBox[{"number", "[", RowBox[{"c", "[", "]"}], 
+              "]"}]}]}], "\n", RowBox[{"Expand", "[", "%", "]"}], "\n", 
+        RowBox[{"FullSimplify", "[", "%", "]"}]}], "Input", 
+      CellLabel -> "In[36]:="], 
+     Cell[BoxData[RowBox[{"x", "-", RowBox[{"y", " ", 
+           RowBox[{"(", RowBox[{RowBox[{TagBox[StyleBox[TemplateBox[
+                    {"c", RowBox[{TagBox[StyleBox["\"\[DownArrow]\"", 
+                         FontColor -> RGBColor[0, 0, 1]], StyleForm[#1, 
+                          FontColor -> RGBColor[0, 0, 1]] & ]}], 
+                     "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
+                     SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                   ScriptBaselineShifts -> {1, 1}], DisplayForm], 
+                 StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
+                 TagBox[StyleBox[TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                         "\"\[DownArrow]\"", FontColor -> RGBColor[0, 0, 1]], 
+                        StyleForm[#1, FontColor -> RGBColor[0, 0, 1]] & ]}], 
+                     "\"\""}, "Subsuperscript", SyntaxForm -> 
+                     SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                   ScriptBaselineShifts -> {1, 1}], DisplayForm]}], "+", 
+               RowBox[{TagBox[StyleBox[TemplateBox[{"c", RowBox[
+                      {TagBox[StyleBox["\"\[UpArrow]\"", FontColor -> 
+                          RGBColor[1, 0, 0]], StyleForm[#1, FontColor -> 
+                          RGBColor[1, 0, 0]] & ]}], "\"\[Dagger]\""}, 
+                    "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
+                   ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> 
+                    {1, 1}], DisplayForm], StyleBox["\[CenterDot]", 
+                  FontColor -> RGBColor[0, 1, 0]], TagBox[StyleBox[
+                   TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                         "\"\[UpArrow]\"", FontColor -> RGBColor[1, 0, 0]], 
+                        StyleForm[#1, FontColor -> RGBColor[1, 0, 0]] & ]}], 
+                     "\"\""}, "Subsuperscript", SyntaxForm -> 
+                     SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                   ScriptBaselineShifts -> {1, 1}], DisplayForm]}]}], 
+             ")"}]}]}]], "Output", CellLabel -> "Out[36]="], 
+     Cell[BoxData[RowBox[{"x", "-", RowBox[{"y", " ", 
+           RowBox[{TagBox[StyleBox[TemplateBox[{"c", RowBox[
+                  {TagBox[StyleBox["\"\[DownArrow]\"", FontColor -> RGBColor[
+                       0, 0, 1]], StyleForm[#1, FontColor -> RGBColor[0, 0, 
+                        1]] & ]}], "\"\[Dagger]\""}, "Subsuperscript", 
+                SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 
+                1, ScriptBaselineShifts -> {1, 1}], DisplayForm], 
+             StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
+             TagBox[StyleBox[TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                     "\"\[DownArrow]\"", FontColor -> RGBColor[0, 0, 1]], 
+                    StyleForm[#1, FontColor -> RGBColor[0, 0, 1]] & ]}], 
+                 "\"\""}, "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
+               ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> {1, 1}], 
+              DisplayForm]}]}], "-", RowBox[{"y", " ", 
+           RowBox[{TagBox[StyleBox[TemplateBox[{"c", RowBox[
+                  {TagBox[StyleBox["\"\[UpArrow]\"", FontColor -> RGBColor[1, 
+                       0, 0]], StyleForm[#1, FontColor -> RGBColor[1, 0, 
+                        0]] & ]}], "\"\[Dagger]\""}, "Subsuperscript", 
+                SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 
+                1, ScriptBaselineShifts -> {1, 1}], DisplayForm], 
+             StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
+             TagBox[StyleBox[TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                     "\"\[UpArrow]\"", FontColor -> RGBColor[1, 0, 0]], 
+                    StyleForm[#1, FontColor -> RGBColor[1, 0, 0]] & ]}], 
+                 "\"\""}, "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
+               ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> {1, 1}], 
+              DisplayForm]}]}]}]], "Output", CellLabel -> "Out[37]="], 
+     Cell[BoxData[RowBox[{"x", "-", RowBox[{"y", " ", 
+           RowBox[{"(", RowBox[{RowBox[{TagBox[StyleBox[TemplateBox[
+                    {"c", RowBox[{TagBox[StyleBox["\"\[DownArrow]\"", 
+                         FontColor -> RGBColor[0, 0, 1]], StyleForm[#1, 
+                          FontColor -> RGBColor[0, 0, 1]] & ]}], 
+                     "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
+                     SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                   ScriptBaselineShifts -> {1, 1}], DisplayForm], 
+                 StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
+                 TagBox[StyleBox[TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                         "\"\[DownArrow]\"", FontColor -> RGBColor[0, 0, 1]], 
+                        StyleForm[#1, FontColor -> RGBColor[0, 0, 1]] & ]}], 
+                     "\"\""}, "Subsuperscript", SyntaxForm -> 
+                     SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                   ScriptBaselineShifts -> {1, 1}], DisplayForm]}], "+", 
+               RowBox[{TagBox[StyleBox[TemplateBox[{"c", RowBox[
+                      {TagBox[StyleBox["\"\[UpArrow]\"", FontColor -> 
+                          RGBColor[1, 0, 0]], StyleForm[#1, FontColor -> 
+                          RGBColor[1, 0, 0]] & ]}], "\"\[Dagger]\""}, 
+                    "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
+                   ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> 
+                    {1, 1}], DisplayForm], StyleBox["\[CenterDot]", 
+                  FontColor -> RGBColor[0, 1, 0]], TagBox[StyleBox[
+                   TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                         "\"\[UpArrow]\"", FontColor -> RGBColor[1, 0, 0]], 
+                        StyleForm[#1, FontColor -> RGBColor[1, 0, 0]] & ]}], 
+                     "\"\""}, "Subsuperscript", SyntaxForm -> 
+                     SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                   ScriptBaselineShifts -> {1, 1}], DisplayForm]}]}], 
+             ")"}]}]}]], "Output", CellLabel -> "Out[38]="]}, Open]], 
+  Cell[CellGroupData[
+    {Cell[BoxData[RowBox[{"number", "[", 
+         RowBox[{RowBox[{"c", "[", RowBox[{"k", ",", " ", "\[Alpha]"}], 
+             "]"}], ",", " ", "UP"}], "]"}]], "Input", 
+      CellLabel -> "In[39]:="], 
+     Cell[BoxData[RowBox[{TagBox[StyleBox[TemplateBox[
+            {"c", RowBox[{"k", "\[Alpha]", TagBox[StyleBox["\"\[UpArrow]\"", 
+                 FontColor -> RGBColor[1, 0, 0]], StyleForm[#1, FontColor -> 
+                   RGBColor[1, 0, 0]] & ]}], "\"\[Dagger]\""}, 
+            "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
+           ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> {1, 1}], 
+          DisplayForm], StyleBox["\[CenterDot]", FontColor -> 
+           RGBColor[0, 1, 0]], TagBox[StyleBox[TemplateBox[
+            {"c", RowBox[{"k", "\[Alpha]", TagBox[StyleBox["\"\[UpArrow]\"", 
+                 FontColor -> RGBColor[1, 0, 0]], StyleForm[#1, FontColor -> 
+                   RGBColor[1, 0, 0]] & ]}], "\"\""}, "Subsuperscript", 
+            SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+           ScriptBaselineShifts -> {1, 1}], DisplayForm]}]], "Output", 
+      CellLabel -> "Out[39]="]}, Open]], 
+  Cell[CellGroupData[
+    {Cell[BoxData[{RowBox[{RowBox[{RowBox[{"(", RowBox[{"c", " ", "+", " ", 
+                "d"}], ")"}], "/", RowBox[{"(", RowBox[{"a", " ", "+", " ", 
+                "b"}], ")"}]}], " ", RowBox[{"number", "[", 
+            RowBox[{RowBox[{"c", "[", "]"}], ",", " ", "UP"}], "]"}]}], "\n", 
+        RowBox[{RowBox[{"f", "[", "x", "]"}], " ", 
+          RowBox[{"number", "[", RowBox[{RowBox[{"c", "[", "]"}], ",", " ", 
+              "UP"}], "]"}]}]}], "Input", CellLabel -> "In[40]:="], 
+     Cell[BoxData[FractionBox[RowBox[{RowBox[{"(", RowBox[{"c", "+", "d"}], 
+            ")"}], " ", RowBox[{TagBox[StyleBox[TemplateBox[{"c", 
+                RowBox[{TagBox[StyleBox["\"\[UpArrow]\"", FontColor -> 
+                     RGBColor[1, 0, 0]], StyleForm[#1, FontColor -> RGBColor[
+                       1, 0, 0]] & ]}], "\"\[Dagger]\""}, "Subsuperscript", 
+               SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+              ScriptBaselineShifts -> {1, 1}], DisplayForm], 
+            StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
+            TagBox[StyleBox[TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                    "\"\[UpArrow]\"", FontColor -> RGBColor[1, 0, 0]], 
+                   StyleForm[#1, FontColor -> RGBColor[1, 0, 0]] & ]}], 
+                "\"\""}, "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
+              ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> {1, 1}], 
+             DisplayForm]}]}], RowBox[{"a", "+", "b"}]]], "Output", 
+      CellLabel -> "Out[40]="], 
+     Cell[BoxData[RowBox[{TagBox[RowBox[{"f", "[", RowBox[{"x"}], "]"}], 
+          DisplayForm], " ", RowBox[{TagBox[StyleBox[TemplateBox[
+              {"c", RowBox[{TagBox[StyleBox["\"\[UpArrow]\"", FontColor -> 
+                    RGBColor[1, 0, 0]], StyleForm[#1, FontColor -> RGBColor[
+                      1, 0, 0]] & ]}], "\"\[Dagger]\""}, "Subsuperscript", 
+              SyntaxForm -> SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+             ScriptBaselineShifts -> {1, 1}], DisplayForm], 
+           StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
+           TagBox[StyleBox[TemplateBox[{"c", RowBox[{TagBox[StyleBox[
+                   "\"\[UpArrow]\"", FontColor -> RGBColor[1, 0, 0]], 
+                  StyleForm[#1, FontColor -> RGBColor[1, 0, 0]] & ]}], 
+               "\"\""}, "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
+             ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> {1, 1}], 
+            DisplayForm]}]}]], "Output", CellLabel -> "Out[41]="]}, Open]], 
+  Cell[CellGroupData[
+    {Cell[BoxData[{"VACUUM", "\n", RowBox[{"nc", "[", 
+          RowBox[{RowBox[{"c", "[", "CR", "]"}], ",", " ", "VACUUM"}], "]"}], 
+        "\n", RowBox[{"nc", "[", RowBox[{RowBox[{"c", "[", "AN", "]"}], ",", 
+            " ", "VACUUM"}], "]"}], "\n", RowBox[{"nc", "[", 
+          RowBox[{RowBox[{"conj", "[", "VACUUM", "]"}], ",", " ", 
+            RowBox[{"c", "[", "CR", "]"}]}], "]"}], "\n", 
+        RowBox[{"nc", "[", RowBox[{RowBox[{"conj", "[", "VACUUM", "]"}], ",", 
+            " ", RowBox[{"c", "[", "AN", "]"}]}], "]"}]}], "Input", 
+      CellLabel -> "In[42]:="], 
+     Cell[BoxData[TagBox[StyleBox[
+         "\"\[LeftDoubleBracketingBar]\[Diameter]\[RightAngleBracket]\"", 
+         FontColor -> RGBColor[1, 0, 1]], 
+        StyleForm[#1, FontColor -> RGBColor[1, 0, 1]] & ]], "Output", 
+      CellLabel -> "Out[42]="], 
+     Cell[BoxData[RowBox[{TagBox[StyleBox[TemplateBox[{"c", "\"\[Dagger]\""}, 
+            "Superscript", SyntaxForm -> SuperscriptBox], 
+           ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> {1, 1}], 
+          DisplayForm], StyleBox["\[CenterDot]", FontColor -> 
+           RGBColor[0, 1, 0]], TagBox[StyleBox[
+           "\"\[LeftDoubleBracketingBar]\[Diameter]\[RightAngleBracket]\"", 
+           FontColor -> RGBColor[1, 0, 1]], 
+          StyleForm[#1, FontColor -> RGBColor[1, 0, 1]] & ]}]], "Output", 
+      CellLabel -> "Out[43]="], Cell[BoxData["0"], "Output", 
+      CellLabel -> "Out[44]="], Cell[BoxData["0"], "Output", 
+      CellLabel -> "Out[45]="], 
+     Cell[BoxData[RowBox[{TagBox[StyleBox[
+           "\"\[LeftAngleBracket]\[Diameter]\[RightDoubleBracketingBar]\"", 
+           FontColor -> RGBColor[1, 0, 1]], 
+          StyleForm[#1, FontColor -> RGBColor[1, 0, 1]] & ], 
+         StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 0]], 
+         TagBox[StyleBox[TemplateBox[{"c", "\"\""}, "Superscript", 
+            SyntaxForm -> SuperscriptBox], ScriptSizeMultipliers -> 1, 
+           ScriptBaselineShifts -> {1, 1}], DisplayForm]}]], "Output", 
+      CellLabel -> "Out[46]="]}, Open]], 
+  Cell[CellGroupData[
+    {Cell[BoxData[{RowBox[{"nc", "[", RowBox[{RowBox[{"conj", "[", "VACUUM", 
+              "]"}], ",", " ", "VACUUM"}], "]"}], "\n", 
+        RowBox[{"vev", "[", "%", "]"}]}], "Input", CellLabel -> "In[47]:="], 
+     Cell[BoxData["1"], "Output", CellLabel -> "Out[47]="], 
+     Cell[BoxData["1"], "Output", CellLabel -> "Out[48]="]}, Open]]}, 
+ StyleDefinitions -> "Default.nb", WindowTitle -> 
+  "Formatted output of operator expressions"]
