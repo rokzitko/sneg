@@ -140,6 +140,18 @@ snegfermionoperators[c];
 ordering[c] = SEA;
 {vevwick[nc[c[CR, -1, UP], c[AN, -1, UP]]], vevwick[nc[c[AN, -1, UP], c[CR, -1, UP]]], vevwick[nc[c[AN, 1, UP], c[CR, 1, UP]]]}
 ```
+---
+Contractions between boson and fermion operators vanish, so the expectation value of a product of boson and Fermi-sea operators factorizes:
+```wl
+snegbosonoperators[a];
+snegfermionoperators[c];
+ordering[c] = SEA;
+snegfreeindexes[k];
+vevwick[nc[a[AN], c[CR, k, UP], c[AN, k, UP], a[CR]]]
+```
+```wl
+vevwick[nc[a[AN], a[CR]]] vevwick[nc[c[CR, k, UP], c[AN, k, UP]]]
+```
 
 ### Possible Issues
 The Kronecker deltas are not simplified automatically; a squared delta of the spin indexes remains:
@@ -151,19 +163,6 @@ r = vevwick[nc[c[CR, k1, s1], c[CR, k2, s2], c[AN, k3, s2], c[AN, k4, s1]]]
 ```
 ```wl
 SimplifyKD[r]
-```
----
-In products of boson operators and Fermi-sea operators with symbolic indexes, unphysical cross terms between boson and fermion operators remain unevaluated:
-```wl
-snegbosonoperators[a];
-snegfermionoperators[c];
-ordering[c] = SEA;
-snegfreeindexes[k];
-vevwick[nc[a[AN], c[CR, k, UP], c[AN, k, UP], a[CR]]]
-```
-They are zero; the expectation value factorizes:
-```wl
-vevwick[nc[a[AN], a[CR]]] vevwick[nc[c[CR, k, UP], c[AN, k, UP]]]
 ```
 ---
 Spin operators are not operators of second quantization; their expectation values are not evaluated:

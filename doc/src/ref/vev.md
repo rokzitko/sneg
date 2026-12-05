@@ -12,6 +12,7 @@ see also: vevwick, normalorder, ordering, wick, contraction, scalarproductop, ex
 - `vev` is linear: it distributes over sums, and numbers, declared constants, and Grassmann numbers are taken out. `vev[x] = x` for scalars *x*. `vev[sum[a, {k}]]` is `sum[vev[a], {k}]`.
 - A product `nc[o1, ..., on]` has zero expectation value if its last factor annihilates the vacuum (`isannihilation`) or its first factor annihilates the bra $\langle 0|$ (`iscreation`).
 - A single fermion or boson operator and a product of an odd number of fermion or boson operators have zero expectation value: the vacuum has a definite particle number.
+- Boson operators commute with fermion operators, and the vacuum is the product of the boson vacuum and the fermion reference state. The expectation value of a product of boson and fermion operators is therefore the product of the expectation values of its boson and fermion parts, each taken in the original order.
 - For `ordering[c] = SEA`, the bilinears are $\langle c^\dagger_{k\sigma} c_{k'\sigma'} \rangle = \delta_{kk'}\delta_{\sigma\sigma'}\,\theta(-k)$ and $\langle c_{k\sigma} c^\dagger_{k'\sigma'} \rangle = \delta_{kk'}\delta_{\sigma\sigma'}\,\theta(k)$, where $\theta$ is `UnitStep` with $\theta(0) = 1$.
 - `vev[dd[...]] = 0`: the expectation value of a normal-ordered product (see `dd`) vanishes by definition. `vev[vev[x]] = vev[x]`.
 - For `ordering[c] = SEA`, the second index of `c[t, k, ..., σ]` (the first after `CR`/`AN`) is the single-particle energy measured from the Fermi level: levels with $k \le 0$ are occupied in the Fermi sea, levels with $k > 0$ are empty. `iscreation` and `isannihilation` evaluate the sign of *k*; for symbolic *k* they remain undecided and the corresponding rules do not apply.
@@ -60,6 +61,15 @@ Boson operators, $\langle 0| a^2 (a^\dagger)^2 |0\rangle = 2$:
 ```wl
 snegbosonoperators[a];
 vev[nc[a[AN], a[AN], a[CR], a[CR]]]
+```
+---
+A product of boson and Fermi-sea operators factorizes, $\langle a\, f^\dagger_{k\uparrow} f_{k\uparrow} a^\dagger \rangle = \langle a a^\dagger \rangle \langle f^\dagger_{k\uparrow} f_{k\uparrow} \rangle = \theta(-k)$:
+```wl
+snegbosonoperators[a];
+snegfermionoperators[f];
+ordering[f] = SEA;
+snegfreeindexes[k];
+vev[nc[a[AN], f[CR, k, UP], f[AN, k, UP], a[CR]]]
 ```
 ---
 Sums are mapped over. The band energy of the filled Fermi sea, $\sum_{k\sigma} \epsilon_k \theta(-k)$:
@@ -142,12 +152,6 @@ vev[x]
 ```
 ```wl
 vevwick[x]
-```
----
-Products of boson operators that start with creation operators are not reduced to zero unless they end with an annihilation operator. `vevwick` gives the result:
-```wl
-snegbosonoperators[a];
-{vev[nc[a[CR], a[CR]]], vevwick[nc[a[CR], a[CR]]]}
 ```
 ---
 Undeclared symbols are treated as operators of unknown type; the expectation value is not evaluated:

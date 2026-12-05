@@ -4,6 +4,24 @@ Summary of changes by release. The full notes of each release are on the
 [GitHub releases page](https://github.com/rokzitko/sneg/releases). Changes
 before 2015 are listed in [`ChangeLog.OLD`](ChangeLog.OLD).
 
+## Unreleased
+
+- `vev` of a product of boson creation operators, such as
+  `vev[nc[a[CR], a[CR]]]`, is 0; before, the product was returned
+  unevaluated unless it ended with an annihilation operator.
+- `vev` of a product of boson and fermion operators is the product of the
+  expectation values of its boson and fermion parts. Before, some of these
+  products were returned unevaluated, e.g. `vev[nc[a[AN], c[CR, 1, UP]]]`,
+  and `vevwick` left unevaluated cross terms between boson and Fermi-sea
+  operators.
+- `matrixrepresentationvcsparse` accepts operators with inexact
+  coefficients. Before, a basis state annihilated by such an operator
+  produced the message `SparseArray::drnk`.
+- `LICENSE` contains the text of version 2 of the GNU General Public
+  License, in agreement with the license statements in the source files,
+  `PacletInfo.wl`, and `CITATION.cff` (GPL-2.0-or-later). Before, it
+  contained the text of version 3.
+
 ## 2.2.2 (2026-12-04)
 
 [Release notes](https://github.com/rokzitko/sneg/releases/tag/v2.2.2)

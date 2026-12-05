@@ -1104,6 +1104,46 @@ test[ vev[nc[noneBosonA[AN, noneBosonI],
 test[ normalorder[nc[noneBosonA[AN], noneBosonA[CR]]],
   -1 + nc[noneBosonA[AN], noneBosonA[CR]] ];
 
+(* Strings of creation operators of normal-ordered bosons *)
+snegbosonoperators[vevBosonA, vevBosonB];
+test[ vev[nc[vevBosonA[CR], vevBosonA[CR]]], 0 ];
+test[ vev[nc[vevBosonA[CR], vevBosonB[CR]]], 0 ];
+test[ vev[nc[vevBosonA[CR, 1], vevBosonA[CR, 2], vevBosonB[CR, 1],
+    vevBosonB[CR, 2]]], 0 ];
+test[ vev[nc[vevBosonA[AN], vevBosonA[AN],
+    vevBosonA[CR], vevBosonA[CR]]], 2 ];
+test[ vev[pow[vevBosonA[AN] + vevBosonA[CR], 4]], 3 ];
+
+(* A string of bosonic and fermionic operators factorizes into the
+expectation values of its bosonic and fermionic parts. *)
+snegfermionoperators[vevSeaFermion];
+ordering[vevSeaFermion] = SEA;
+snegfreeindexes[vevSeaK, vevSeaQ];
+test[ vev[nc[vevBosonA[AN], c[CR]]], 0 ];
+test[ vevwick[nc[vevBosonA[AN], c[CR]]], 0 ];
+test[ vev[nc[c[CR], vevBosonA[AN]]], 0 ];
+test[ vev[nc[vevBosonA[AN], vevBosonA[CR], c[CR]]], 0 ];
+test[ vev[nc[vevBosonA[AN], c[AN], vevBosonA[CR], c[CR]]], 1 ];
+test[ vev[nc[vevBosonA[AN], c[AN], vevBosonB[CR], c[CR]]], 0 ];
+test[ vev[nc[vevBosonA[AN], vevBosonA[AN], c[AN, 1], c[AN, 2],
+    c[CR, 2], c[CR, 1], vevBosonA[CR], vevBosonA[CR]]], 2 ];
+test[ vev[nc[vevBosonA[AN], vevSeaFermion[CR, vevSeaK, UP]]], 0 ];
+test[ vevwick[nc[vevBosonA[AN], vevSeaFermion[CR, vevSeaK, UP]]], 0 ];
+Module[{mixed, fermions},
+  mixed = nc[vevBosonA[AN], vevSeaFermion[CR, vevSeaK, UP],
+    vevBosonA[CR], vevSeaFermion[AN, vevSeaQ, UP]];
+  fermions = nc[vevSeaFermion[CR, vevSeaK, UP],
+    vevSeaFermion[AN, vevSeaQ, UP]];
+  test[ vev[mixed], KroneckerDelta[vevSeaK, vevSeaQ] UnitStep[-vevSeaK] ];
+  test[ {vev[mixed], vevwick[mixed]}, {vev[fermions], vevwick[fermions]} ];
+  mixed = nc[vevBosonA[AN], vevSeaFermion[AN, vevSeaK, UP],
+    vevBosonA[CR], vevSeaFermion[CR, vevSeaK, UP]];
+  fermions = nc[vevSeaFermion[AN, vevSeaK, UP],
+    vevSeaFermion[CR, vevSeaK, UP]];
+  test[ {vev[mixed], vevwick[mixed]}, {vev[fermions], vevwick[fermions]} ];
+  test[ FreeQ[{vev[mixed], vevwick[mixed]}, vev | vevwick], True ];
+];
+
 Print["** zeroonvac[] **"];
 test[ zeroonvac[1], 1 ];
 test[ zeroonvac[a+b], zeroonvac[a] + zeroonvac[b] ];
@@ -1823,6 +1863,24 @@ test[ Normal[matrixrepresentationvcsparse[(1+I) c[AN, UP], basvc]],
   matrixrepresentationvc[(1+I) c[AN, UP], basvc] ];
 test[ Normal[matrixrepresentationvcsparse[(1-I) d[CR, UP], basvc]],
   matrixrepresentationvc[(1-I) d[CR, UP], basvc] ];
+
+(* Inexact coefficients: a basis state that the operator annihilates gives
+an inexact zero, which is not a matrix element. *)
+Module[{bas = {vc[0, 0, 0, 0], vc[1, 0, 0, 0], vc[1, 1, 0, 0]}, m},
+  m = matrixrepresentationvcsparse[2. number[c[], UP], bas];
+  test[ Head[m], SparseArray ];
+  test[ Normal[m] == {{0, 0, 0}, {0, 2, 0}, {0, 0, 2}}, True ];
+  test[ Normal[m] == matrixrepresentationvc[2. number[c[], UP], bas], True ];
+  m = matrixrepresentationvcsparse[
+    (0.5 + 1.5 I) number[c[], DO] + 0.25 c[CR, DO], bas];
+  test[ Head[m], SparseArray ];
+  test[ Normal[m] ==
+    {{0, 0, 0}, {0, 0, 0}, {0, -0.25, 0.5 + 1.5 I}}, True ];
+  test[ Normal[m] == matrixrepresentationvc[
+    (0.5 + 1.5 I) number[c[], DO] + 0.25 c[CR, DO], bas], True ];
+  test[ Normal[matrixrepresentationvcsparse[0. number[c[], UP], bas]] ==
+    ConstantArray[0, {3, 3}], True ];
+];
 
 makebasis[{c[]}];
 test[ Quiet[Check[matrixrepresentationvcfast[c[CR, UP], {vc[0, 0]}], $Failed]],

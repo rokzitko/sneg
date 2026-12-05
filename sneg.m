@@ -2467,7 +2467,7 @@ vev[ nc[___, x:op_?bosonQ[AN,___]] ] := 0;
 vev[ nc[x:op_?fermionQ[__], ___] ] /; iscreation[x] := 0;
 vevwick[ nc[x:op_?fermionQ[__], ___] ] /; iscreation[x] := 0;
 
-vev[ nc[x:op_?bosonQ[CR,___]] ] := 0;
+vev[ nc[x:op_?bosonQ[CR,___], ___] ] := 0;
 
 
 (* Evaluate residual bosonic annihilation-creation inversions without
@@ -2485,6 +2485,16 @@ vev[HoldPattern[nc[
       cmt[x1, x2] vev[nc[a, b]],
       0
     ];
+
+(* Bosonic and fermionic operators commute, and the reference state is the
+product of the bosonic vacuum and the fermionic reference state (empty band
+or Fermi sea). The expectation value of a string that contains operators of
+both kinds is therefore the product of the expectation values of its bosonic
+and fermionic parts, taken in their original order. *)
+vev[HoldPattern[nc[l__]]] /;
+    (MatchQ[{l}, {(_?bosonQ[__] | _?fermionQ[__]) ..}] &&
+     MemberQ[{l}, _?bosonQ[__]] && MemberQ[{l}, _?fermionQ[__]]) :=
+  vev[nc @@ Cases[{l}, _?bosonQ[__]]] * vev[nc @@ Cases[{l}, _?fermionQ[__]]];
 
 
 (* Special rules for vev in the case of ordering=SEA *)
@@ -5017,7 +5027,7 @@ matrixrepresentationvcsparse[a_, l_List] := Module[
           ]
         ],
       {i, n}],
-    1], (#=!=0)&], {n, n}]
+    1], (!TrueQ[# == 0])&], {n, n}]
 ];
 
 (* Similar to matrixrepresentationvc[], but significantly faster. *)

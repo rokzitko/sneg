@@ -1,4 +1,4 @@
-<|"Source" -> "vev.md", "SnegVersion" -> "2.2.1", 
+<|"Source" -> "vev.md", "SnegVersion" -> "2.2.2", 
  "Results" -> {<|"Code" -> "snegfermionoperators[c];\n{vev[nc[c[AN, 1, UP], \
 c[CR, 1, UP]]], vev[nc[c[CR, 1, UP], c[AN, 1, UP]]]}", "Reset" -> True, 
     "InLabel" -> "In[1]:=", "Cells" -> 
@@ -25,12 +25,17 @@ UP], c[AN, 2, UP], c[CR, 2, UP], c[CR, 1, UP]]]", "Reset" -> True,
    <|"Code" -> "snegbosonoperators[a];\nvev[nc[a[AN], a[AN], a[CR], a[CR]]]", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 
     "Cells" -> {{"Output", "2", "Out[2]="}}|>, 
-   <|"Code" -> "snegfermionoperators[f];\nordering[f] = \
-SEA;\nsnegfreeindexes[k, \[Sigma]];\nsnegrealfunctions[eps];\nvev[sum[eps[k] \
-nc[f[CR, k, \[Sigma]], f[AN, k, \[Sigma]]], {k, \[Sigma]}]]", 
-    "Reset" -> True, "InLabel" -> "In[1]:=", 
-    "Cells" -> {{"Output", RowBox[{"sum", "[", 
-         RowBox[{RowBox[{RowBox[{"eps", "[", "k", "]"}], " ", 
+   <|"Code" -> "snegbosonoperators[a];\nsnegfermionoperators[f];\nordering[f] \
+= SEA;\nsnegfreeindexes[k];\nvev[nc[a[AN], f[CR, k, UP], f[AN, k, UP], \
+a[CR]]]", "Reset" -> True, "InLabel" -> "In[1]:=", 
+    "Cells" -> {{"Output", RowBox[{"UnitStep", "[", RowBox[{"-", "k"}], 
+         "]"}], "Out[5]="}}|>, <|"Code" -> "snegfermionoperators[f];\norderin\
+g[f] = SEA;\nsnegfreeindexes[k, \
+\[Sigma]];\nsnegrealfunctions[eps];\nvev[sum[eps[k] nc[f[CR, k, \[Sigma]], \
+f[AN, k, \[Sigma]]], {k, \[Sigma]}]]", "Reset" -> True, 
+    "InLabel" -> "In[1]:=", "Cells" -> 
+     {{"Output", RowBox[{"sum", "[", RowBox[
+          {RowBox[{RowBox[{"eps", "[", "k", "]"}], " ", 
              RowBox[{"UnitStep", "[", RowBox[{"-", "k"}], "]"}]}], ",", 
            RowBox[{"{", RowBox[{"k", ",", "\[Sigma]"}], "}"}]}], "]"}], 
        "Out[5]="}}|>, <|"Code" -> "snegfermionoperators[f];\nordering[f] = \
@@ -126,19 +131,7 @@ f[CR, k3, UP], f[AN, k4, UP]];\nvev[x]", "Reset" -> True,
             {RowBox[{"k3", ",", "k4"}]}, "KroneckerDeltaSeq"], " ", 
            RowBox[{"UnitStep", "[", RowBox[{"-", "k1"}], "]"}], " ", 
            RowBox[{"UnitStep", "[", RowBox[{"-", "k3"}], "]"}]}]}], 
-       "Out[6]="}}|>, <|"Code" -> "snegbosonoperators[a];\n{vev[nc[a[CR], \
-a[CR]]], vevwick[nc[a[CR], a[CR]]]}", "Reset" -> True, 
-    "InLabel" -> "In[1]:=", "Cells" -> 
-     {{"Output", RowBox[{"{", RowBox[{RowBox[{"vev", "[", 
-             RowBox[{TagBox[StyleBox[TemplateBox[{"a", "\"\[Dagger]\""}, 
-                  "Superscript", SyntaxForm -> SuperscriptBox], 
-                 ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> {1, 1}], 
-                DisplayForm], StyleBox["\[CenterDot]", FontColor -> 
-                 RGBColor[0, 1, 0]], TagBox[StyleBox[TemplateBox[
-                  {"a", "\"\[Dagger]\""}, "Superscript", SyntaxForm -> 
-                   SuperscriptBox], ScriptSizeMultipliers -> 1, 
-                 ScriptBaselineShifts -> {1, 1}], DisplayForm]}], "]"}], ",", 
-           "0"}], "}"}], "Out[2]="}}|>, 
+       "Out[6]="}}|>, 
    <|"Code" -> 
      "snegfermionoperators[c];\nvev[nc[c[AN, 1, UP], u, c[CR, 1, UP]]]", 
     "Reset" -> True, "InLabel" -> "In[1]:=", 
