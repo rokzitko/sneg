@@ -14,7 +14,7 @@ related links: [J. R. Schrieffer and P. A. Wolff, Phys. Rev. 149, 491 (1966)](ht
 - $H_0$ must be diagonal in the occupation numbers of the local modes, e.g. $\epsilon_d n_d + U n_{d\uparrow} n_{d\downarrow}$. All other operators in $V$ must be eigenoperators of the rest of $H_0$: band energies $\sum_k \epsilon_k n_k$, linear bosons $\omega b^\dagger b$, Zeeman terms $B S^z$, and atomic Hamiltonians $\sum_a E_a X^{aa}$ are allowed.
 - $P$ is written with number operators of the local modes or diagonal X-operators, e.g. `projector1[d[]]` for single occupancy of the level `d[]`, and must satisfy $P^2 = P$.
 - For translation-invariant Hamiltonians written as sums over a declared lattice index (see `sneglatticeindexes`), $P$ can be given as a rule `{c, f}`, meaning the local projector `f[c[R]]` on every site. This is supported up to second order.
-- The results are operators that include the projector factors. `fermionstox` and `xtospin` convert them to X-operators and spin operators.
+- The results are operators that include the projector factors. With a rule `{c, f}`, every term contains the local projectors of the sites on which it acts; the projectors of the other sites are omitted, since they are 1 within $P$. `fermionstox` and `xtospin` convert the results to X-operators and spin operators.
 - The following options can be given:
 
 | `"Generator"` | `False` | whether to also return the generators $S_1, \ldots, S_n$ |

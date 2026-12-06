@@ -34,6 +34,15 @@ before 2015 are listed in [`ChangeLog.OLD`](ChangeLog.OLD).
   are unchanged. In more than one dimension, lattice vectors and free
   momenta without components in the rules now give the message
   `sumCluster::vector` instead of a wrong label.
+- `schriefferwolff` with a projector rule `{c, f}` multiplies every term of
+  the result by the local projectors of the sites on which that term acts,
+  as documented. Before, number-operator terms of bonds in different
+  directions, e.g. along `a1` and `a2`, also carried the projectors of the
+  sites of the other bonds. The two forms agree in the projected subspace;
+  results for a single bond direction are unchanged.
+- `schriefferwolff` with a projector of explicit modes no longer produces
+  `Part::partw` messages for operators without indexes, such as the boson
+  operator `a[CR]`. The results were correct.
 
 ## 2.2.2 (2026-12-04)
 

@@ -7250,12 +7250,17 @@ snegswcomponents[ctx_, {it_, ops_, p_}] := Module[{a, f, g, vars, lam},
        {it, ops, snegswreduce[p Times @@ asg[[All, 2]]]}}],
     Tuples[Map[snegswvalues, vars]]], {_, {_, _, 0}}]];
 
-(* Block projections P X P and P X Q + Q X P of a term. *)
-snegswblock[ctx_, which_][{it_, ops_, p_}] := Module[{a, pp, pi, pf},
+(* Block projections P X P and P X Q + Q X P of a term. With a projector
+rule, every monomial of the polynomial is multiplied by the local projectors
+of its own sites (those of the operators and of its indicators), so that
+the result does not depend on which monomials share the operator string. *)
+snegswblock[ctx_, which_][{it_, ops_, p_}] := Module[{a, block},
   a = snegswanalyze[ctx, ops];
-  pp = ctx["P"][a["keys"], snegswsites[ctx, {it, ops, p}]];
-  {pi, pf} = {pp /. a["init"], pp /. a["fin"]};
-  {it, ops, snegswreduce[p If[which === "P", pf pi, pf (1 - pi) + (1 - pf) pi]]}];
+  block[q_, sites_] := Module[{pp = ctx["P"][a["keys"], sites], pi, pf},
+    {pi, pf} = {pp /. a["init"], pp /. a["fin"]};
+    q If[which === "P", pf pi, pf (1 - pi) + (1 - pf) pi]];
+  {it, ops, snegswreduce[If[ctx["lattice"] === None, block[p, {}],
+    Total[Map[block[#, snegswsites[ctx, {it, ops, #}]] &, sum2list[Expand[p]]]]]]}];
 snegswproj[ctx_, terms_] := snegswcombine[ctx, Map[snegswblock[ctx, "P"], terms]];
 snegswod[ctx_, terms_] := snegswcombine[ctx, Map[snegswblock[ctx, "O"], terms]];
 

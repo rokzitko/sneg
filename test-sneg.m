@@ -5650,7 +5650,7 @@ snegrealconstants[swt, swU, swed, sww, swB, swg];
 snegrealfunctions[sweps, swv];
 snegfreeindexes[swk];
 sneglatticeindexes[{swR}, swN];
-sneglatticevectors[swa1];
+sneglatticevectors[swa1, swa2];
 snegxoperators[swY, {1, 2}, {0, 0}];
 snegfreeindexes[swk2];
 
@@ -5846,6 +5846,18 @@ testgroup["Schrieffer-Wolff options and diagnostics",
     Module[{h0 = swU sum[nc[number[swc[swR], UP], number[swc[swR], DO]], {swR}]},
       Expand[(schriefferwolff[h0, -swt sum[hop[swc[swR], swc[swR + swa1]], {swR}], {swc, projector1}, 2] /. swa1 -> 1) -
         schriefferwolff[h0, -swt sum[hop[swc[swR], swc[swR + 1]], {swR}], {swc, projector1}, 2]]], {0, 0, 0}];
+  testcase["Lattice projectors act on the sites of each term",
+    Module[{h0 = swU sum[nc[number[swc[swR], UP], number[swc[swR], DO]], {swR}], r, heis},
+      heis[i_, j_] := nc[projector1[swc[i]], projector1[swc[j]], spinspin[swc[i], swc[j]] - 1/4];
+      r = schriefferwolff[h0, -swt sum[hop[swc[swR], swc[swR + swa1]] + swg hop[swc[swR], swc[swR + swa2]], {swR}],
+        {swc, projector1}, 2];
+      Simplify[sumSimplify[Expand[r[[3]] -
+        (Expand[sum[4 swt^2/swU heis[swR, swR + swa1] + 4 swt^2 swg^2/swU heis[swR, swR + swa2], {swR}]] /.
+          KroneckerDelta[u_, v_] /; !FreeQ[{u, v}, swa1 | swa2] :> 0)]]]], 0];
+  testcase["Boson operators without indexes",
+    Module[{r = schriefferwolff[sww number[swb[]] + swed number[swd[]] + swU nc[number[swd[], UP], number[swd[], DO]] +
+        swg number[swc[1]], swt nc[hop[swc[1], swd[]], swb[CR] + swb[AN]], projector1[swd[]], 2]},
+      {Length[r], r[[2]], Simplify[Coefficient[r[[3]], nc[swd[CR, UP], swd[AN, UP]]] - swt^2/(swed - swg - sww)]}], {3, 0, 0}];
   testcase["Lattice generators",
     Module[{g = schriefferwolff[swU sum[nc[number[swc[swR], UP], number[swc[swR], DO]], {swR}], -swt sum[hop[swc[swR], swc[swR + 1]], {swR}],
         {swc, projector1}, 2, "Generator" -> True]},
