@@ -150,6 +150,8 @@ boundary conditions are $c_{n+L_a e_a} = e^{i\theta_a} c_n$.
 * `sumCluster[expr, {L1, ...}, {a1 -> {1, 0}, ...}]` specializes a symbolic
   result to the cluster. Site and momentum labels are folded modulo $L$ and
   Kronecker deltas are evaluated modulo $L$ before any other evaluation.
+  In more than one dimension the rules must give the components of all
+  lattice vectors and of all momenta that are not summed.
   Twisted boundary conditions are not supported here, because a twist shifts
   single-particle momenta but not momentum transfers; use `fourierrules`
   and `clusterhop` instead.

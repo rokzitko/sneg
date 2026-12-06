@@ -714,8 +714,9 @@ sumCluster::usage =
 over lattice and momentum indexes into the explicit expression on a finite
 periodic cluster with integer site and momentum labels. Labels are folded
 modulo L, Kronecker deltas are evaluated modulo L, and rules (e.g.
-{a1 -> {1, 0}}) give the lattice vectors in lattice coordinates.
-Twisted boundary conditions are not supported.";
+{a1 -> {1, 0}}) give the lattice vectors in lattice coordinates. In more
+than one dimension the rules must give the components of all lattice
+vectors and free momenta. Twisted boundary conditions are not supported.";
 momentumbasis::usage =
 "momentumbasis[bz, {L1, ...}] splits the subspaces of a basis of momentum
 operators (e.g. from qszbasis) according to the total crystal momentum
@@ -5725,13 +5726,24 @@ clusterhop[T_, o1_, o2_Symbol, rest__] := clusterhop[T, o1, o2[], rest];
 (* Explicit finite-cluster version of a symbolic lattice expression with
 periodic (untwisted) boundary conditions. Kronecker deltas, Bloch phases,
 operators, and nc products are kept inert while labels are substituted, so
-that labels are folded modulo L before any evaluation. *)
+that labels are folded modulo L before any evaluation. The site values of
+the summed indexes and the rules for the lattice vectors are substituted
+in one step: in more than one dimension a sum such as R + a1 of a vector
+and a symbol would otherwise be threaded over the components. For the same
+reason all free lattice vectors and momenta need explicit components in
+more than one dimension. *)
 sumCluster::size = "The lattice size `1` does not match the cluster `2`.";
+sumCluster::vector = "In more than one dimension the components of `1` must be given in the rules.";
 Options[sumCluster] = {"IndexPosition" -> 1, "Operators" -> Automatic};
 sumCluster[expr_, dims_List, vrules_List:{}, opts:OptionsPattern[]] := Module[
   {p = OptionValue["IndexPosition"], d = Length[dims], sites, heads, sizes,
-   ntot = Times @@ dims, e, fold, foldlabel},
+   ntot = Times @@ dims, e, fold, foldlabel, free},
   sites = snegclustersites[dims];
+  If[d > 1,
+    free = Complement[Select[snegsymbolsof[expr], latticelikeQ],
+      Flatten[Cases[{expr}, sum[_, it_List] :> it, Infinity]],
+      Cases[vrules, (Rule | RuleDelayed)[l_, _] :> l]];
+    If[free =!= {}, Message[sumCluster::vector, free]; Return[$Failed]]];
   heads = OptionValue["Operators"];
   If[heads === Automatic,
     heads = Union[Cases[{expr}, (op_Symbol)[t_, a___] /; TrueQ[operatorQ[op]] &&
@@ -5747,7 +5759,7 @@ sumCluster[expr_, dims_List, vrules_List:{}, opts:OptionsPattern[]] := Module[
   e = e /. (op_Symbol)[t_, a___] /; MemberQ[heads, op] :> snegOPinert[op, t, a];
   e = e //. sum[a_, it_List] /; Select[it, latticetypedQ] =!= {} :>
     With[{li = Select[it, latticetypedQ], rest = Select[it, !latticetypedQ[#] &]},
-      sum[Total[Map[(a /. Thread[li -> #]) &, Tuples[sites, Length[li]]]], rest]];
+      sum[Total[Map[(a /. Join[Thread[li -> #], vrules]) &, Tuples[sites, Length[li]]]], rest]];
   e = e /. vrules /. Thread[Select[sizes, !NumericQ[#] &] -> ntot];
   e = e /. {snegKDinert[a_, b_] :> With[{dd = a - b},
               If[VectorQ[Flatten[{dd}], NumericQ],

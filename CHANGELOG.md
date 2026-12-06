@@ -25,6 +25,15 @@ before 2015 are listed in [`ChangeLog.OLD`](ChangeLog.OLD).
   exponent 0 for a level without a value of `nnop`, as intended. Before,
   in Mathematica 12.2 and later the undefined `nnop[c[i]]` entered the
   basis states, which could then not be simplified.
+- `sumCluster` gives the correct site labels for real-space sums with
+  lattice-vector displacements in more than one dimension, e.g.
+  `sumCluster[sum[hop[f[R], f[R + a1]], {R}], {2, 2}, {a1 -> {1, 0}}]`.
+  Before, the displacement was added to each component of the site, which
+  produced malformed labels such as `f[AN, {{1, 0}, {1, 0}}]`. Results in
+  one dimension and for momentum-space expressions without free momenta
+  are unchanged. In more than one dimension, lattice vectors and free
+  momenta without components in the rules now give the message
+  `sumCluster::vector` instead of a wrong label.
 
 ## 2.2.2 (2026-12-04)
 

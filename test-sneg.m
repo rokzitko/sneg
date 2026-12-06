@@ -4479,6 +4479,22 @@ testgroup["Finite periodic clusters",
   zerotest["Two-dimensional cluster",
     Expand[H2k - Expand[(clusterhop[-momt, momc, momc, {1, 0}, {2, 3}] +
       clusterhop[-momt, momc, momc, {0, 1}, {2, 3}]) /. fourierrules[momc -> momck, {2, 3}]]]];
+  zerotest["Two-dimensional cluster from a real-space lattice sum",
+    Expand[sumCluster[H2, {2, 3}, {moma1 -> {1, 0}, moma2 -> {0, 1}}] -
+      (clusterhop[-momt, momc, momc, {1, 0}, {2, 3}] +
+       clusterhop[-momt, momc, momc, {0, 1}, {2, 3}])]];
+  testcase["Two-dimensional site labels",
+    sumCluster[sum[nc[momf[CR, momi], momf[AN, momi + moma1 - 2 moma2]], {momi}], {2, 2},
+      {moma1 -> {1, 0}, moma2 -> {0, 1}}],
+    Expand[Sum[nc[momf[CR, {n1, n2}], momf[AN, {Mod[n1 + 1, 2], n2}]], {n1, 0, 1}, {n2, 0, 1}]]];
+  testcase["Free lattice vectors need components in two dimensions",
+    Quiet[sumCluster[H2, {2, 3}, {moma1 -> {1, 0}}], sumCluster::vector], $Failed];
+  testcase["Free momenta need components in two dimensions",
+    Quiet[sumCluster[sum[nc[momfk[CR, momk + momq], momfk[AN, momk]], {momk}], {2, 2}],
+      sumCluster::vector], $Failed];
+  testcase["Free momenta with components in two dimensions",
+    sumCluster[sum[nc[momfk[CR, momk + momq], momfk[AN, momk]], {momk}], {2, 2}, {momq -> {1, 0}}],
+    Expand[Sum[nc[momfk[CR, {Mod[m1 + 1, 2], m2}], momfk[AN, {m1, m2}]], {m1, 0, 1}, {m2, 0, 1}]]];
   testcase["Two-dimensional momentum labels",
     momentumbasis[{{{-1, 1/2}, {momck[CR, {1, 2}, UP], momck[CR, {0, 1}, UP]}}}, {2, 3}],
     {{{-1, 1/2, {0, 1}}, {momck[CR, {0, 1}, UP]}}, {{-1, 1/2, {1, 2}}, {momck[CR, {1, 2}, UP]}}}];
