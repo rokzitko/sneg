@@ -1,4 +1,4 @@
-<|"Source" -> "quickISObasis.md", "SnegVersion" -> "2.2.0", 
+<|"Source" -> "quickISObasis.md", "SnegVersion" -> "2.2.2", 
  "Results" -> 
   {<|"Code" -> 
      "snegfermionoperators[d];\nnnop[d[]] = 0;\nquickISObasis[{d[]}]", 
@@ -377,9 +377,75 @@ Expand[bzop2bzvc[quickISObasis[{c[1], c[2]}]]]", "Reset" -> True,
                           SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
                         ScriptBaselineShifts -> {1, 1}], DisplayForm]}], 
                     SqrtBox["2"]]}]}], "}"}]}], "}"}], "}"}], "Out[5]="}}|>, 
-   <|"Code" -> "snegfermionoperators[e];\nFreeQ[quickISObasis[{e[]}], nnop]", 
-    "Reset" -> True, "InLabel" -> "In[1]:=", 
-    "Cells" -> {{"Output", "False", "Out[2]="}}|>, 
-   <|"Code" -> "nnop[e[]] = 0;\nFreeQ[quickISObasis[{e[]}], nnop]", 
-    "Reset" -> False, "InLabel" -> "In[3]:=", 
-    "Cells" -> {{"Output", "True", "Out[4]="}}|>}|>
+   <|"Code" -> "snegfermionoperators[e];\nbz0 = quickISObasis[{e[1], \
+e[2]}];\nSelect[bz0, First[#] == {0, 0} &]", "Reset" -> True, 
+    "InLabel" -> "In[1]:=", "Cells" -> 
+     {{"Output", RowBox[{"{", RowBox[{"{", RowBox[
+            {RowBox[{"{", RowBox[{"0", ",", "0"}], "}"}], ",", 
+             RowBox[{"{", RowBox[{RowBox[{RowBox[{"-", FractionBox[RowBox[
+                       {TagBox[StyleBox[TemplateBox[{"e", RowBox[{"1", 
+                          TagBox[StyleBox["\"\[DownArrow]\"", FontColor -> 
+                          RGBColor[0, 0, 1]], StyleForm[#1, FontColor -> 
+                          RGBColor[0, 0, 1]] & ]}], "\"\[Dagger]\""}, 
+                          "Subsuperscript", SyntaxForm -> SubsuperscriptBox], 
+                          ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> 
+                          {1, 1}], DisplayForm], StyleBox["\[CenterDot]", 
+                         FontColor -> RGBColor[0, 1, 0]], TagBox[StyleBox[
+                          TemplateBox[{"e", RowBox[{"1", TagBox[StyleBox[
+                          "\"\[UpArrow]\"", FontColor -> RGBColor[1, 0, 0]], 
+                          StyleForm[#1, FontColor -> RGBColor[1, 0, 
+                          0]] & ]}], "\"\[Dagger]\""}, "Subsuperscript", 
+                          SyntaxForm -> SubsuperscriptBox], 
+                          ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> 
+                          {1, 1}], DisplayForm]}], SqrtBox["2"]]}], "+", 
+                   FractionBox[RowBox[{TagBox[StyleBox[TemplateBox[{"e", 
+                          RowBox[{"2", TagBox[StyleBox["\"\[DownArrow]\"", 
+                          FontColor -> RGBColor[0, 0, 1]], StyleForm[#1, 
+                          FontColor -> RGBColor[0, 0, 1]] & ]}], 
+                          "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
+                          SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                        ScriptBaselineShifts -> {1, 1}], DisplayForm], 
+                      StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 
+                         0]], TagBox[StyleBox[TemplateBox[{"e", RowBox[
+                          {"2", TagBox[StyleBox["\"\[UpArrow]\"", 
+                          FontColor -> RGBColor[1, 0, 0]], StyleForm[#1, 
+                          FontColor -> RGBColor[1, 0, 0]] & ]}], 
+                          "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
+                          SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                        ScriptBaselineShifts -> {1, 1}], DisplayForm]}], 
+                    SqrtBox["2"]]}], ",", RowBox[{FractionBox[RowBox[
+                     {TagBox[StyleBox[TemplateBox[{"e", RowBox[{"1", TagBox[
+                          StyleBox["\"\[DownArrow]\"", FontColor -> RGBColor[
+                          0, 0, 1]], StyleForm[#1, FontColor -> RGBColor[0, 
+                          0, 1]] & ]}], "\"\[Dagger]\""}, "Subsuperscript", 
+                         SyntaxForm -> SubsuperscriptBox], 
+                        ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> 
+                         {1, 1}], DisplayForm], StyleBox["\[CenterDot]", 
+                       FontColor -> RGBColor[0, 1, 0]], TagBox[StyleBox[
+                        TemplateBox[{"e", RowBox[{"2", TagBox[StyleBox[
+                          "\"\[UpArrow]\"", FontColor -> RGBColor[1, 0, 0]], 
+                          StyleForm[#1, FontColor -> RGBColor[1, 0, 
+                          0]] & ]}], "\"\[Dagger]\""}, "Subsuperscript", 
+                         SyntaxForm -> SubsuperscriptBox], 
+                        ScriptSizeMultipliers -> 1, ScriptBaselineShifts -> 
+                         {1, 1}], DisplayForm]}], SqrtBox["2"]], "-", 
+                   FractionBox[RowBox[{TagBox[StyleBox[TemplateBox[{"e", 
+                          RowBox[{"1", TagBox[StyleBox["\"\[UpArrow]\"", 
+                          FontColor -> RGBColor[1, 0, 0]], StyleForm[#1, 
+                          FontColor -> RGBColor[1, 0, 0]] & ]}], 
+                          "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
+                          SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                        ScriptBaselineShifts -> {1, 1}], DisplayForm], 
+                      StyleBox["\[CenterDot]", FontColor -> RGBColor[0, 1, 
+                         0]], TagBox[StyleBox[TemplateBox[{"e", RowBox[
+                          {"2", TagBox[StyleBox["\"\[DownArrow]\"", 
+                          FontColor -> RGBColor[0, 0, 1]], StyleForm[#1, 
+                          FontColor -> RGBColor[0, 0, 1]] & ]}], 
+                          "\"\[Dagger]\""}, "Subsuperscript", SyntaxForm -> 
+                          SubsuperscriptBox], ScriptSizeMultipliers -> 1, 
+                        ScriptBaselineShifts -> {1, 1}], DisplayForm]}], 
+                    SqrtBox["2"]]}]}], "}"}]}], "}"}], "}"}], "Out[3]="}}|>, 
+   <|"Code" -> 
+     "nnop[e[1]] = 0; nnop[e[2]] = 0;\nquickISObasis[{e[1], e[2]}] === bz0", 
+    "Reset" -> False, "InLabel" -> "In[4]:=", 
+    "Cells" -> {{"Output", "True", "Out[5]="}}|>}|>

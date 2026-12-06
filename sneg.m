@@ -4644,10 +4644,12 @@ vevwick2[HoldPattern[x : nc[l__]]] := Module[{ic, ia, crops, anops},
 
 (* Generate an (I,S) basis, for example: quickISObasis[{a[],b[],c[]}].
 NOTE: nnop[] will be used, if defined, otherwise all signs are taken to be
-equal (this is likely not what you want!). *)
+equal (this is likely not what you want!). The test is on the head of
+nnop[i]: since Mathematica 12.2, ValueQ[nnop[i]] gives True whenever the
+operator in the argument has definitions, i.e., for all declared operators. *)
 
 quickisobasis[basisops__, fnc_] := Module[{Tminus, nnop2},
-  nnop2[i_] := If[ValueQ @ nnop[i], nnop[i], 0];
+  nnop2[i_] := If[Head[nnop[i]] === nnop, 0, nnop[i]];
   Tminus = Simplify @ Total @ Map[isospinminus[#, nnop2[#]]&, basisops];
   bzvc2bzop @ transformQStoIS[fnc @ basisops, Tminus]
 ];

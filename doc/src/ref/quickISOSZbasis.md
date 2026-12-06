@@ -9,7 +9,7 @@ see also: quickISObasis, quickSU2basis, transformQStoIS, qszbasisvc, isospin, nn
 
 ## Details
 - `quickISOSZbasis` applies `transformQStoIS` to the $(Q, S_z)$ basis of `qszbasisvc`. The result is `{{{I, Sz}, {states}}, ...}`; each state represents an isospin multiplet of $2I+1$ states.
-- The isospin phases are taken from `nnop`, which must be defined for all levels; see `quickISObasis` for the definitions, the conventions, and the pitfalls.
+- The isospin phases are taken from `nnop`; a level without a value of `nnop` has the phase exponent 0. See `quickISObasis` for the definitions, the conventions, and the pitfalls.
 - The basis is appropriate for particle-hole symmetric Hamiltonians that conserve $S_z$ but not the total spin, e.g. with a magnetic field along $z$ (the `ISOSZ` symmetry type of NRG Ljubljana).
 
 ## Examples

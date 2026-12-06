@@ -21,6 +21,10 @@ before 2015 are listed in [`ChangeLog.OLD`](ChangeLog.OLD).
   License, in agreement with the license statements in the source files,
   `PacletInfo.wl`, and `CITATION.cff` (GPL-2.0-or-later). Before, it
   contained the text of version 3.
+- `quickISObasis`, `quickISOSZbasis`, and `quickSU2basis` use the phase
+  exponent 0 for a level without a value of `nnop`, as intended. Before,
+  in Mathematica 12.2 and later the undefined `nnop[c[i]]` entered the
+  basis states, which could then not be simplified.
 
 ## 2.2.2 (2026-12-04)
 

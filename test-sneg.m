@@ -3680,6 +3680,24 @@ testgroup["Isospin, product bases, and projections",
     {phases, {{0, 0}, {0, 1}}}];
   Block[{Tminus},
     testcase["Missing lowering operator", Quiet[transformQStoIS[qs], transformQStoIS::Tminus], $Failed]];
+  (* Levels without a value of nnop have the phase exponent 0. *)
+  Block[{nnop},
+    tm = isospinminus[f[1], 0] + isospinminus[f[2], 0];
+    testcase["Quick IS basis without nnop", Expand[bzop2bzvc[quickISObasis[{f[1], f[2]}]]],
+      Expand[transformQStoIS[qsbasisvc[{f[1], f[2]}], tm]]];
+    testcase["Quick ISZ basis without nnop", Expand[bzop2bzvc[quickISOSZbasis[{f[1], f[2]}]]],
+      Expand[transformQStoIS[qszbasisvc[{f[1], f[2]}], tm]]];
+    testcase["Quick isospin-only basis without nnop", Expand[bzop2bzvc[quickSU2basis[{f[1], f[2]}]]],
+      Expand[transformQStoIS[qbasisvc[{f[1], f[2]}], tm]]];
+    testcase["Quick IS basis without nnop is free of nnop", FreeQ[quickISObasis[{f[1], f[2]}], nnop], True];
+    nnop[f[2]] = 1;
+    tm = isospinminus[f[1], 0] + isospinminus[f[2], 1];
+    testcase["Quick IS basis with nnop of one level", Expand[bzop2bzvc[quickISObasis[{f[1], f[2]}]]],
+      Expand[transformQStoIS[qsbasisvc[{f[1], f[2]}], tm]]];
+    Clear[nnop]; nnop[f[i_]] := i;
+    tm = isospinminus[f[1], 1] + isospinminus[f[2], 2];
+    testcase["Quick IS basis with nnop given by a pattern", Expand[bzop2bzvc[quickISObasis[{f[1], f[2]}]]],
+      Expand[transformQStoIS[qsbasisvc[{f[1], f[2]}], tm]]]];
 
   bz = bzop2bzvc[quickDBLSZ[{f[1]}, {f[2]}, qszbasis]];
   checkbasis["Two charges and SZ", bz, states,

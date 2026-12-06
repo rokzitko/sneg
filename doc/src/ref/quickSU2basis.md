@@ -9,7 +9,7 @@ see also: quickISObasis, quickISOSZbasis, transformQStoIS, qbasisvc, isospin, nn
 
 ## Details
 - `quickSU2basis` applies `transformQStoIS` to the charge basis of `qbasisvc`. The result is `{{{I}, {states}}, ...}`; each state represents an isospin multiplet of $2I+1$ states.
-- The isospin phases are taken from `nnop`, which must be defined for all levels; see `quickISObasis` for the definitions, the conventions, and the pitfalls.
+- The isospin phases are taken from `nnop`; a level without a value of `nnop` has the phase exponent 0. See `quickISObasis` for the definitions, the conventions, and the pitfalls.
 - The basis is appropriate for particle-hole symmetric Hamiltonians without spin symmetry, e.g. with spin-orbit coupling or a magnetic field in an arbitrary direction (the `SU2` symmetry type of NRG Ljubljana).
 
 ## Examples
