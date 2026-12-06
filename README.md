@@ -191,6 +191,16 @@ The output is `doc/manual/sneg-manual.pdf`.
   these notebooks directly in Mathematica, including the archived
   [`quickstart.nb`](docs/Documentation/English/quickstart.nb).
 
+## Python version
+
+[pysneg](https://github.com/rokzitko/pysneg) implements the core of SNEG in
+Python, with SymPy for the scalar algebra and NumPy and SciPy for numerical
+matrices; it does not require Mathematica. The function names follow SNEG.
+Its documentation lists the
+[differences from SNEG](https://github.com/rokzitko/pysneg/blob/main/docs/sneg.md)
+and the parts that are not implemented. The test suite of pysneg compares
+its results with those of SNEG.
+
 ## Related software
 
 SNEG combines automatic canonical ordering of fermionic, bosonic, Majorana,
