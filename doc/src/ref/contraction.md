@@ -17,6 +17,7 @@ see also: wick, vevwick, vev, normalorder, dd, ordering, acmt, cmt
 
 ## Developer Notes
 - For orderings other than `NONE`, `contraction[a, b]` is computed as `nc[a, b] - normalorder[nc[a, b]]`, i.e., `vev[nc[a, b]]`. Redefining the expectation values of bilinears for a new vacuum therefore defines the contractions used by `wick` and `vevwick`.
+- For fermionic operators of two families of which one has `ordering` set to `NONE`, `contraction[a, b]` is `acmt[a, b]` if *a* annihilates the reference state and *b* creates an excitation, and zero otherwise. It is zero unless an anticommutator between the two families has been defined.
 
 ## Examples
 ### Basic Examples

@@ -43,6 +43,15 @@ before 2015 are listed in [`ChangeLog.OLD`](ChangeLog.OLD).
 - `schriefferwolff` with a projector of explicit modes no longer produces
   `Part::partw` messages for operators without indexes, such as the boson
   operator `a[CR]`. The results were correct.
+- `contraction`, `wick`, `vevwick`, `vevwick2`, and `vevwicknew` evaluate
+  products that contain fermionic operators of a family with
+  `ordering[c] = NONE` together with operators of an ordered family
+  (`EMPTY` or `SEA`): operators of different families have zero
+  contraction, as documented. Before, the contraction of such a pair was
+  returned as an unevaluated `vev`, e.g. with `ordering[c] = NONE`,
+  `vevwick[nc[c[AN, 1], d[AN, 1], d[CR, 1], c[CR, 1]]]` gave
+  `1 - vev[nc[c[AN, 1], d[CR, 1]]] vev[nc[d[AN, 1], c[CR, 1]]]` instead
+  of 1.
 
 ## 2.2.2 (2026-12-04)
 

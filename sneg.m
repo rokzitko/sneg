@@ -1519,6 +1519,19 @@ contraction[x1:op1_[t1_, j1___], x2:op2_[t2_, j2___]] /;
     If[t1 === AN && t2 === CR && TrueQ[fermionQ[op1]] && TrueQ[fermionQ[op2]],
       acmt[x1, x2], 0];
 
+(* One fermionic family without automatic reordering and one ordered
+   family. The contraction <x1 x2> in the reference state is {x1, x2} if x1
+   annihilates the reference state and x2 creates an excitation, and 0
+   otherwise. The rule applies if the anticommutator is zero, as it is for
+   independent families, or if the roles of both operators are known. *)
+contraction[x1:op1_[t1_, j1___], x2:op2_[t2_, j2___]] /;
+  (op1 =!= op2 && TrueQ[fermionQ[op1]] && TrueQ[fermionQ[op2]] &&
+   Xor[ordering[op1] === NONE, ordering[op2] === NONE] &&
+   (acmt[x1, x2] === 0 ||
+    (MemberQ[{True, False}, isannihilation[x1]] &&
+     MemberQ[{True, False}, iscreation[x2]]))) :=
+    If[TrueQ[isannihilation[x1]] && TrueQ[iscreation[x2]], acmt[x1, x2], 0];
+
 (* NEW RULES for ordering=SEA, 25. 3. 2007 *)
 
 snegOrderedQ[x1:op_[i1_, k1___], x2:op_[i2_, k2___]] /;

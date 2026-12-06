@@ -3864,7 +3864,7 @@ testgroup["Finite phonons and fermion-phonon products",
 
 testgroup["Wick contractions against finite Fock spaces",
  Module[{f, g, b, otherBoson, cr, matrices, ops, words, word, value, expected,
-     actual, failures, mode, vacuumIndex, bp, mixedWords, hook, i, j},
+     actual, failures, mode, vacuumIndex, bp, mixedWords, hook, i, j, kf, kg, k},
   snegfermionoperators[f, g];
   cr = {fockcreate[2, 1], fockcreate[2, 2]};
   matrices = {Transpose[cr[[1]]], cr[[1]], Transpose[cr[[2]]], cr[[2]]};
@@ -3886,6 +3886,31 @@ testgroup["Wick contractions against finite Fock spaces",
     testcase["Fermion Wick " <> ToString[mode],
       {Length[failures], Take[failures, Min[8, Length[failures]]]}, {0, {}}],
     {mode, {NONE, EMPTY, SEA}}];
+
+  (* One family without automatic reordering and one ordered family. The
+     level -1 of a family with a Fermi sea is occupied in the reference
+     state. *)
+  Do[
+    ordering[f] = mode[[1]]; ordering[g] = mode[[2]];
+    kf = If[mode[[1]] === SEA, -1, 1]; kg = If[mode[[2]] === SEA, -1, 1];
+    ops = {f[AN, kf], f[CR, kf], g[AN, kg], g[CR, kg]};
+    vacuumIndex = 1 + If[mode[[1]] === SEA, 2, 0] + If[mode[[2]] === SEA, 1, 0];
+    failures = {};
+    Do[
+      expected = Fold[Dot, IdentityMatrix[4], matrices[[word]]][[vacuumIndex, vacuumIndex]];
+      value = nc @@ ops[[word]];
+      actual = {vevwick[value], vevwick2[value], vevwicknew[value]};
+      If[actual =!= ConstantArray[expected, 3], AppendTo[failures, {word, actual, expected}]],
+      {word, words}];
+    testcase["Fermion Wick " <> ToString[mode],
+      {Length[failures], Take[failures, Min[8, Length[failures]]]}, {0, {}}],
+    {mode, {{NONE, EMPTY}, {EMPTY, NONE}, {NONE, SEA}, {SEA, NONE}}}];
+  ordering[f] = NONE; ordering[g] = SEA;
+  testcase["Contraction of an unordered and an ordered family",
+    {contraction[f[AN, 1], g[CR, 1]], contraction[g[AN, 1], f[CR, 1]],
+     contraction[f[AN, 1], g[CR, k]], contraction[g[CR, k], f[CR, 1]]}, {0, 0, 0, 0}];
+  testcase["Unordered family and Fermi sea with a symbolic level",
+    vevwick[nc[f[AN, 1], g[CR, k], g[AN, k], f[CR, 1]]], UnitStep[-k]];
 
   ordering[f] = NONE; ordering[g] = NONE;
   snegbosonoperators[b]; ordering[b] = NONE;
@@ -3919,6 +3944,8 @@ testgroup["Wick contractions against finite Fock spaces",
   value = nc[b[AN], otherBoson[AN], b[CR], otherBoson[CR]];
   testcase["Independent unordered boson Wick", {vevwick[value], vevwick2[value], vevwicknew[value]}, {1, 1, 1}];
   ordering[f] = EMPTY;
+  testcase["Custom cross-family contraction with one ordered family",
+    {contraction[f[AN], g[CR]], contraction[g[CR], f[AN]], vevwick[nc[f[AN], g[CR]]]}, {7, 0, 7}];
   ordering[Sneg`op] = NONE;
   testcase["Contraction uses its actual operator heads", contraction[f[AN], f[CR]], 1];
  ]];
