@@ -52,6 +52,19 @@ before 2015 are listed in [`ChangeLog.OLD`](ChangeLog.OLD).
   `vevwick[nc[c[AN, 1], d[AN, 1], d[CR, 1], c[CR, 1]]]` gave
   `1 - vev[nc[c[AN, 1], d[CR, 1]]] vev[nc[d[AN, 1], c[CR, 1]]]` instead
   of 1.
+- `SnegSimplify` and `SnegFullSimplify` return results from which
+  `ReleaseHold` gives back the expression also for products of operators
+  on two orbitals of the same operator with symbolic indexes, such as
+  `spinspin[c[k], c[q]]`, `chargecharge[c[k], c[q]]`, and
+  `sum[J spinspin[c[k], c[q]], {k, q}]`. These products contain terms with
+  `KroneckerDelta[k, q]` and fewer operators. Before, these terms were
+  kept next to the held form, so that they were counted twice:
+  `ReleaseHold[SnegSimplify[spinspin[c[k], c[q]]]]` differed from
+  `spinspin[c[k], c[q]]` by
+  `3/4 KroneckerDelta[k, q] (nc[c[CR, k, DO], c[AN, q, DO]] + nc[c[CR, k, UP], c[AN, q, UP]])`.
+  Now `SnegSimplify[J spinspin[c[k], c[q]]]` is
+  `J HoldForm[spinspin[c[k], c[q]]]`. Results for numerical indexes and
+  for orbitals of different operators are unchanged.
 
 ## 2.2.2 (2026-12-04)
 

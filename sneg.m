@@ -4801,6 +4801,29 @@ SnegSimplifyNumber[expr_] :=
             Expand[z_. (HoldForm[number[i_, 1]] + HoldForm[number[i_, 0]]) ] :>
               z HoldForm[number[i]]};
 
+(* The rules for products of operators on two orbitals are generated with
+two different placeholder operators, so their left sides contain only the
+strings with four operators. For two orbitals of the same operator, e.g.
+c[k] and c[q] with symbolic indexes, the product also contains terms with
+KroneckerDelta[k, q] and fewer operators. snegsimplifyexact[rhs] subtracts
+these terms from the held form rhs, so that ReleaseHold of the result of a
+rule is equal to the expression that it replaces. snegsimplifycorrected
+records that such terms were subtracted. *)
+
+snegsimplifylower[x_Plus] := Select[x, FreeQ[#, nc[_, _, _, _]] &];
+snegsimplifylower[x_] := If[FreeQ[x, nc[_, _, _, _]], x, 0];
+
+snegsimplifycorrected = False;
+
+snegsimplifyexact[rhs_] := Module[{lower},
+  lower = snegsimplifylower[Expand[ReleaseHold[rhs]]];
+  If[lower =!= 0, snegsimplifycorrected = True];
+  rhs - lower
+];
+
+snegsimplifyexactrules[rules_List] :=
+  Replace[rules, (lhs_ -> rhs_) :> (lhs :> snegsimplifyexact[rhs]), {1}];
+
 ruleSnegSimplifySpin =
   Block[{op1, op2, rule1, rule2, rule3, l1, l2, ir1, ir2, i1, i2},
   (* Note: By setting upvalues, the following rules will be removed
@@ -4865,7 +4888,7 @@ ruleSnegSimplifySpin =
 
     Join[rule3,
          rule1, rule1a, rule1b, rule1c, rule1d, rule1e, rule1f,
-         rule2, rule2b, rule2a]
+         snegsimplifyexactrules[Join[rule2, rule2b, rule2a]]]
   ];
 
 SnegSimplifySpin[expr_] := Simplify[expr, TransformationFunctions ->
@@ -4912,10 +4935,16 @@ ruleSnegSimplifyMisc = Block[{op1, op2, ir1, ir2, rule1, rule2},
                   1/2chargecharge[op1[i___], op2[j___]]) ] /. ir1) ->
            z (-2nc[HoldForm[spinz[op1[i]]], HoldForm[spinz[op2[j]]]] -
                   1/2HoldForm[chargecharge[op1[i], op2[j]]] /. ir2);
-  {rule1, rule2}
+  snegsimplifyexactrules[{rule1, rule2}]
 ];
 
-SnegSimplifyMisc[expr_] := expr //. ruleSnegSimplifyMisc;
+(* If terms with fewer operators were subtracted, they are combined with
+the corresponding terms of the expression. *)
+SnegSimplifyMisc[expr_] := Block[{snegsimplifycorrected = False},
+  With[{x = expr //. ruleSnegSimplifyMisc},
+    If[snegsimplifycorrected, Simplify[x], x]
+  ]
+];
 
 (* SnegSimplify[] works well for "simple" expressions *)
 

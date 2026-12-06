@@ -13,9 +13,11 @@ see also: number, hubbard, hop, twohop, spinspin, chargecharge, spinxyz, Release
 - The rules recognize the terms of fermion operators with spin 1/2 in the form produced by `nc` (normal-ordered, expanded). Terms that do not match are left unchanged.
 - `SnegFullSimplify[expr]` uses the same replacements as transformation functions of `Simplify` and searches for the simplest combination. It finds more compact forms, e.g. $\mathbf S_1 \cdot \mathbf S_2 - n_1 n_2/4$, but is slower.
 - Number operators of the same level are replaced first, so that $S^z$ is given as $(n_\uparrow - n_\downarrow)/2$.
+- The orbital indexes can be symbolic. The product of operators on two orbitals of the same operator, such as `spinspin[c[k], c[q]]`, contains terms with `KroneckerDelta[k, q]` and fewer operators; they are part of the held form, so that `SnegSimplify[spinspin[c[k], c[q]]]` is `HoldForm[spinspin[c[k], c[q]]]` and `ReleaseHold` gives back the expression.
 
 ## Developer Notes
 - `SnegSimplify` applies the rule sets `SnegSimplifyNumber`, `SnegSimplifyHubbard`, `SnegSimplifyHop`, `SnegSimplifySpin`, and `SnegSimplifyMisc` (private, except `SnegSimplifySpin`). The rules are generated from the definitions of `spinxyz`, `hop`, and the other functions with placeholder operators, so they follow changes of these definitions.
+- The rules for products on two orbitals are generated with two different placeholder operators, so their left sides contain only the strings with four operators. `snegsimplifyexact` subtracts from the held form the terms with fewer operators that its value contains for two orbitals of the same operator; `SnegSimplifyMisc` then combines them with the corresponding terms of the expression.
 
 ## Examples
 ### Basic Examples

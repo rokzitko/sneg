@@ -3950,6 +3950,49 @@ testgroup["Wick contractions against finite Fock spaces",
   testcase["Contraction uses its actual operator heads", contraction[f[AN], f[CR]], 1];
  ]];
 
+testgroup["SnegSimplify with symbolic orbital indexes",
+ Module[{c, d, k, q, R, a1, ns, J, x, t, U, exact, held},
+  snegfermionoperators[c, d]; snegfreeindexes[k, q]; snegrealconstants[J, x, t, U];
+  sneglatticeindexes[{R}, ns]; sneglatticevectors[a1];
+  (* ReleaseHold of the result gives back the expression, also for two
+     orbitals of the same operator, whose products contain terms with
+     KroneckerDelta[k, q]. *)
+  exact[e_] := Simplify[Expand[ReleaseHold[SnegSimplify[e]] - e]];
+  testcase["Released results",
+   exact /@ {spinspin[c[k], c[q]], chargecharge[c[k], c[q]], nc[spinz[c[k]], spinz[c[q]]],
+     nc[spinx[c[k]], spiny[c[q]]], 4 nc[spiny[c[k]], spinz[c[q]]],
+     nc[spinx[c[k]], spinx[c[q]]] + nc[spiny[c[k]], spiny[c[q]]],
+     nc[spinx[c[k]], spinz[c[q]]] + nc[spinz[c[k]], spinx[c[q]]],
+     nc[number[c[k], UP], number[c[q], DO]] + nc[number[c[k], DO], number[c[q], UP]],
+     J spinspin[c[k], c[q]] + x hop[c[k], c[q]] + U hubbard[c[k]] + t twohop[c[k], c[q]],
+     x chargecharge[c[k], c[q]] + J spinspin[c[k], c[q]]},
+   ConstantArray[0, 10]];
+  testcase["Released results of sums",
+   exact /@ {sum[J spinspin[c[k], c[q]], {k, q}], sum[x chargecharge[c[k], c[q]], {k, q}],
+     sum[J spinspin[c[R], c[R + a1]], {R}],
+     sum[-t hop[c[R], c[R + a1]] + U hubbard[c[R]] + J spinspin[c[R], c[R + a1]]
+       + x chargecharge[c[R], c[R + a1]], {R}]},
+   ConstantArray[0, 4]];
+  testcase["Equal indexes",
+   Expand[(ReleaseHold[SnegSimplify[spinspin[c[k], c[q]]]] /. {k -> 1, q -> 1}) - spinspin[c[1], c[1]]], 0];
+  held[e_] := e /. HoldForm[z_] :> Hold[z];
+  testcase["Held forms",
+   held /@ {SnegSimplify[J spinspin[c[k], c[q]]], SnegSimplify[chargecharge[c[k], c[q]]],
+     SnegSimplify[nc[spinz[c[k]], spinz[c[q]]]], SnegSimplify[sum[J spinspin[c[k], c[q]], {k, q}]],
+     SnegSimplify[sum[J spinspin[c[R], c[R + a1]], {R}]],
+     SnegSimplify[nc[number[c[k], UP], number[c[q], DO]] + nc[number[c[k], DO], number[c[q], UP]]]},
+   {J Hold[spinspin[c[k], c[q]]], Hold[chargecharge[c[k], c[q]]],
+     nc[Hold[spinz[c[k]]], Hold[spinz[c[q]]]], J sum[Hold[spinspin[c[k], c[q]]], {k, q}],
+     J sum[Hold[spinspin[c[R], c[a1 + R]]], {R}],
+     Hold[chargecharge[c[k], c[q]]]/2 - 2 nc[Hold[spinz[c[k]]], Hold[spinz[c[q]]]]}];
+  (* Different operators and numerical indexes: no terms are subtracted. *)
+  testcase["Held forms without Kronecker deltas",
+   held /@ {SnegSimplify[J spinspin[c[1], c[2]] + x chargecharge[c[1], c[2]]], SnegSimplify[spinspin[c[k], d[q]]],
+     SnegSimplify[nc[number[c[1], UP], number[c[2], DO]] + nc[number[c[1], DO], number[c[2], UP]]]},
+   {x Hold[chargecharge[c[1], c[2]]] + J Hold[spinspin[c[1], c[2]]], Hold[spinspin[c[k], d[q]]],
+     Hold[chargecharge[c[1], c[2]]]/2 - 2 nc[Hold[spinz[c[1]]], Hold[spinz[c[2]]]]}];
+ ]];
+
 testgroup["Hamiltonian constructors and observables",
  Module[{f, states, cr, an, id, nup, ndown, n1, pair, forward,
      phase, z, constructors, references, projectors, pmats, j, k, h, ref,
